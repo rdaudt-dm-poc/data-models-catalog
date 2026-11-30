@@ -1,10 +1,6 @@
-"""Check that changed model files parse. File content is data: never executed.
-
-Usage: python tools/check_parse.py BASE_SHA HEAD_SHA
-"""
+"""Read model files from git objects and check that they parse."""
 
 import subprocess
-import sys
 
 import yaml
 
@@ -21,8 +17,8 @@ def parse_errors(files: dict[str, str]) -> list[str]:
     return errors
 
 
-def changed_models(base: str, head: str, repo=".") -> dict[str, str]:
-    """Model files added or changed between base and head, read from git objects.
+def model_files(head: str, repo=".") -> dict[str, str]:
+    """Every file under models/ at the given commit, read from git objects.
 
     Nothing is written to disk, so a symlink is only ever its target text.
     """
@@ -32,25 +28,9 @@ def changed_models(base: str, head: str, repo=".") -> dict[str, str]:
             ["git", *args], cwd=repo, capture_output=True, check=True
         ).stdout
 
-    names = git(
-        "diff", "--name-only", "--diff-filter=d", "-z", f"{base}...{head}", "--", "models"
-    )
+    names = git("ls-tree", "-r", "-z", "--name-only", head, "--", "models")
     return {
         path: git("cat-file", "blob", f"{head}:{path}").decode("utf-8", "surrogateescape")
         for path in names.decode("utf-8", "surrogateescape").split("\0")
-        if path.endswith(".yaml")
+        if path
     }
-
-
-def main() -> int:
-    base, head = sys.argv[1:3]
-    files = changed_models(base, head)
-    errors = parse_errors(files)
-    print(f"Checked {len(files)} model file(s), {len(errors)} with errors.")
-    for error in errors:
-        print(ascii(error))
-    return 1 if errors else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

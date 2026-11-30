@@ -2,7 +2,7 @@ import subprocess
 
 import pytest
 
-from tools.check_parse import changed_models, parse_errors
+from tools.check_parse import model_files, parse_errors
 
 
 def test_valid_yaml_has_no_errors():
@@ -62,40 +62,38 @@ def repo(tmp_path):
     return tmp_path
 
 
-def test_only_added_or_changed_model_yaml_is_read(repo):
-    base = commit(repo, "base")
+def test_every_file_under_models_is_read_at_the_commit(repo):
     stage(repo, "models/Sales/new.yaml", b"table: New\n")
     stage(repo, "notes.yaml", b"a: [")
     stage(repo, "models/readme.md", b"text")
     head = commit(repo, "head")
 
-    assert changed_models(base, head, repo) == {"models/Sales/new.yaml": "table: New\n"}
+    assert sorted(model_files(head, repo)) == [
+        "models/Sales/new.yaml", "models/gone.yaml", "models/old.yaml", "models/readme.md",
+    ]
 
 
-def test_deleted_file_is_skipped_and_renamed_file_is_read_at_its_new_path(repo):
-    base = commit(repo, "base")
+def test_deleted_file_is_gone_and_renamed_file_is_read_at_its_new_path(repo):
     git(repo, "update-index", "--force-remove", "models/gone.yaml")
     git(repo, "update-index", "--force-remove", "models/old.yaml")
-    stage(repo, "models/renamed.yaml", b"table: Old\ncolumns: [a, b, c, d]\n")
+    stage(repo, "models/renamed.yaml", b"table: Old\n")
     head = commit(repo, "head")
 
-    assert list(changed_models(base, head, repo)) == ["models/renamed.yaml"]
+    assert model_files(head, repo) == {"models/renamed.yaml": "table: Old\n"}
 
 
 def test_symlink_is_read_as_its_target_text_and_not_followed(repo):
-    base = commit(repo, "base")
     stage(repo, "models/link.yaml", b"/etc/passwd", mode="120000")
     head = commit(repo, "head")
 
-    assert changed_models(base, head, repo) == {"models/link.yaml": "/etc/passwd"}
+    assert model_files(head, repo)["models/link.yaml"] == "/etc/passwd"
 
 
 def test_bytes_that_are_not_utf8_give_a_message(repo):
-    base = commit(repo, "base")
     stage(repo, "models/binary.yaml", b"table: \xff\xfe\n")
     head = commit(repo, "head")
 
-    errors = parse_errors(changed_models(base, head, repo))
+    errors = parse_errors(model_files(head, repo))
 
     assert len(errors) == 1
     assert "models/binary.yaml" in errors[0]
