@@ -1,0 +1,35 @@
+name: stubs
+
+# Stand-ins for "standards" and "ai-review" until the real checks exist.
+# Delete this file when they do.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions: {}
+
+jobs:
+  run-stubs:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    environment: trusted
+    steps:
+      - id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-checks: write
+
+      - name: Report stub checks
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          for name in standards ai-review; do
+            gh api "repos/$GITHUB_REPOSITORY/check-runs" \
+              -f name="$name" -f head_sha="$HEAD_SHA" \
+              -f status=completed -f conclusion=success \
+              -f "output[title]=STUB" \
+              -f "output[summary]=STUB - not a real review"
+          done

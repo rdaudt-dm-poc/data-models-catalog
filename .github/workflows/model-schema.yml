@@ -1,0 +1,59 @@
+name: model-schema
+
+# Runs main's version of this file and of tools/. The PR's files are fetched as
+# git objects and read as data: nothing from the PR is checked out or executed.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  # The required check "model-schema" is reported by the App, not by this job.
+  run-model-schema:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    environment: trusted
+    steps:
+      - id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-checks: write
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - id: check
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags origin "$HEAD_SHA"
+          set -o pipefail
+          python tools/check_parse.py "$BASE_SHA" "$HEAD_SHA" | tee "$RUNNER_TEMP/result.txt"
+
+      - name: Report the model-schema check
+        if: always() && steps.app.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CONCLUSION: ${{ steps.check.outcome == 'success' && 'success' || 'failure' }}
+        run: |
+          summary=$(head -c 60000 "$RUNNER_TEMP/result.txt" 2>/dev/null || true)
+          gh api "repos/$GITHUB_REPOSITORY/check-runs" \
+            -f name=model-schema -f head_sha="$HEAD_SHA" \
+            -f status=completed -f conclusion="$CONCLUSION" \
+            -f "output[title]=Model files: $CONCLUSION" \
+            -f "output[summary]=${summary:-The check did not run. See the Actions log.}"
