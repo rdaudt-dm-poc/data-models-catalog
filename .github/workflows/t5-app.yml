@@ -1,0 +1,47 @@
+# TEMPORARY (Foundations Task 5). Remove after the test.
+name: t5-app
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [append, restore, ready]
+        required: true
+      pr:
+        type: string
+        required: false
+permissions: {}
+jobs:
+  as-app:
+    if: github.actor == 'rdaudt'
+    runs-on: ubuntu-latest
+    environment: trusted
+    steps:
+      - id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          MODE: ${{ inputs.mode }}
+          PR: ${{ inputs.pr }}
+        run: |
+          if [ "$MODE" = ready ]; then
+            id=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .node_id)
+            gh api graphql -f id="$id" -f query='mutation($id:ID!){markPullRequestReadyForReview(input:{pullRequestId:$id}){pullRequest{isDraft}}}'
+            exit
+          fi
+          file="repos/$GITHUB_REPOSITORY/contents/decisions.jsonl"
+          sha=$(gh api "$file?ref=decision-log" --jq .sha)
+          if [ "$MODE" = append ]; then
+            gh api "$file?ref=decision-log" --jq .content | base64 -d > log
+            echo '{"test":"foundations append"}' >> log
+          else
+            : > log
+          fi
+          gh api -X PUT "$file" -f branch=decision-log -f sha="$sha" \
+            -f message="test: $MODE decision log (Foundations Task 5)" \
+            -f content="$(base64 -w0 log)" --jq .commit.sha
