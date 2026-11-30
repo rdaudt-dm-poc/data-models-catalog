@@ -14,6 +14,8 @@ the `da-decision` skill: PRs 31 and 34.
 | Valid `/decision reject` with a `missed:` line | "Recorded" by the checks app | PR 33 |
 | Close without merging | Logged as `reject`, with verdict, change class and the missed rule | PR 33 |
 | `tools.metrics` on the real log | Counts PR 33; `--since 34` leaves it out | |
+| `/decision` from an account that is not a DA | "Not recorded" | PR 36 |
+| `/decision self-merge` before a bypass merge | Logged with the reason; no issue | PR 36 |
 
 ## What went wrong
 
@@ -30,8 +32,7 @@ the `da-decision` skill: PRs 31 and 34.
 
 Covered by unit tests only:
 
-- A recorded override on a bypass merge, with a disposition per finding
-  (scenario 5).
+- An override with a disposition per finding (scenario 5).
 - A normal merge after a DA approval, and a "Request changes" review.
 - A decision made stale by a new review.
 - A comment edited by someone other than its author.
