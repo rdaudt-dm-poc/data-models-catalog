@@ -1,0 +1,50 @@
+name: decision-reply
+
+# Answers /decision comments. issue_comment always runs main's copy. Comment text
+# is read by Python through the API and never reaches a script.
+# Separate from decisions.yml, which the Actions event policy limits to
+# pull_request_target.
+on:
+  issue_comment:
+    types: [created, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  reply:
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.comment.user.type != 'Bot' && startsWith(github.event.comment.body, '/decision')
+    runs-on: ubuntu-latest
+    environment: trusted
+    permissions:
+      contents: read
+    concurrency:
+      group: decision-reply-${{ github.event.comment.id }}
+    steps:
+      - id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-pull-requests: write
+          permission-issues: write
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          PR: ${{ github.event.issue.number }}
+          COMMENT: ${{ github.event.comment.id }}
+        run: python -m tools.decisions reply "$PR" "$COMMENT"
