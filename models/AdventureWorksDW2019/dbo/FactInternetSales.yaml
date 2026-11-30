@@ -246,6 +246,15 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.invoice_date
+  logical:
+    name: Invoice Date
+    description: Calendar date the customer was invoiced for the order line.
+  physical:
+    name: InvoiceDate
+    type: date
+    nullable: true
+  classification: internal
 keys:
   primary:
   - SalesOrderNumber
