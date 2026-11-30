@@ -248,6 +248,15 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
+- id: aw2019.sales.sales_order_header.promo_code
+  logical:
+    name: Promo Code
+    description: Code of the promotion the customer entered with the order.
+  physical:
+    name: PromoCode
+    type: nvarchar(20)
+    nullable: true
+  classification: internal
 keys:
   primary:
   - SalesOrderID
