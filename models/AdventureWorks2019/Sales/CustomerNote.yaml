@@ -1,0 +1,53 @@
+id: aw2019.sales.customer_note
+kind: table
+logical:
+  name: Customer Note
+  description: A remark the sales team records about a customer; a customer can have many notes.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: CustomerNote
+owner: sales-team
+subject_area: Sales
+attributes:
+- id: aw2019.sales.customer_note.customer_note_id
+  logical:
+    name: Customer Note Identifier
+    description: Number that identifies one note.
+  physical:
+    name: CustomerNoteID
+    type: int
+    nullable: false
+  classification: internal
+- id: aw2019.sales.customer_note.customer_id
+  logical:
+    name: Customer Identifier
+    description: The customer the note is about.
+  physical:
+    name: CustomerID
+    type: int
+    nullable: false
+  classification: internal
+- id: aw2019.sales.customer_note.note_text
+  logical:
+    name: Note Text
+    description: What the sales team wants to remember.
+  physical:
+    name: NoteText
+    type: nvarchar(max)
+    nullable: false
+  classification: internal
+keys:
+  primary:
+  - CustomerNoteID
+  unique: []
+indexes: []
+relationships:
+- id: aw2019.rel.customer_note__customer
+  to: aw2019.sales.customer
+  columns:
+    CustomerID: CustomerID
+  cardinality: one-to-one
+  identifying: false
