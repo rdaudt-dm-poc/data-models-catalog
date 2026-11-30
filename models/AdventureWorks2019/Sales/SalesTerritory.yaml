@@ -2,7 +2,7 @@ id: aw2019.sales.sales_territory
 kind: table
 logical:
   name: Sales Territory
-  description: Sales territory lookup table.
+  description: A region that salespeople sell into; one row per territory.
 physical:
   platform: sqlserver
   service: local-sqlserver
