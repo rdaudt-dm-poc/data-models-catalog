@@ -10,12 +10,14 @@ description: Use when a drafted data model change is ready to be sent for review
 1. Run `python -m tools.preview` (see `CLAUDE.md`). A change that fails
    model-schema is not ready. Blocking standards findings may go to review only
    if the person says so, knowing the pull request cannot pass with them.
-2. Offer the `model-review` skill: it predicts the AI review in CI.
-3. Check `git status`. Commit only the model files of this change.
+2. Check `git status` and the branch. The change belongs on a `model/<short-topic>`
+   branch from an up-to-date `origin/main`; if it is elsewhere, move it first.
+3. Commit only the model files of this change.
+4. Offer the `model-review` skill, which predicts the AI review in CI. It reads
+   commits, so it comes after the commit; commit again if it leads to fixes.
 
-## Branch, commit, describe
+## Describe
 
-- Start from an up-to-date `main`, on a branch named `model/<short-topic>`.
 - Write the description from `.github/pull_request_template.md`:
   - **Summary:** what changes and why, in business terms.
   - **Change classes:** as `tools.preview` reports them.

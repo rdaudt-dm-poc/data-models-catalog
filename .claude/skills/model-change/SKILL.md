@@ -32,6 +32,11 @@ before editing.
 
 ## 2. Edit the files
 
+First get onto a branch for this change, before touching a file: run
+`git fetch origin`, then `git switch -c model/<short-topic> origin/main`. If you
+are already on a `model/` branch for this request, stay on it. If there are
+uncommitted changes you did not make, ask before switching.
+
 One file per object: `models/<Database>/<Schema>/<Name>.yaml`. Copy the field
 order of a neighbouring file. `schema/model.schema.json` defines what is allowed.
 
