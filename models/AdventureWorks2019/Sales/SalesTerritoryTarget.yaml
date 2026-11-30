@@ -1,0 +1,62 @@
+id: aw2019.sales.sales_territory_target
+kind: table
+logical:
+  name: Sales Territory Target
+  description: The sales amount a territory is expected to reach in one year; one row per territory and year.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: SalesTerritoryTarget
+owner: sales-team
+subject_area: Sales
+attributes:
+- id: aw2019.sales.sales_territory_target.territory_target_key
+  logical:
+    name: Territory Target Identifier
+    description: Number that identifies one target.
+  physical:
+    name: TerritoryTargetKey
+    type: int
+    nullable: false
+  classification: internal
+- id: aw2019.sales.sales_territory_target.territory_id
+  logical:
+    name: Territory Identifier
+    description: The territory the target is set for.
+  physical:
+    name: TerritoryID
+    type: int
+    nullable: false
+  classification: internal
+- id: aw2019.sales.sales_territory_target.target_year
+  logical:
+    name: Target Year
+    description: Calendar year the target applies to.
+  physical:
+    name: TargetYear
+    type: smallint
+    nullable: false
+  classification: internal
+- id: aw2019.sales.sales_territory_target.target_amount
+  logical:
+    name: Target Amount
+    description: Sales amount the territory is expected to reach.
+  physical:
+    name: TargetAmount
+    type: money
+    nullable: false
+  classification: internal
+keys:
+  primary:
+  - TerritoryTargetKey
+  unique: []
+indexes: []
+relationships:
+- id: aw2019.rel.sales_territory_target__sales_territory
+  to: aw2019.sales.sales_territory
+  columns:
+    TerritoryID: TerritoryID
+  cardinality: many-to-one
+  identifying: false
