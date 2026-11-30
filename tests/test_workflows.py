@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import pytest
@@ -21,3 +22,39 @@ def trusted_workflows():
 @pytest.mark.parametrize("trigger", trusted_workflows())
 def test_trusted_workflow_runs_only_for_pull_requests_into_main(trigger):
     assert trigger.get("branches") == ["main"]
+
+
+def jobs(name):
+    return yaml.safe_load((WORKFLOWS / name).read_text(encoding="utf-8"))["jobs"]
+
+
+# The job that talks to the model holds the API key and nothing that can write.
+def test_ai_job_holds_no_app_key_and_gives_the_model_no_tools():
+    text = yaml.safe_dump(jobs("review.yml")["ai"], width=10000)
+    assert "ANTHROPIC_API_KEY" in text
+    assert "APP_PRIVATE_KEY" not in text and "create-github-app-token" not in text
+    assert jobs("review.yml")["ai"]["permissions"] == {"contents": "read"}
+    script = " ".join(step.get("run", "") for step in jobs("review.yml")["ai"]["steps"])
+    assert '--tools ""' in script and "--bare" in script
+
+
+def test_api_key_is_used_by_the_ai_job_only():
+    for path in WORKFLOWS.glob("*.yml"):
+        for name, job in yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"].items():
+            if "ANTHROPIC_API_KEY" in yaml.safe_dump(job):
+                assert (path.name, name) == ("review.yml", "ai")
+
+
+@pytest.mark.parametrize("path", sorted(WORKFLOWS.glob("*.yml")), ids=lambda p: p.name)
+def test_actions_are_pinned_to_commits(path):
+    for job in yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"].values():
+        for step in job["steps"]:
+            if "uses" in step:
+                assert re.fullmatch(r"[\w./-]+@[0-9a-f]{40}", step["uses"]), step["uses"]
+
+
+# Actions job names must differ from the required checks, which only the App reports.
+def test_no_job_is_named_like_a_required_check():
+    for path in WORKFLOWS.glob("*.yml"):
+        for name, job in yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"].items():
+            assert not {name, job.get("name")} & {"model-schema", "standards", "ai-review"}
