@@ -1,0 +1,13 @@
+{
+  "name": "log-writers",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": {"ref_name": {"include": ["refs/heads/decision-log"], "exclude": []}},
+  "bypass_actors": [
+    {"actor_type": "Integration", "actor_id": 5986108, "bypass_mode": "always"}
+  ],
+  "rules": [
+    {"type": "creation"},
+    {"type": "update", "parameters": {"update_allows_fetch_and_merge": false}}
+  ]
+}
