@@ -14,6 +14,24 @@ Clone the repository, run `claude` in it, and describe what you need, for exampl
 what it needs, edits the model files, shows the impact and opens a draft pull
 request after you confirm.
 
+## Recording a decision
+
+A data architect records why a change is rejected, or merged through the bypass,
+in a pull request comment. The checks app answers whether it was recorded.
+
+    /decision approve-with-exceptions
+    F1: reject - N-03 exempts legacy AdventureWorks names
+    F2: defer - #41
+    reason: Only DA available this week.
+
+Decisions are `approve`, `approve-with-exceptions`, `reject` and `self-merge`.
+A rejection can add `missed: <rule> <file>:<line> - <what>` and
+`misread: F2 - <what>`. Every merged or closed pull request adds a line to
+`decisions.jsonl` on the `decision-log` branch, and a bypass merge nobody
+explained opens an issue. To see what the log says about the AI review:
+
+    git fetch origin && python -m tools.metrics
+
 ## What is here
 
 | Path | Content |
@@ -23,6 +41,7 @@ request after you confirm.
 | `tools/impact.py` | Posts an impact report on each pull request: what is downstream of the change, with a diagram |
 | `CLAUDE.md`, `.claude/skills/` | Guidance for the AI modeling assistant: draft, preview impact, review, open the pull request |
 | `schema/model.schema.json` | The structure every model file must pass |
+| `tools/decisions.py`, `tools/metrics.py` | The `/decision` comment, the decision log and the numbers from it |
 | `lineage/lineage.json` | View dependencies (real) plus ETL and report links (synthetic, flagged) |
 | `tools/extract/` | `python -m tools.extract` regenerates the files from SQL Server |
 

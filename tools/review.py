@@ -167,18 +167,34 @@ def _summary(result: dict | None, reason: str, heading: str = "No verdict.") -> 
     return "\n".join(lines)
 
 
+def _data(result: dict | None, head_sha: str, runs: int) -> str:
+    """For tools.decisions. IDs and hashes only, on the second line, where no
+    text from the model or the pull request can be."""
+    data = {"verdict": result["verdict"] if result else None,
+            "rules_sha": result["rules_sha"] if result else None, "head": head_sha, "runs": runs,
+            "findings": [{key: f[key] for key in ("id", "rule", "severity")}
+                         for f in (result["findings"] if result else [])]}
+    return f"<!-- ai-data {json.dumps(data)} -->"
+
+
 def comment(result: dict | None, failures: int, head_sha: str, reason: str = "",
-            heading: str = "No verdict.") -> str:
+            heading: str = "No verdict.", runs: int = 0) -> str:
     foot = f"Reviewed commit {head_sha[:8]}."
     if result:
         foot += f" Rules {result['rules_sha']}."
-    return (f"{MARKER} failures={failures} -->\n## AI review\n\n"
+    return (f"{MARKER} failures={failures} -->\n{_data(result, head_sha, runs)}\n## AI review\n\n"
             f"{_summary(result, reason, heading)[:50000]}\n\n{foot}\n")
 
 
 def failed_count(previous: str) -> int:
     found = re.match(r"<!-- ai-review failures=(\d+) -->", previous or "")
     return int(found.group(1)) if found else 0
+
+
+def run_count(previous: str) -> int:
+    """How many reviews have reached a verdict, from the comment being replaced."""
+    found = re.match(r"<!-- ai-review failures=\d+ -->\r?\n<!-- ai-data (\{.*\}) -->", previous or "")
+    return json.loads(found[1])["runs"] if found else 0
 
 
 def routing(result: dict | None, previous: int) -> dict:
@@ -316,6 +332,7 @@ def main() -> int:
         return 0
 
     previous = failed_count(_optional(args.previous))
+    runs = run_count(_optional(args.previous))
     result, reason = None, _SKIPPED.get(status, "")
     if status == "review":
         try:
@@ -340,7 +357,8 @@ def main() -> int:
         route = {"passed": False, "failures": previous}
     _write(out / "check.json", json.dumps(payload))
     heading = "Nothing to review." if status == "unchanged" else "No verdict."
-    _write(out / "comment.md", comment(result, route["failures"], args.head, reason, heading))
+    _write(out / "comment.md", comment(result, route["failures"], args.head, reason, heading,
+                                      runs + bool(result)))
     _write(out / "routing.json", json.dumps(route))
     if result:
         _write(out / "result.json", json.dumps(result, indent=2))

@@ -15,8 +15,9 @@ words, and ask about business meaning instead of guessing it.
 | Know who or what a change affects | `impact-preview` |
 | Check a change the way the AI reviewer will | `model-review` |
 | Send a change for review | `open-model-pr` |
+| Decide on a pull request (DAs only) | `da-decision` |
 
-A new request normally runs through them in that order.
+A new request normally runs through the first four in that order.
 
 ## Where things are
 
