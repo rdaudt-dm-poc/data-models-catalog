@@ -219,3 +219,8 @@ def test_a_long_explanation_is_not_cut_off_mid_sentence():
     assert "the-end." in body
     cut = review.comment(normalize(observations=[{"message": "word " * 2000}]), 0, "a" * 40)
     assert "word …" in cut and len(cut) < 5000
+
+
+def test_a_change_without_models_does_not_read_as_a_failed_review():
+    body = review.comment(None, 0, "a" * 40, reason="No model file.", heading="Nothing to review.")
+    assert "**Nothing to review.** No model file." in body and "No verdict" not in body

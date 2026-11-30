@@ -1,7 +1,7 @@
 import pytest
 
 from tools.diff_classify import Change
-from tools.routing import MANAGED, labels
+from tools.routing import MANAGED, labels, reviewers
 
 PEOPLE = {"Alice": "da", "bob": "project"}
 
@@ -40,3 +40,9 @@ def test_a_change_without_model_files_has_no_change_class():
     add, remove = labels("bob", PEOPLE, [], changed=False)
     assert add == ["origin:project"]
     assert "change:breaking" in remove
+
+
+# GitHub refuses a review request to the author.
+@pytest.mark.parametrize("author, expected", [("bob", ["Alice"]), ("ALICE", [])])
+def test_reviewers_are_the_data_architects_other_than_the_author(author, expected):
+    assert reviewers(author, PEOPLE) == expected

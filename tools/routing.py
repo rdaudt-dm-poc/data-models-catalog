@@ -2,7 +2,7 @@
 
 Usage: python -m tools.routing BASE_SHA HEAD_SHA --author LOGIN
 
-Prints {"add": [...], "remove": [...]}. config/people.yaml comes from the
+Prints {"add": [...], "remove": [...], "reviewers": [...]}. config/people.yaml comes from the
 checkout (main in CI).
 """
 
@@ -36,6 +36,12 @@ def labels(author: str, people: dict[str, str], changes: list, changed: bool):
     return add, [label for label in MANAGED if label not in add]
 
 
+def reviewers(author: str, people: dict[str, str]) -> list[str]:
+    """Who to ask for help. Logins, because the App cannot request a team."""
+    return [login for login, role in people.items()
+            if role == "da" and login.lower() != author.lower()]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("base")
@@ -50,7 +56,8 @@ def main() -> int:
         changes = classify(load(base_texts), load(head_texts))
     people = yaml.safe_load(PEOPLE.read_text(encoding="utf-8"))
     add, remove = labels(args.author, people, changes, base_texts != head_texts)
-    print(json.dumps({"add": add, "remove": remove}))
+    print(json.dumps({"add": add, "remove": remove,
+                      "reviewers": reviewers(args.author, people)}))
     return 0
 
 
