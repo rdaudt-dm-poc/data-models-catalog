@@ -1,0 +1,51 @@
+id: aw2019.production.unit_measure
+kind: table
+logical:
+  name: Unit Measure
+  description: Unit of measure lookup table.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: UnitMeasure
+owner: production-team
+subject_area: Production
+attributes:
+- id: aw2019.production.unit_measure.unit_measure_code
+  logical:
+    name: Unit Measure Code
+    description: Primary key.
+  physical:
+    name: UnitMeasureCode
+    type: nchar(3)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.unit_measure.name
+  logical:
+    name: Name
+    description: Unit of measure description.
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.unit_measure.modified_date
+  logical:
+    name: Modified Date
+    description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - UnitMeasureCode
+  unique: []
+indexes:
+- name: AK_UnitMeasure_Name
+  columns:
+  - Name
+  unique: true
+relationships: []

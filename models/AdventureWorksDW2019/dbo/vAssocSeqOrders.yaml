@@ -1,0 +1,66 @@
+id: awdw2019.dbo.v_assoc_seq_orders
+kind: view
+logical:
+  name: Assoc Seq Orders
+  description: ''
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: vAssocSeqOrders
+owner: dw-team
+subject_area: Warehouse
+attributes:
+- id: awdw2019.dbo.v_assoc_seq_orders.order_number
+  logical:
+    name: Order Number
+    description: ''
+  physical:
+    name: OrderNumber
+    type: nvarchar(20)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_assoc_seq_orders.customer_key
+  logical:
+    name: Customer Key
+    description: ''
+  physical:
+    name: CustomerKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_assoc_seq_orders.region
+  logical:
+    name: Region
+    description: ''
+  physical:
+    name: Region
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_assoc_seq_orders.income_group
+  logical:
+    name: Income Group
+    description: ''
+  physical:
+    name: IncomeGroup
+    type: varchar(8)
+    nullable: false
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []
+depends_on:
+- awdw2019.dbo.v_dm_prep
+sql: |
+  /* vAssocSeqOrders supports assocation and sequence clustering data mmining models.
+        - Limits data to FY2004.
+        - Creates order case table and line item nested table.*/
+  CREATE VIEW [dbo].[vAssocSeqOrders]
+  AS
+  SELECT DISTINCT OrderNumber, CustomerKey, Region, IncomeGroup
+  FROM         dbo.vDMPrep
+  WHERE     (FiscalYear = '2013')

@@ -1,0 +1,114 @@
+id: aw2019.sales.customer
+kind: table
+logical:
+  name: Customer
+  description: Current customer information. Also see the Person and Store tables.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: Customer
+owner: sales-team
+subject_area: Sales
+attributes:
+- id: aw2019.sales.customer.customer_id
+  logical:
+    name: Customer Identifier
+    description: Primary key.
+  physical:
+    name: CustomerID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.customer.person_id
+  logical:
+    name: Person Identifier
+    description: Foreign key to Person.BusinessEntityID
+  physical:
+    name: PersonID
+    type: int
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.customer.store_id
+  logical:
+    name: Store Identifier
+    description: Foreign key to Store.BusinessEntityID
+  physical:
+    name: StoreID
+    type: int
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.customer.territory_id
+  logical:
+    name: Territory Identifier
+    description: ID of the territory in which the customer is located. Foreign key to SalesTerritory.SalesTerritoryID.
+  physical:
+    name: TerritoryID
+    type: int
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.customer.account_number
+  logical:
+    name: Account Number
+    description: Unique number identifying the customer assigned by the accounting system.
+  physical:
+    name: AccountNumber
+    type: varchar(10)
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.customer.rowguid
+  logical:
+    name: Rowguid
+    description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
+      sample.
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.customer.modified_date
+  logical:
+    name: Modified Date
+    description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - CustomerID
+  unique: []
+indexes:
+- name: AK_Customer_AccountNumber
+  columns:
+  - AccountNumber
+  unique: true
+- name: AK_Customer_rowguid
+  columns:
+  - rowguid
+  unique: true
+- name: IX_Customer_TerritoryID
+  columns:
+  - TerritoryID
+  unique: false
+relationships:
+- id: aw2019.rel.customer__person
+  to: aw2019.person.person
+  columns:
+    PersonID: BusinessEntityID
+  cardinality: many-to-one
+  identifying: false
+- id: aw2019.rel.customer__sales_territory
+  to: aw2019.sales.sales_territory
+  columns:
+    TerritoryID: TerritoryID
+  cardinality: many-to-one
+  identifying: false
+- id: aw2019.rel.customer__store
+  to: aw2019.sales.store
+  columns:
+    StoreID: BusinessEntityID
+  cardinality: many-to-one
+  identifying: false

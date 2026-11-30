@@ -1,0 +1,78 @@
+id: awdw2019.dbo.fact_currency_rate
+kind: table
+logical:
+  name: Fact Currency Rate
+  description: ''
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: FactCurrencyRate
+owner: dw-team
+subject_area: Warehouse
+attributes:
+- id: awdw2019.dbo.fact_currency_rate.currency_key
+  logical:
+    name: Currency Key
+    description: ''
+  physical:
+    name: CurrencyKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_currency_rate.date_key
+  logical:
+    name: Date Key
+    description: ''
+  physical:
+    name: DateKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_currency_rate.average_rate
+  logical:
+    name: Average Rate
+    description: ''
+  physical:
+    name: AverageRate
+    type: float
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_currency_rate.end_of_day_rate
+  logical:
+    name: End Of Day Rate
+    description: ''
+  physical:
+    name: EndOfDayRate
+    type: float
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_currency_rate.date
+  logical:
+    name: Date
+    description: ''
+  physical:
+    name: Date
+    type: datetime
+    nullable: true
+  classification: unclassified
+keys:
+  primary:
+  - CurrencyKey
+  - DateKey
+  unique: []
+indexes: []
+relationships:
+- id: awdw2019.rel.fact_currency_rate__dim_currency
+  to: awdw2019.dbo.dim_currency
+  columns:
+    CurrencyKey: CurrencyKey
+  cardinality: many-to-one
+  identifying: true
+- id: awdw2019.rel.fact_currency_rate__dim_date
+  to: awdw2019.dbo.dim_date
+  columns:
+    DateKey: DateKey
+  cardinality: many-to-one
+  identifying: true

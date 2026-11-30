@@ -1,0 +1,352 @@
+id: awdw2019.dbo.dim_product
+kind: table
+logical:
+  name: Dim Product
+  description: ''
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: DimProduct
+owner: dw-team
+subject_area: Warehouse
+attributes:
+- id: awdw2019.dbo.dim_product.product_key
+  logical:
+    name: Product Key
+    description: ''
+  physical:
+    name: ProductKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.product_alternate_key
+  logical:
+    name: Product Alternate Key
+    description: ''
+  physical:
+    name: ProductAlternateKey
+    type: nvarchar(25)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.product_subcategory_key
+  logical:
+    name: Product Subcategory Key
+    description: ''
+  physical:
+    name: ProductSubcategoryKey
+    type: int
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.weight_unit_measure_code
+  logical:
+    name: Weight Unit Measure Code
+    description: ''
+  physical:
+    name: WeightUnitMeasureCode
+    type: nchar(3)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.size_unit_measure_code
+  logical:
+    name: Size Unit Measure Code
+    description: ''
+  physical:
+    name: SizeUnitMeasureCode
+    type: nchar(3)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.english_product_name
+  logical:
+    name: English Product Name
+    description: ''
+  physical:
+    name: EnglishProductName
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.spanish_product_name
+  logical:
+    name: Spanish Product Name
+    description: ''
+  physical:
+    name: SpanishProductName
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.french_product_name
+  logical:
+    name: French Product Name
+    description: ''
+  physical:
+    name: FrenchProductName
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.standard_cost
+  logical:
+    name: Standard Cost
+    description: ''
+  physical:
+    name: StandardCost
+    type: money
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.finished_goods_flag
+  logical:
+    name: Finished Goods Flag
+    description: ''
+  physical:
+    name: FinishedGoodsFlag
+    type: bit
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.color
+  logical:
+    name: Color
+    description: ''
+  physical:
+    name: Color
+    type: nvarchar(15)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.safety_stock_level
+  logical:
+    name: Safety Stock Level
+    description: ''
+  physical:
+    name: SafetyStockLevel
+    type: smallint
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.reorder_point
+  logical:
+    name: Reorder Point
+    description: ''
+  physical:
+    name: ReorderPoint
+    type: smallint
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.list_price
+  logical:
+    name: List Price
+    description: ''
+  physical:
+    name: ListPrice
+    type: money
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.size
+  logical:
+    name: Size
+    description: ''
+  physical:
+    name: Size
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.size_range
+  logical:
+    name: Size Range
+    description: ''
+  physical:
+    name: SizeRange
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.weight
+  logical:
+    name: Weight
+    description: ''
+  physical:
+    name: Weight
+    type: float
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.days_to_manufacture
+  logical:
+    name: Days To Manufacture
+    description: ''
+  physical:
+    name: DaysToManufacture
+    type: int
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.product_line
+  logical:
+    name: Product Line
+    description: ''
+  physical:
+    name: ProductLine
+    type: nchar(2)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.dealer_price
+  logical:
+    name: Dealer Price
+    description: ''
+  physical:
+    name: DealerPrice
+    type: money
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.class
+  logical:
+    name: Class
+    description: ''
+  physical:
+    name: Class
+    type: nchar(2)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.style
+  logical:
+    name: Style
+    description: ''
+  physical:
+    name: Style
+    type: nchar(2)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.model_name
+  logical:
+    name: Model Name
+    description: ''
+  physical:
+    name: ModelName
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.large_photo
+  logical:
+    name: Large Photo
+    description: ''
+  physical:
+    name: LargePhoto
+    type: varbinary(max)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.english_description
+  logical:
+    name: English Description
+    description: ''
+  physical:
+    name: EnglishDescription
+    type: nvarchar(400)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.french_description
+  logical:
+    name: French Description
+    description: ''
+  physical:
+    name: FrenchDescription
+    type: nvarchar(400)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.chinese_description
+  logical:
+    name: Chinese Description
+    description: ''
+  physical:
+    name: ChineseDescription
+    type: nvarchar(400)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.arabic_description
+  logical:
+    name: Arabic Description
+    description: ''
+  physical:
+    name: ArabicDescription
+    type: nvarchar(400)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.hebrew_description
+  logical:
+    name: Hebrew Description
+    description: ''
+  physical:
+    name: HebrewDescription
+    type: nvarchar(400)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.thai_description
+  logical:
+    name: Thai Description
+    description: ''
+  physical:
+    name: ThaiDescription
+    type: nvarchar(400)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.german_description
+  logical:
+    name: German Description
+    description: ''
+  physical:
+    name: GermanDescription
+    type: nvarchar(400)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.japanese_description
+  logical:
+    name: Japanese Description
+    description: ''
+  physical:
+    name: JapaneseDescription
+    type: nvarchar(400)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.turkish_description
+  logical:
+    name: Turkish Description
+    description: ''
+  physical:
+    name: TurkishDescription
+    type: nvarchar(400)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.start_date
+  logical:
+    name: Start Date
+    description: ''
+  physical:
+    name: StartDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.end_date
+  logical:
+    name: End Date
+    description: ''
+  physical:
+    name: EndDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product.status
+  logical:
+    name: Status
+    description: ''
+  physical:
+    name: Status
+    type: nvarchar(7)
+    nullable: true
+  classification: unclassified
+keys:
+  primary:
+  - ProductKey
+  unique:
+  - - ProductAlternateKey
+    - StartDate
+indexes: []
+relationships:
+- id: awdw2019.rel.dim_product__dim_product_subcategory
+  to: awdw2019.dbo.dim_product_subcategory
+  columns:
+    ProductSubcategoryKey: ProductSubcategoryKey
+  cardinality: many-to-one
+  identifying: false

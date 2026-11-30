@@ -1,0 +1,37 @@
+id: awdw2019.dbo.adventure_works_dw_build_version
+kind: table
+logical:
+  name: Adventure Works DW Build Version
+  description: ''
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: AdventureWorksDWBuildVersion
+owner: dw-team
+subject_area: Warehouse
+attributes:
+- id: awdw2019.dbo.adventure_works_dw_build_version.db_version
+  logical:
+    name: DB Version
+    description: ''
+  physical:
+    name: DBVersion
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.adventure_works_dw_build_version.version_date
+  logical:
+    name: Version Date
+    description: ''
+  physical:
+    name: VersionDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []

@@ -1,0 +1,62 @@
+id: awdw2019.dbo.fact_internet_sales_reason
+kind: table
+logical:
+  name: Fact Internet Sales Reason
+  description: ''
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: FactInternetSalesReason
+owner: dw-team
+subject_area: Warehouse
+attributes:
+- id: awdw2019.dbo.fact_internet_sales_reason.sales_order_number
+  logical:
+    name: Sales Order Number
+    description: ''
+  physical:
+    name: SalesOrderNumber
+    type: nvarchar(20)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales_reason.sales_order_line_number
+  logical:
+    name: Sales Order Line Number
+    description: ''
+  physical:
+    name: SalesOrderLineNumber
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales_reason.sales_reason_key
+  logical:
+    name: Sales Reason Key
+    description: ''
+  physical:
+    name: SalesReasonKey
+    type: int
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - SalesOrderNumber
+  - SalesOrderLineNumber
+  - SalesReasonKey
+  unique: []
+indexes: []
+relationships:
+- id: awdw2019.rel.fact_internet_sales_reason__dim_sales_reason
+  to: awdw2019.dbo.dim_sales_reason
+  columns:
+    SalesReasonKey: SalesReasonKey
+  cardinality: many-to-one
+  identifying: true
+- id: awdw2019.rel.fact_internet_sales_reason__fact_internet_sales
+  to: awdw2019.dbo.fact_internet_sales
+  columns:
+    SalesOrderNumber: SalesOrderNumber
+    SalesOrderLineNumber: SalesOrderLineNumber
+  cardinality: many-to-one
+  identifying: true

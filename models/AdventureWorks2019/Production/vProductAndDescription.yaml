@@ -1,0 +1,87 @@
+id: aw2019.production.v_product_and_description
+kind: view
+logical:
+  name: Product And Description
+  description: Product names and descriptions. Product descriptions are provided in multiple languages.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: vProductAndDescription
+owner: production-team
+subject_area: Production
+attributes:
+- id: aw2019.production.v_product_and_description.product_id
+  logical:
+    name: Product Identifier
+    description: ''
+  physical:
+    name: ProductID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.v_product_and_description.name
+  logical:
+    name: Name
+    description: ''
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.v_product_and_description.product_model
+  logical:
+    name: Product Model
+    description: ''
+  physical:
+    name: ProductModel
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.v_product_and_description.culture_id
+  logical:
+    name: Culture Identifier
+    description: ''
+  physical:
+    name: CultureID
+    type: nchar(6)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.v_product_and_description.description
+  logical:
+    name: Description
+    description: ''
+  physical:
+    name: Description
+    type: nvarchar(400)
+    nullable: false
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []
+depends_on:
+- aw2019.production.product
+- aw2019.production.product_description
+- aw2019.production.product_model
+- aw2019.production.product_model_product_description_culture
+sql: |
+  CREATE VIEW [Production].[vProductAndDescription]
+  WITH SCHEMABINDING
+  AS
+  -- View (indexed or standard) to display products and product descriptions by language.
+  SELECT
+      p.[ProductID]
+      ,p.[Name]
+      ,pm.[Name] AS [ProductModel]
+      ,pmx.[CultureID]
+      ,pd.[Description]
+  FROM [Production].[Product] p
+      INNER JOIN [Production].[ProductModel] pm
+      ON p.[ProductModelID] = pm.[ProductModelID]
+      INNER JOIN [Production].[ProductModelProductDescriptionCulture] pmx
+      ON pm.[ProductModelID] = pmx.[ProductModelID]
+      INNER JOIN [Production].[ProductDescription] pd
+      ON pmx.[ProductDescriptionID] = pd.[ProductDescriptionID];

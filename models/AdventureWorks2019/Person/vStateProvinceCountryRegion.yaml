@@ -1,0 +1,100 @@
+id: aw2019.person.v_state_province_country_region
+kind: view
+logical:
+  name: State Province Country Region
+  description: Joins StateProvince table with CountryRegion table.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Person
+  name: vStateProvinceCountryRegion
+owner: person-team
+subject_area: Person
+attributes:
+- id: aw2019.person.v_state_province_country_region.state_province_id
+  logical:
+    name: State Province Identifier
+    description: ''
+  physical:
+    name: StateProvinceID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.v_state_province_country_region.state_province_code
+  logical:
+    name: State Province Code
+    description: ''
+  physical:
+    name: StateProvinceCode
+    type: nchar(3)
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.v_state_province_country_region.is_only_state_province_flag
+  logical:
+    name: Is Only State Province Flag
+    description: ''
+  physical:
+    name: IsOnlyStateProvinceFlag
+    type: bit
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.v_state_province_country_region.state_province_name
+  logical:
+    name: State Province Name
+    description: ''
+  physical:
+    name: StateProvinceName
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.v_state_province_country_region.territory_id
+  logical:
+    name: Territory Identifier
+    description: ''
+  physical:
+    name: TerritoryID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.v_state_province_country_region.country_region_code
+  logical:
+    name: Country Region Code
+    description: ''
+  physical:
+    name: CountryRegionCode
+    type: nvarchar(3)
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.v_state_province_country_region.country_region_name
+  logical:
+    name: Country Region Name
+    description: ''
+  physical:
+    name: CountryRegionName
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []
+depends_on:
+- aw2019.person.country_region
+- aw2019.person.state_province
+sql: |
+  CREATE VIEW [Person].[vStateProvinceCountryRegion]
+  WITH SCHEMABINDING
+  AS
+  SELECT
+      sp.[StateProvinceID]
+      ,sp.[StateProvinceCode]
+      ,sp.[IsOnlyStateProvinceFlag]
+      ,sp.[Name] AS [StateProvinceName]
+      ,sp.[TerritoryID]
+      ,cr.[CountryRegionCode]
+      ,cr.[Name] AS [CountryRegionName]
+  FROM [Person].[StateProvince] sp
+      INNER JOIN [Person].[CountryRegion] cr
+      ON sp.[CountryRegionCode] = cr.[CountryRegionCode];

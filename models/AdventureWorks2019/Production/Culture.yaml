@@ -1,0 +1,51 @@
+id: aw2019.production.culture
+kind: table
+logical:
+  name: Culture
+  description: Lookup table containing the languages in which some AdventureWorks data is stored.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: Culture
+owner: production-team
+subject_area: Production
+attributes:
+- id: aw2019.production.culture.culture_id
+  logical:
+    name: Culture Identifier
+    description: Primary key for Culture records.
+  physical:
+    name: CultureID
+    type: nchar(6)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.culture.name
+  logical:
+    name: Name
+    description: Culture description.
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.culture.modified_date
+  logical:
+    name: Modified Date
+    description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - CultureID
+  unique: []
+indexes:
+- name: AK_Culture_Name
+  columns:
+  - Name
+  unique: true
+relationships: []

@@ -1,0 +1,193 @@
+id: aw2019.human_resources.employee
+kind: table
+logical:
+  name: Employee
+  description: Employee information such as salary, department, and title.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: HumanResources
+  name: Employee
+owner: humanresources-team
+subject_area: HumanResources
+attributes:
+- id: aw2019.human_resources.employee.business_entity_id
+  logical:
+    name: Business Entity Identifier
+    description: Primary key for Employee records.  Foreign key to BusinessEntity.BusinessEntityID.
+  physical:
+    name: BusinessEntityID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.human_resources.employee.national_id_number
+  logical:
+    name: National Identifier Number
+    description: Unique national identification number such as a social security number.
+  physical:
+    name: NationalIDNumber
+    type: nvarchar(15)
+    nullable: false
+  classification: unclassified
+- id: aw2019.human_resources.employee.login_id
+  logical:
+    name: Login Identifier
+    description: Network login.
+  physical:
+    name: LoginID
+    type: nvarchar(256)
+    nullable: false
+  classification: unclassified
+- id: aw2019.human_resources.employee.organization_node
+  logical:
+    name: Organization Node
+    description: Where the employee is located in corporate hierarchy.
+  physical:
+    name: OrganizationNode
+    type: hierarchyid
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.employee.organization_level
+  logical:
+    name: Organization Level
+    description: The depth of the employee in the corporate hierarchy.
+  physical:
+    name: OrganizationLevel
+    type: smallint
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.employee.job_title
+  logical:
+    name: Job Title
+    description: Work title such as Buyer or Sales Representative.
+  physical:
+    name: JobTitle
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.human_resources.employee.birth_date
+  logical:
+    name: Birth Date
+    description: Date of birth.
+  physical:
+    name: BirthDate
+    type: date
+    nullable: false
+  classification: unclassified
+- id: aw2019.human_resources.employee.marital_status
+  logical:
+    name: Marital Status
+    description: M = Married, S = Single
+  physical:
+    name: MaritalStatus
+    type: nchar(1)
+    nullable: false
+  classification: unclassified
+- id: aw2019.human_resources.employee.gender
+  logical:
+    name: Gender
+    description: M = Male, F = Female
+  physical:
+    name: Gender
+    type: nchar(1)
+    nullable: false
+  classification: unclassified
+- id: aw2019.human_resources.employee.hire_date
+  logical:
+    name: Hire Date
+    description: Employee hired on this date.
+  physical:
+    name: HireDate
+    type: date
+    nullable: false
+  classification: unclassified
+- id: aw2019.human_resources.employee.salaried_flag
+  logical:
+    name: Salaried Flag
+    description: Job classification. 0 = Hourly, not exempt from collective bargaining. 1 = Salaried,
+      exempt from collective bargaining.
+  physical:
+    name: SalariedFlag
+    type: bit
+    nullable: false
+  classification: unclassified
+- id: aw2019.human_resources.employee.vacation_hours
+  logical:
+    name: Vacation Hours
+    description: Number of available vacation hours.
+  physical:
+    name: VacationHours
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: aw2019.human_resources.employee.sick_leave_hours
+  logical:
+    name: Sick Leave Hours
+    description: Number of available sick leave hours.
+  physical:
+    name: SickLeaveHours
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: aw2019.human_resources.employee.current_flag
+  logical:
+    name: Current Flag
+    description: 0 = Inactive, 1 = Active
+  physical:
+    name: CurrentFlag
+    type: bit
+    nullable: false
+  classification: unclassified
+- id: aw2019.human_resources.employee.rowguid
+  logical:
+    name: Rowguid
+    description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
+      sample.
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.human_resources.employee.modified_date
+  logical:
+    name: Modified Date
+    description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - BusinessEntityID
+  unique: []
+indexes:
+- name: AK_Employee_LoginID
+  columns:
+  - LoginID
+  unique: true
+- name: AK_Employee_NationalIDNumber
+  columns:
+  - NationalIDNumber
+  unique: true
+- name: AK_Employee_rowguid
+  columns:
+  - rowguid
+  unique: true
+- name: IX_Employee_OrganizationLevel_OrganizationNode
+  columns:
+  - OrganizationLevel
+  - OrganizationNode
+  unique: false
+- name: IX_Employee_OrganizationNode
+  columns:
+  - OrganizationNode
+  unique: false
+relationships:
+- id: aw2019.rel.employee__person
+  to: aw2019.person.person
+  columns:
+    BusinessEntityID: BusinessEntityID
+  cardinality: one-to-one
+  identifying: true

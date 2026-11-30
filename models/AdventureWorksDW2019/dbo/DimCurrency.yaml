@@ -1,0 +1,51 @@
+id: awdw2019.dbo.dim_currency
+kind: table
+logical:
+  name: Dim Currency
+  description: ''
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: DimCurrency
+owner: dw-team
+subject_area: Warehouse
+attributes:
+- id: awdw2019.dbo.dim_currency.currency_key
+  logical:
+    name: Currency Key
+    description: ''
+  physical:
+    name: CurrencyKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_currency.currency_alternate_key
+  logical:
+    name: Currency Alternate Key
+    description: ''
+  physical:
+    name: CurrencyAlternateKey
+    type: nchar(3)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_currency.currency_name
+  logical:
+    name: Currency Name
+    description: ''
+  physical:
+    name: CurrencyName
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - CurrencyKey
+  unique: []
+indexes:
+- name: AK_DimCurrency_CurrencyAlternateKey
+  columns:
+  - CurrencyAlternateKey
+  unique: true
+relationships: []

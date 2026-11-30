@@ -1,0 +1,53 @@
+id: awdw2019.dbo.dim_department_group
+kind: table
+logical:
+  name: Dim Department Group
+  description: ''
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: DimDepartmentGroup
+owner: dw-team
+subject_area: Warehouse
+attributes:
+- id: awdw2019.dbo.dim_department_group.department_group_key
+  logical:
+    name: Department Group Key
+    description: ''
+  physical:
+    name: DepartmentGroupKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_department_group.parent_department_group_key
+  logical:
+    name: Parent Department Group Key
+    description: ''
+  physical:
+    name: ParentDepartmentGroupKey
+    type: int
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_department_group.department_group_name
+  logical:
+    name: Department Group Name
+    description: ''
+  physical:
+    name: DepartmentGroupName
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+keys:
+  primary:
+  - DepartmentGroupKey
+  unique: []
+indexes: []
+relationships:
+- id: awdw2019.rel.dim_department_group__dim_department_group
+  to: awdw2019.dbo.dim_department_group
+  columns:
+    ParentDepartmentGroupKey: DepartmentGroupKey
+  cardinality: many-to-one
+  identifying: false

@@ -1,0 +1,96 @@
+id: awdw2019.dbo.fact_product_inventory
+kind: table
+logical:
+  name: Fact Product Inventory
+  description: ''
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: FactProductInventory
+owner: dw-team
+subject_area: Warehouse
+attributes:
+- id: awdw2019.dbo.fact_product_inventory.product_key
+  logical:
+    name: Product Key
+    description: ''
+  physical:
+    name: ProductKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_product_inventory.date_key
+  logical:
+    name: Date Key
+    description: ''
+  physical:
+    name: DateKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_product_inventory.movement_date
+  logical:
+    name: Movement Date
+    description: ''
+  physical:
+    name: MovementDate
+    type: date
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_product_inventory.unit_cost
+  logical:
+    name: Unit Cost
+    description: ''
+  physical:
+    name: UnitCost
+    type: money
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_product_inventory.units_in
+  logical:
+    name: Units In
+    description: ''
+  physical:
+    name: UnitsIn
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_product_inventory.units_out
+  logical:
+    name: Units Out
+    description: ''
+  physical:
+    name: UnitsOut
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_product_inventory.units_balance
+  logical:
+    name: Units Balance
+    description: ''
+  physical:
+    name: UnitsBalance
+    type: int
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - ProductKey
+  - DateKey
+  unique: []
+indexes: []
+relationships:
+- id: awdw2019.rel.fact_product_inventory__dim_date
+  to: awdw2019.dbo.dim_date
+  columns:
+    DateKey: DateKey
+  cardinality: many-to-one
+  identifying: true
+- id: awdw2019.rel.fact_product_inventory__dim_product
+  to: awdw2019.dbo.dim_product
+  columns:
+    ProductKey: ProductKey
+  cardinality: many-to-one
+  identifying: true

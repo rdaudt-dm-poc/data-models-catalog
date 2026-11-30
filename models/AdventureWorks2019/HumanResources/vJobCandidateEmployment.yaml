@@ -1,0 +1,150 @@
+id: aw2019.human_resources.v_job_candidate_employment
+kind: view
+logical:
+  name: Job Candidate Employment
+  description: Displays the content from each employement history related element in the xml column Resume
+    in the HumanResources.JobCandidate table. The content has been localized into French, Simplified Chinese
+    and Thai. Some data may not display correctly unless supplemental language support is installed.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: HumanResources
+  name: vJobCandidateEmployment
+owner: humanresources-team
+subject_area: HumanResources
+attributes:
+- id: aw2019.human_resources.v_job_candidate_employment.job_candidate_id
+  logical:
+    name: Job Candidate Identifier
+    description: ''
+  physical:
+    name: JobCandidateID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_employment.emp_start_date
+  logical:
+    name: Emp Start Date
+    description: ''
+  physical:
+    name: Emp.StartDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_employment.emp_end_date
+  logical:
+    name: Emp End Date
+    description: ''
+  physical:
+    name: Emp.EndDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_employment.emp_org_name
+  logical:
+    name: Emp Org Name
+    description: ''
+  physical:
+    name: Emp.OrgName
+    type: nvarchar(100)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_employment.emp_job_title
+  logical:
+    name: Emp Job Title
+    description: ''
+  physical:
+    name: Emp.JobTitle
+    type: nvarchar(100)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_employment.emp_responsibility
+  logical:
+    name: Emp Responsibility
+    description: ''
+  physical:
+    name: Emp.Responsibility
+    type: nvarchar(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_employment.emp_function_category
+  logical:
+    name: Emp Function Category
+    description: ''
+  physical:
+    name: Emp.FunctionCategory
+    type: nvarchar(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_employment.emp_industry_category
+  logical:
+    name: Emp Industry Category
+    description: ''
+  physical:
+    name: Emp.IndustryCategory
+    type: nvarchar(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_employment.emp_loc_country_region
+  logical:
+    name: Emp Loc Country Region
+    description: ''
+  physical:
+    name: Emp.Loc.CountryRegion
+    type: nvarchar(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_employment.emp_loc_state
+  logical:
+    name: Emp Loc State
+    description: ''
+  physical:
+    name: Emp.Loc.State
+    type: nvarchar(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_employment.emp_loc_city
+  logical:
+    name: Emp Loc City
+    description: ''
+  physical:
+    name: Emp.Loc.City
+    type: nvarchar(max)
+    nullable: true
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []
+depends_on:
+- aw2019.human_resources.job_candidate
+sql: |
+  CREATE VIEW [HumanResources].[vJobCandidateEmployment]
+  AS
+  SELECT
+      jc.[JobCandidateID]
+      ,CONVERT(datetime, REPLACE([Employment].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Emp.StartDate)[1]', 'nvarchar(20)') ,'Z', ''), 101) AS [Emp.StartDate]
+      ,CONVERT(datetime, REPLACE([Employment].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Emp.EndDate)[1]', 'nvarchar(20)') ,'Z', ''), 101) AS [Emp.EndDate]
+      ,[Employment].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Emp.OrgName)[1]', 'nvarchar(100)') AS [Emp.OrgName]
+      ,[Employment].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Emp.JobTitle)[1]', 'nvarchar(100)') AS [Emp.JobTitle]
+      ,[Employment].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Emp.Responsibility)[1]', 'nvarchar(max)') AS [Emp.Responsibility]
+      ,[Employment].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Emp.FunctionCategory)[1]', 'nvarchar(max)') AS [Emp.FunctionCategory]
+      ,[Employment].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Emp.IndustryCategory)[1]', 'nvarchar(max)') AS [Emp.IndustryCategory]
+      ,[Employment].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Emp.Location/Location/Loc.CountryRegion)[1]', 'nvarchar(max)') AS [Emp.Loc.CountryRegion]
+      ,[Employment].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Emp.Location/Location/Loc.State)[1]', 'nvarchar(max)') AS [Emp.Loc.State]
+      ,[Employment].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Emp.Location/Location/Loc.City)[1]', 'nvarchar(max)') AS [Emp.Loc.City]
+  FROM [HumanResources].[JobCandidate] jc
+  CROSS APPLY jc.[Resume].nodes(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+      /Resume/Employment') AS Employment(ref);

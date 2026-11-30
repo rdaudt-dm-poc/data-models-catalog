@@ -1,0 +1,167 @@
+id: aw2019.production.document
+kind: table
+logical:
+  name: Document
+  description: Product maintenance documents.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: Document
+owner: production-team
+subject_area: Production
+attributes:
+- id: aw2019.production.document.document_node
+  logical:
+    name: Document Node
+    description: Primary key for Document records.
+  physical:
+    name: DocumentNode
+    type: hierarchyid
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.document.document_level
+  logical:
+    name: Document Level
+    description: Depth in the document hierarchy.
+  physical:
+    name: DocumentLevel
+    type: smallint
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.document.title
+  logical:
+    name: Title
+    description: Title of the document.
+  physical:
+    name: Title
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.document.owner
+  logical:
+    name: Owner
+    description: Employee who controls the document.  Foreign key to Employee.BusinessEntityID
+  physical:
+    name: Owner
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.document.folder_flag
+  logical:
+    name: Folder Flag
+    description: 0 = This is a folder, 1 = This is a document.
+  physical:
+    name: FolderFlag
+    type: bit
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.document.file_name
+  logical:
+    name: File Name
+    description: File name of the document
+  physical:
+    name: FileName
+    type: nvarchar(400)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.document.file_extension
+  logical:
+    name: File Extension
+    description: File extension indicating the document type. For example, .doc or .txt.
+  physical:
+    name: FileExtension
+    type: nvarchar(8)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.document.revision
+  logical:
+    name: Revision
+    description: Revision number of the document.
+  physical:
+    name: Revision
+    type: nchar(5)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.document.change_number
+  logical:
+    name: Change Number
+    description: Engineering change approval number.
+  physical:
+    name: ChangeNumber
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.document.status
+  logical:
+    name: Status
+    description: 1 = Pending approval, 2 = Approved, 3 = Obsolete
+  physical:
+    name: Status
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.document.document_summary
+  logical:
+    name: Document Summary
+    description: Document abstract.
+  physical:
+    name: DocumentSummary
+    type: nvarchar(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.document.document
+  logical:
+    name: Document
+    description: Complete document.
+  physical:
+    name: Document
+    type: varbinary(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.document.rowguid
+  logical:
+    name: Rowguid
+    description: ROWGUIDCOL number uniquely identifying the record. Required for FileStream.
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.document.modified_date
+  logical:
+    name: Modified Date
+    description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - DocumentNode
+  unique:
+  - - rowguid
+indexes:
+- name: AK_Document_DocumentLevel_DocumentNode
+  columns:
+  - DocumentLevel
+  - DocumentNode
+  unique: true
+- name: AK_Document_rowguid
+  columns:
+  - rowguid
+  unique: true
+- name: IX_Document_FileName_Revision
+  columns:
+  - FileName
+  - Revision
+  unique: false
+relationships:
+- id: aw2019.rel.document__employee
+  to: aw2019.human_resources.employee
+  columns:
+    Owner: BusinessEntityID
+  cardinality: many-to-one
+  identifying: false

@@ -1,0 +1,172 @@
+id: aw2019.sales.v_person_demographics
+kind: view
+logical:
+  name: Person Demographics
+  description: Displays the content from each element in the xml column Demographics for each customer
+    in the Person.Person table.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: vPersonDemographics
+owner: sales-team
+subject_area: Sales
+attributes:
+- id: aw2019.sales.v_person_demographics.business_entity_id
+  logical:
+    name: Business Entity Identifier
+    description: ''
+  physical:
+    name: BusinessEntityID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.v_person_demographics.total_purchase_ytd
+  logical:
+    name: Total Purchase YTD
+    description: ''
+  physical:
+    name: TotalPurchaseYTD
+    type: money
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_person_demographics.date_first_purchase
+  logical:
+    name: Date First Purchase
+    description: ''
+  physical:
+    name: DateFirstPurchase
+    type: datetime
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_person_demographics.birth_date
+  logical:
+    name: Birth Date
+    description: ''
+  physical:
+    name: BirthDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_person_demographics.marital_status
+  logical:
+    name: Marital Status
+    description: ''
+  physical:
+    name: MaritalStatus
+    type: nvarchar(1)
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_person_demographics.yearly_income
+  logical:
+    name: Yearly Income
+    description: ''
+  physical:
+    name: YearlyIncome
+    type: nvarchar(30)
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_person_demographics.gender
+  logical:
+    name: Gender
+    description: ''
+  physical:
+    name: Gender
+    type: nvarchar(1)
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_person_demographics.total_children
+  logical:
+    name: Total Children
+    description: ''
+  physical:
+    name: TotalChildren
+    type: int
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_person_demographics.number_children_at_home
+  logical:
+    name: Number Children At Home
+    description: ''
+  physical:
+    name: NumberChildrenAtHome
+    type: int
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_person_demographics.education
+  logical:
+    name: Education
+    description: ''
+  physical:
+    name: Education
+    type: nvarchar(30)
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_person_demographics.occupation
+  logical:
+    name: Occupation
+    description: ''
+  physical:
+    name: Occupation
+    type: nvarchar(30)
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_person_demographics.home_owner_flag
+  logical:
+    name: Home Owner Flag
+    description: ''
+  physical:
+    name: HomeOwnerFlag
+    type: bit
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_person_demographics.number_cars_owned
+  logical:
+    name: Number Cars Owned
+    description: ''
+  physical:
+    name: NumberCarsOwned
+    type: int
+    nullable: true
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []
+depends_on:
+- aw2019.person.person
+sql: |
+  CREATE VIEW [Sales].[vPersonDemographics]
+  AS
+  SELECT
+      p.[BusinessEntityID]
+      ,[IndividualSurvey].[ref].[value](N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/IndividualSurvey";
+          TotalPurchaseYTD[1]', 'money') AS [TotalPurchaseYTD]
+      ,CONVERT(datetime, REPLACE([IndividualSurvey].[ref].[value](N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/IndividualSurvey";
+          DateFirstPurchase[1]', 'nvarchar(20)') ,'Z', ''), 101) AS [DateFirstPurchase]
+      ,CONVERT(datetime, REPLACE([IndividualSurvey].[ref].[value](N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/IndividualSurvey";
+          BirthDate[1]', 'nvarchar(20)') ,'Z', ''), 101) AS [BirthDate]
+      ,[IndividualSurvey].[ref].[value](N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/IndividualSurvey";
+          MaritalStatus[1]', 'nvarchar(1)') AS [MaritalStatus]
+      ,[IndividualSurvey].[ref].[value](N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/IndividualSurvey";
+          YearlyIncome[1]', 'nvarchar(30)') AS [YearlyIncome]
+      ,[IndividualSurvey].[ref].[value](N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/IndividualSurvey";
+          Gender[1]', 'nvarchar(1)') AS [Gender]
+      ,[IndividualSurvey].[ref].[value](N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/IndividualSurvey";
+          TotalChildren[1]', 'integer') AS [TotalChildren]
+      ,[IndividualSurvey].[ref].[value](N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/IndividualSurvey";
+          NumberChildrenAtHome[1]', 'integer') AS [NumberChildrenAtHome]
+      ,[IndividualSurvey].[ref].[value](N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/IndividualSurvey";
+          Education[1]', 'nvarchar(30)') AS [Education]
+      ,[IndividualSurvey].[ref].[value](N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/IndividualSurvey";
+          Occupation[1]', 'nvarchar(30)') AS [Occupation]
+      ,[IndividualSurvey].[ref].[value](N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/IndividualSurvey";
+          HomeOwnerFlag[1]', 'bit') AS [HomeOwnerFlag]
+      ,[IndividualSurvey].[ref].[value](N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/IndividualSurvey";
+          NumberCarsOwned[1]', 'integer') AS [NumberCarsOwned]
+  FROM [Person].[Person] p
+  CROSS APPLY p.[Demographics].nodes(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/IndividualSurvey";
+      /IndividualSurvey') AS [IndividualSurvey](ref)
+  WHERE [Demographics] IS NOT NULL;

@@ -1,0 +1,51 @@
+id: aw2019.production.scrap_reason
+kind: table
+logical:
+  name: Scrap Reason
+  description: Manufacturing failure reasons lookup table.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: ScrapReason
+owner: production-team
+subject_area: Production
+attributes:
+- id: aw2019.production.scrap_reason.scrap_reason_id
+  logical:
+    name: Scrap Reason Identifier
+    description: Primary key for ScrapReason records.
+  physical:
+    name: ScrapReasonID
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.scrap_reason.name
+  logical:
+    name: Name
+    description: Failure description.
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.scrap_reason.modified_date
+  logical:
+    name: Modified Date
+    description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - ScrapReasonID
+  unique: []
+indexes:
+- name: AK_ScrapReason_Name
+  columns:
+  - Name
+  unique: true
+relationships: []

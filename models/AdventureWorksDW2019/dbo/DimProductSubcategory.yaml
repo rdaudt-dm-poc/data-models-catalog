@@ -1,0 +1,81 @@
+id: awdw2019.dbo.dim_product_subcategory
+kind: table
+logical:
+  name: Dim Product Subcategory
+  description: ''
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: DimProductSubcategory
+owner: dw-team
+subject_area: Warehouse
+attributes:
+- id: awdw2019.dbo.dim_product_subcategory.product_subcategory_key
+  logical:
+    name: Product Subcategory Key
+    description: ''
+  physical:
+    name: ProductSubcategoryKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_product_subcategory.product_subcategory_alternate_key
+  logical:
+    name: Product Subcategory Alternate Key
+    description: ''
+  physical:
+    name: ProductSubcategoryAlternateKey
+    type: int
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_product_subcategory.english_product_subcategory_name
+  logical:
+    name: English Product Subcategory Name
+    description: ''
+  physical:
+    name: EnglishProductSubcategoryName
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_product_subcategory.spanish_product_subcategory_name
+  logical:
+    name: Spanish Product Subcategory Name
+    description: ''
+  physical:
+    name: SpanishProductSubcategoryName
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_product_subcategory.french_product_subcategory_name
+  logical:
+    name: French Product Subcategory Name
+    description: ''
+  physical:
+    name: FrenchProductSubcategoryName
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_product_subcategory.product_category_key
+  logical:
+    name: Product Category Key
+    description: ''
+  physical:
+    name: ProductCategoryKey
+    type: int
+    nullable: true
+  classification: unclassified
+keys:
+  primary:
+  - ProductSubcategoryKey
+  unique:
+  - - ProductSubcategoryAlternateKey
+indexes: []
+relationships:
+- id: awdw2019.rel.dim_product_subcategory__dim_product_category
+  to: awdw2019.dbo.dim_product_category
+  columns:
+    ProductCategoryKey: ProductCategoryKey
+  cardinality: many-to-one
+  identifying: false

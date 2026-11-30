@@ -1,0 +1,125 @@
+id: awdw2019.dbo.dim_geography
+kind: table
+logical:
+  name: Dim Geography
+  description: ''
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: DimGeography
+owner: dw-team
+subject_area: Warehouse
+attributes:
+- id: awdw2019.dbo.dim_geography.geography_key
+  logical:
+    name: Geography Key
+    description: ''
+  physical:
+    name: GeographyKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_geography.city
+  logical:
+    name: City
+    description: ''
+  physical:
+    name: City
+    type: nvarchar(30)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_geography.state_province_code
+  logical:
+    name: State Province Code
+    description: ''
+  physical:
+    name: StateProvinceCode
+    type: nvarchar(3)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_geography.state_province_name
+  logical:
+    name: State Province Name
+    description: ''
+  physical:
+    name: StateProvinceName
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_geography.country_region_code
+  logical:
+    name: Country Region Code
+    description: ''
+  physical:
+    name: CountryRegionCode
+    type: nvarchar(3)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_geography.english_country_region_name
+  logical:
+    name: English Country Region Name
+    description: ''
+  physical:
+    name: EnglishCountryRegionName
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_geography.spanish_country_region_name
+  logical:
+    name: Spanish Country Region Name
+    description: ''
+  physical:
+    name: SpanishCountryRegionName
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_geography.french_country_region_name
+  logical:
+    name: French Country Region Name
+    description: ''
+  physical:
+    name: FrenchCountryRegionName
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_geography.postal_code
+  logical:
+    name: Postal Code
+    description: ''
+  physical:
+    name: PostalCode
+    type: nvarchar(15)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_geography.sales_territory_key
+  logical:
+    name: Sales Territory Key
+    description: ''
+  physical:
+    name: SalesTerritoryKey
+    type: int
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_geography.ip_address_locator
+  logical:
+    name: Ip Address Locator
+    description: ''
+  physical:
+    name: IpAddressLocator
+    type: nvarchar(15)
+    nullable: true
+  classification: unclassified
+keys:
+  primary:
+  - GeographyKey
+  unique: []
+indexes: []
+relationships:
+- id: awdw2019.rel.dim_geography__dim_sales_territory
+  to: awdw2019.dbo.dim_sales_territory
+  columns:
+    SalesTerritoryKey: SalesTerritoryKey
+  cardinality: many-to-one
+  identifying: false

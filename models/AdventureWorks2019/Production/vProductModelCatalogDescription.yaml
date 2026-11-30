@@ -1,0 +1,309 @@
+id: aw2019.production.v_product_model_catalog_description
+kind: view
+logical:
+  name: Product Model Catalog Description
+  description: Displays the content from each element in the xml column CatalogDescription for each product
+    in the Production.ProductModel table that has catalog data.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: vProductModelCatalogDescription
+owner: production-team
+subject_area: Production
+attributes:
+- id: aw2019.production.v_product_model_catalog_description.product_model_id
+  logical:
+    name: Product Model Identifier
+    description: ''
+  physical:
+    name: ProductModelID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.name
+  logical:
+    name: Name
+    description: ''
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.summary
+  logical:
+    name: Summary
+    description: ''
+  physical:
+    name: Summary
+    type: nvarchar(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.manufacturer
+  logical:
+    name: Manufacturer
+    description: ''
+  physical:
+    name: Manufacturer
+    type: nvarchar(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.copyright
+  logical:
+    name: Copyright
+    description: ''
+  physical:
+    name: Copyright
+    type: nvarchar(30)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.product_url
+  logical:
+    name: Product URL
+    description: ''
+  physical:
+    name: ProductURL
+    type: nvarchar(256)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.warranty_period
+  logical:
+    name: Warranty Period
+    description: ''
+  physical:
+    name: WarrantyPeriod
+    type: nvarchar(256)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.warranty_description
+  logical:
+    name: Warranty Description
+    description: ''
+  physical:
+    name: WarrantyDescription
+    type: nvarchar(256)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.no_of_years
+  logical:
+    name: No Of Years
+    description: ''
+  physical:
+    name: NoOfYears
+    type: nvarchar(256)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.maintenance_description
+  logical:
+    name: Maintenance Description
+    description: ''
+  physical:
+    name: MaintenanceDescription
+    type: nvarchar(256)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.wheel
+  logical:
+    name: Wheel
+    description: ''
+  physical:
+    name: Wheel
+    type: nvarchar(256)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.saddle
+  logical:
+    name: Saddle
+    description: ''
+  physical:
+    name: Saddle
+    type: nvarchar(256)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.pedal
+  logical:
+    name: Pedal
+    description: ''
+  physical:
+    name: Pedal
+    type: nvarchar(256)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.bike_frame
+  logical:
+    name: Bike Frame
+    description: ''
+  physical:
+    name: BikeFrame
+    type: nvarchar(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.crankset
+  logical:
+    name: Crankset
+    description: ''
+  physical:
+    name: Crankset
+    type: nvarchar(256)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.picture_angle
+  logical:
+    name: Picture Angle
+    description: ''
+  physical:
+    name: PictureAngle
+    type: nvarchar(256)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.picture_size
+  logical:
+    name: Picture Size
+    description: ''
+  physical:
+    name: PictureSize
+    type: nvarchar(256)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.product_photo_id
+  logical:
+    name: Product Photo Identifier
+    description: ''
+  physical:
+    name: ProductPhotoID
+    type: nvarchar(256)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.material
+  logical:
+    name: Material
+    description: ''
+  physical:
+    name: Material
+    type: nvarchar(256)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.color
+  logical:
+    name: Color
+    description: ''
+  physical:
+    name: Color
+    type: nvarchar(256)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.product_line
+  logical:
+    name: Product Line
+    description: ''
+  physical:
+    name: ProductLine
+    type: nvarchar(256)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.style
+  logical:
+    name: Style
+    description: ''
+  physical:
+    name: Style
+    type: nvarchar(256)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.rider_experience
+  logical:
+    name: Rider Experience
+    description: ''
+  physical:
+    name: RiderExperience
+    type: nvarchar(1024)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.rowguid
+  logical:
+    name: Rowguid
+    description: ''
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.v_product_model_catalog_description.modified_date
+  logical:
+    name: Modified Date
+    description: ''
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []
+depends_on:
+- aw2019.production.product_model
+sql: |
+  CREATE VIEW [Production].[vProductModelCatalogDescription]
+  AS
+  SELECT
+      [ProductModelID]
+      ,[Name]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          declare namespace html="http://www.w3.org/1999/xhtml";
+          (/p1:ProductDescription/p1:Summary/html:p)[1]', 'nvarchar(max)') AS [Summary]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          (/p1:ProductDescription/p1:Manufacturer/p1:Name)[1]', 'nvarchar(max)') AS [Manufacturer]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          (/p1:ProductDescription/p1:Manufacturer/p1:Copyright)[1]', 'nvarchar(30)') AS [Copyright]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          (/p1:ProductDescription/p1:Manufacturer/p1:ProductURL)[1]', 'nvarchar(256)') AS [ProductURL]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          declare namespace wm="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelWarrAndMain";
+          (/p1:ProductDescription/p1:Features/wm:Warranty/wm:WarrantyPeriod)[1]', 'nvarchar(256)') AS [WarrantyPeriod]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          declare namespace wm="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelWarrAndMain";
+          (/p1:ProductDescription/p1:Features/wm:Warranty/wm:Description)[1]', 'nvarchar(256)') AS [WarrantyDescription]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          declare namespace wm="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelWarrAndMain";
+          (/p1:ProductDescription/p1:Features/wm:Maintenance/wm:NoOfYears)[1]', 'nvarchar(256)') AS [NoOfYears]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          declare namespace wm="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelWarrAndMain";
+          (/p1:ProductDescription/p1:Features/wm:Maintenance/wm:Description)[1]', 'nvarchar(256)') AS [MaintenanceDescription]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          declare namespace wf="http://www.adventure-works.com/schemas/OtherFeatures";
+          (/p1:ProductDescription/p1:Features/wf:wheel)[1]', 'nvarchar(256)') AS [Wheel]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          declare namespace wf="http://www.adventure-works.com/schemas/OtherFeatures";
+          (/p1:ProductDescription/p1:Features/wf:saddle)[1]', 'nvarchar(256)') AS [Saddle]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          declare namespace wf="http://www.adventure-works.com/schemas/OtherFeatures";
+          (/p1:ProductDescription/p1:Features/wf:pedal)[1]', 'nvarchar(256)') AS [Pedal]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          declare namespace wf="http://www.adventure-works.com/schemas/OtherFeatures";
+          (/p1:ProductDescription/p1:Features/wf:BikeFrame)[1]', 'nvarchar(max)') AS [BikeFrame]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          declare namespace wf="http://www.adventure-works.com/schemas/OtherFeatures";
+          (/p1:ProductDescription/p1:Features/wf:crankset)[1]', 'nvarchar(256)') AS [Crankset]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          (/p1:ProductDescription/p1:Picture/p1:Angle)[1]', 'nvarchar(256)') AS [PictureAngle]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          (/p1:ProductDescription/p1:Picture/p1:Size)[1]', 'nvarchar(256)') AS [PictureSize]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          (/p1:ProductDescription/p1:Picture/p1:ProductPhotoID)[1]', 'nvarchar(256)') AS [ProductPhotoID]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          (/p1:ProductDescription/p1:Specifications/Material)[1]', 'nvarchar(256)') AS [Material]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          (/p1:ProductDescription/p1:Specifications/Color)[1]', 'nvarchar(256)') AS [Color]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          (/p1:ProductDescription/p1:Specifications/ProductLine)[1]', 'nvarchar(256)') AS [ProductLine]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          (/p1:ProductDescription/p1:Specifications/Style)[1]', 'nvarchar(256)') AS [Style]
+      ,[CatalogDescription].value(N'declare namespace p1="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelDescription";
+          (/p1:ProductDescription/p1:Specifications/RiderExperience)[1]', 'nvarchar(1024)') AS [RiderExperience]
+      ,[rowguid]
+      ,[ModifiedDate]
+  FROM [Production].[ProductModel]
+  WHERE [CatalogDescription] IS NOT NULL;

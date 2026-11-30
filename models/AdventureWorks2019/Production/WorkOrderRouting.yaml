@@ -1,0 +1,146 @@
+id: aw2019.production.work_order_routing
+kind: table
+logical:
+  name: Work Order Routing
+  description: Work order details.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: WorkOrderRouting
+owner: production-team
+subject_area: Production
+attributes:
+- id: aw2019.production.work_order_routing.work_order_id
+  logical:
+    name: Work Order Identifier
+    description: Primary key. Foreign key to WorkOrder.WorkOrderID.
+  physical:
+    name: WorkOrderID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.work_order_routing.product_id
+  logical:
+    name: Product Identifier
+    description: Primary key. Foreign key to Product.ProductID.
+  physical:
+    name: ProductID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.work_order_routing.operation_sequence
+  logical:
+    name: Operation Sequence
+    description: Primary key. Indicates the manufacturing process sequence.
+  physical:
+    name: OperationSequence
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.work_order_routing.location_id
+  logical:
+    name: Location Identifier
+    description: Manufacturing location where the part is processed. Foreign key to Location.LocationID.
+  physical:
+    name: LocationID
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.work_order_routing.scheduled_start_date
+  logical:
+    name: Scheduled Start Date
+    description: Planned manufacturing start date.
+  physical:
+    name: ScheduledStartDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.work_order_routing.scheduled_end_date
+  logical:
+    name: Scheduled End Date
+    description: Planned manufacturing end date.
+  physical:
+    name: ScheduledEndDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.work_order_routing.actual_start_date
+  logical:
+    name: Actual Start Date
+    description: Actual start date.
+  physical:
+    name: ActualStartDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.work_order_routing.actual_end_date
+  logical:
+    name: Actual End Date
+    description: Actual end date.
+  physical:
+    name: ActualEndDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.work_order_routing.actual_resource_hrs
+  logical:
+    name: Actual Resource Hrs
+    description: Number of manufacturing hours used.
+  physical:
+    name: ActualResourceHrs
+    type: decimal(9,4)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.work_order_routing.planned_cost
+  logical:
+    name: Planned Cost
+    description: Estimated manufacturing cost.
+  physical:
+    name: PlannedCost
+    type: money
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.work_order_routing.actual_cost
+  logical:
+    name: Actual Cost
+    description: Actual manufacturing cost.
+  physical:
+    name: ActualCost
+    type: money
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.work_order_routing.modified_date
+  logical:
+    name: Modified Date
+    description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - WorkOrderID
+  - ProductID
+  - OperationSequence
+  unique: []
+indexes:
+- name: IX_WorkOrderRouting_ProductID
+  columns:
+  - ProductID
+  unique: false
+relationships:
+- id: aw2019.rel.work_order_routing__location
+  to: aw2019.production.location
+  columns:
+    LocationID: LocationID
+  cardinality: many-to-one
+  identifying: false
+- id: aw2019.rel.work_order_routing__work_order
+  to: aw2019.production.work_order
+  columns:
+    WorkOrderID: WorkOrderID
+  cardinality: many-to-one
+  identifying: true
