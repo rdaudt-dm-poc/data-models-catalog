@@ -17,11 +17,8 @@ the DA pushed, and the origin label comes from who opened the pull request.
 
 ## Set up once
 
-    git clone https://roquedaudt@github.com/rdaudt-dm-poc/data-models-catalog.git D:\projects\dmc-team
-    git -C D:\projects\data-models-catalog remote set-url origin https://rdaudt@github.com/rdaudt-dm-poc/data-models-catalog.git
-
-Sign in as the account named in the URL when Git asks. After the first project
-team push, check on the repository's **Activity** page that `roquedaudt` pushed it.
+Follow [the setup guide](demo-setup.md): tools, the two clones, both sign-ins and
+a check that each clone pushes as its own account.
 
 ## How to start a scenario
 
