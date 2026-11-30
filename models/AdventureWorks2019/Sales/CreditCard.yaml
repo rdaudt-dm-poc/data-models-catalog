@@ -20,7 +20,6 @@ attributes:
     name: CreditCardID
     type: int
     nullable: false
-  classification: unclassified
 - id: aw2019.sales.credit_card.card_type
   logical:
     name: Card Type
@@ -29,7 +28,6 @@ attributes:
     name: CardType
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: aw2019.sales.credit_card.card_number
   logical:
     name: Card Number
@@ -38,7 +36,6 @@ attributes:
     name: CardNumber
     type: nvarchar(25)
     nullable: false
-  classification: unclassified
 - id: aw2019.sales.credit_card.exp_month
   logical:
     name: Exp Month
@@ -47,7 +44,6 @@ attributes:
     name: ExpMonth
     type: tinyint
     nullable: false
-  classification: unclassified
 - id: aw2019.sales.credit_card.exp_year
   logical:
     name: Exp Year
@@ -56,7 +52,6 @@ attributes:
     name: ExpYear
     type: smallint
     nullable: false
-  classification: unclassified
 - id: aw2019.sales.credit_card.modified_date
   logical:
     name: Modified Date
@@ -65,7 +60,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - CreditCardID
