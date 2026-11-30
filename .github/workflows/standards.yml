@@ -7,7 +7,8 @@ on:
     # Only PRs into main: checks attach to the commit, so a run against another
     # base could turn a failing commit green.
     branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
+    # edited: adding a justification to the description reruns I-01
+    types: [opened, synchronize, reopened, ready_for_review, edited]
 
 permissions:
   contents: read
@@ -41,9 +42,11 @@ jobs:
       - env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BODY: ${{ github.event.pull_request.body }}
         run: |
+          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr-body.md"
           git fetch --no-tags origin "$HEAD_SHA"
-          python -m tools.standards "$BASE_SHA" "$HEAD_SHA" --report "$RUNNER_TEMP/check.json"
+          python -m tools.standards "$BASE_SHA" "$HEAD_SHA" --report "$RUNNER_TEMP/check.json" --pr-body "$RUNNER_TEMP/pr-body.md"
 
       - name: Report the standards check
         if: always() && steps.app.outcome == 'success'
