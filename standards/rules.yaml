@@ -136,7 +136,7 @@
   enforcement: both
   source: DM-STD-01 §7.1
   examples: {good: [justification given for a rename], bad: [silent column drop under a report]}
-  not_enforced: Needs the diff classification and impact report, which are the next build step.
+  # The PR description must have a line starting "Justification:".
 - id: I-02
   title: Dependent views updated
   statement: Views that depend on a changed column are updated in the same PR, or listed as accepted breakage.

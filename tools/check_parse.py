@@ -17,6 +17,14 @@ def parse_errors(files: dict[str, str]) -> list[str]:
     return errors
 
 
+def load_change(base: str, head: str) -> tuple[dict[str, str], dict[str, str]]:
+    """Model files where the branch left base, and at head."""
+    fork_point = subprocess.run(
+        ["git", "merge-base", base, head], capture_output=True, check=True, text=True
+    ).stdout.strip()
+    return model_files(fork_point), model_files(head)
+
+
 def model_files(head: str, repo=".") -> dict[str, str]:
     """Every file under models/ at the given commit, read from git objects.
 

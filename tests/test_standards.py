@@ -6,7 +6,8 @@ import yaml
 
 from tools import checks
 from tools.rules_md import render
-from tools.standards import new_findings, report
+from tools.lineage import FileLineage
+from tools.standards import CHANGE_RULES, change_findings, new_findings, report
 
 ROOT = Path(__file__).parent.parent
 RULES = yaml.safe_load((ROOT / "standards" / "rules.yaml").read_text(encoding="utf-8"))
@@ -164,7 +165,7 @@ def test_report_fails_on_blocking_findings_and_points_at_the_line():
 def test_advisory_findings_alone_do_not_fail_the_check():
     found = new_findings({}, {"models/x.yaml": with_column("Paid", "bit")}, RULES, [])
 
-    payload = report(found, {})
+    payload = report(found, {"models/x.yaml": ""})
 
     assert payload["conclusion"] == "success"
     assert payload["output"]["annotations"][0]["annotation_level"] == "warning"
@@ -174,7 +175,7 @@ def test_every_deterministic_rule_has_a_check_or_says_why_not():
     enforced = {r["id"] for r in RULES
                 if r["enforcement"] in ("deterministic", "both") and "not_enforced" not in r}
 
-    assert enforced == set(checks.CHECKS)
+    assert enforced == set(checks.CHECKS) | CHANGE_RULES
 
 
 def test_rules_md_is_up_to_date():
@@ -213,3 +214,22 @@ def test_every_word_list_in_the_catalog_holds_only_text():
     for rule in RULES:
         for words in rule.get("params", {}).values():
             assert all(isinstance(word, str) for word in words), rule["id"]
+
+
+def test_i_01_asks_for_a_justification_when_something_downstream_uses_the_change():
+    base = {"models/x.yaml": with_column("Total")}
+    head = {"models/x.yaml": invoice()}
+    graph = FileLineage({"generated_at": "2026-11-29", "consumers": [
+        {"name": "Report", "reads": "AW.S.Invoice", "select_star": True, "tolerance": "strict"}],
+        "edges": []})
+
+    found = change_findings(base, head, RULES, [], graph, "")
+
+    assert [(f.rule, f.element) for f in found] == [("I-01", "aw.s.invoice.total")]
+    assert change_findings(base, head, RULES, [], graph, "Justification: unused") == []
+
+
+def test_an_annotation_is_left_out_for_a_file_the_change_removed():
+    found = new_findings({}, {"models/x.yaml": with_column("due_date")}, RULES, [])
+
+    assert report(found, {})["output"]["annotations"] == []

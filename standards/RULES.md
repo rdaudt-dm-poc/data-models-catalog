@@ -19,5 +19,5 @@ Checks report only violations that a pull request introduces.
 | T-01 | No deprecated types (text, ntext, image). | blocking | validator |
 | T-02 | Yes/no attributes use bit and end in Flag. | advisory | validator and AI reviewer |
 | C-01 | Attributes holding personal information are classified pii. | blocking | validator and AI reviewer |
-| I-01 | Breaking changes (drop, rename, type narrowing, nullability tightening) with downstream consumers carry a justification in the PR. | blocking | not enforced yet |
+| I-01 | Breaking changes (drop, rename, type narrowing, nullability tightening) with downstream consumers carry a justification in the PR. | blocking | validator and AI reviewer |
 | I-02 | Views that depend on a changed column are updated in the same PR, or listed as accepted breakage. | blocking | AI reviewer |

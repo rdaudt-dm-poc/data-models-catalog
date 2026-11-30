@@ -12,6 +12,7 @@ Status: models and lineage are loaded from the AdventureWorks sample databases.
 |---|---|
 | `models/<Database>/<Schema>/<Object>.yaml` | One file per table or view: 91 from AdventureWorks2019, 35 from AdventureWorksDW2019 |
 | `standards/RULES.md` | The 15 modeling standards (source: `rules.yaml`). Only violations a change introduces are reported |
+| `tools/impact.py` | Posts an impact report on each pull request: what is downstream of the change, with a diagram |
 | `schema/model.schema.json` | The structure every model file must pass |
 | `lineage/lineage.json` | View dependencies (real) plus ETL and report links (synthetic, flagged) |
 | `tools/extract/` | `python -m tools.extract` regenerates the files from SQL Server |
