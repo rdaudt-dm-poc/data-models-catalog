@@ -1,0 +1,20 @@
+{
+  "edges": [
+    {"from": "AdventureWorks2019.Sales.SalesOrderHeader", "to": "AdventureWorksDW2019.dbo.FactInternetSales",
+     "via": "etl_sales_load", "columns": [["SalesOrderNumber", "SalesOrderNumber"], ["OrderDate", "OrderDateKey"]]},
+    {"from": "AdventureWorks2019.Sales.SalesOrderDetail", "to": "AdventureWorksDW2019.dbo.FactInternetSales",
+     "via": "etl_sales_load", "columns": [["CarrierTrackingNumber", "CarrierTrackingNumber"], ["OrderQty", "OrderQuantity"], ["UnitPrice", "UnitPrice"]]},
+    {"from": "AdventureWorks2019.Person.Person", "to": "AdventureWorksDW2019.dbo.DimCustomer",
+     "via": "etl_customer_load", "columns": [["FirstName", "FirstName"], ["MiddleName", "MiddleName"], ["LastName", "LastName"]]},
+    {"from": "AdventureWorks2019.Sales.Customer", "to": "AdventureWorksDW2019.dbo.DimCustomer",
+     "via": "etl_customer_load", "columns": [["AccountNumber", "CustomerAlternateKey"]]},
+    {"from": "AdventureWorks2019.Production.Product", "to": "AdventureWorksDW2019.dbo.DimProduct",
+     "via": "etl_product_load", "columns": [["Name", "EnglishProductName"], ["ProductNumber", "ProductAlternateKey"]]}
+  ],
+  "consumers": [
+    {"name": "Sales Overview report", "reads": "AdventureWorksDW2019.dbo.FactInternetSales",
+     "select_star": true, "tolerance": "strict", "owner": "finance-bi"},
+    {"name": "Customer mailing extract", "reads": "AdventureWorksDW2019.dbo.DimCustomer",
+     "select_star": false, "tolerance": "tolerant", "owner": "marketing-bi"}
+  ]
+}

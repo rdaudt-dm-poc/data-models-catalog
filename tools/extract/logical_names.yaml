@@ -1,0 +1,8 @@
+# Hand-polished logical names for the demo objects. All others are generated
+# from physical names (AdventureWorks has no logical model).
+AdventureWorks2019.Sales.SalesOrderHeader: Sales Order
+AdventureWorks2019.Sales.SalesOrderDetail: Sales Order Line
+AdventureWorks2019.Sales.Customer: Customer
+AdventureWorks2019.Person.Person: Person
+AdventureWorksDW2019.dbo.FactInternetSales: Internet Sales
+AdventureWorksDW2019.dbo.DimCustomer: Customer Dimension

@@ -40,12 +40,11 @@ jobs:
 
       - id: check
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           git fetch --no-tags origin "$HEAD_SHA"
           set -o pipefail
-          python tools/check_parse.py "$BASE_SHA" "$HEAD_SHA" | tee "$RUNNER_TEMP/result.txt"
+          python -m tools.validate "$HEAD_SHA" | tee "$RUNNER_TEMP/result.txt"
 
       - name: Report the model-schema check
         if: always() && steps.app.outcome == 'success'
