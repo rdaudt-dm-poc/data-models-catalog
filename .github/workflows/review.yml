@@ -1,22 +1,29 @@
 name: review
 
-# Posts the impact report. Runs main's tools and lineage; the PR's files are
-# fetched as git objects and read as data. Not a required check.
+# Posts the impact report and runs the AI review. Runs main's tools, rules, skill
+# and lineage; the PR's files are fetched as git objects and read as data.
+# The required check "ai-review" is reported by the App, from the publish job.
 on:
   pull_request_target:
+    # Only PRs into main: checks attach to the commit, so a run against another
+    # base could turn a failing commit green.
     branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
+    # edited: the AI also judges the PR description
+    types: [opened, synchronize, reopened, edited]
 
 permissions:
   contents: read
 
 concurrency:
-  group: review-${{ github.event.pull_request.number }}
+  # A title-only edit gets its own group so it does not cancel a running review.
+  group: review-${{ github.event.pull_request.number }}-${{ (github.event.action == 'edited' && !github.event.changes.body && !github.event.changes.base) && github.run_id || '' }}
   cancel-in-progress: true
 
 jobs:
   impact:
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'edited' || github.event.changes.body || github.event.changes.base)
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -52,4 +59,168 @@ jobs:
             gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F "body=@$RUNNER_TEMP/impact.md" --silent
           else
             gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F "body=@$RUNNER_TEMP/impact.md" --silent
+          fi
+
+  # Talks to the model. Holds the API key, cannot write anything, and the model
+  # gets no tools: no shell, no network, no files.
+  ai:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'edited' || github.event.changes.body || github.event.changes.base)
+    runs-on: ubuntu-latest
+    environment: trusted
+    permissions:
+      contents: read
+    outputs:
+      raw: ${{ steps.call.outputs.raw }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - id: prepare
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr-body.md"
+          git fetch --no-tags origin "$HEAD_SHA"
+          status=$(python -m tools.review prepare "$BASE_SHA" "$HEAD_SHA" --body "$RUNNER_TEMP/pr-body.md" --out "$RUNNER_TEMP/review")
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - if: steps.prepare.outputs.status == 'review'
+        run: npm install -g @anthropic-ai/claude-code@2.1.332
+
+      - id: call
+        if: steps.prepare.outputs.status == 'review'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          review="$RUNNER_TEMP/review"
+          mkdir "$RUNNER_TEMP/empty"
+          (cd "$RUNNER_TEMP/empty" && claude --print --bare \
+            --model claude-opus-5-5 --effort medium --max-budget-usd 1 \
+            --tools "" --strict-mcp-config --disable-slash-commands --no-session-persistence \
+            --system-prompt-file "$review/system.txt" \
+            --json-schema "$(cat "$review/schema.json")" \
+            --output-format stream-json --verbose \
+            < "$review/prompt.txt" > "$review/stream.jsonl") || echo "::warning::the model call exited with an error"
+          jq -r 'select(.type == "result") | "result=\(.subtype) turns=\(.num_turns) cost_usd=\(.total_cost_usd)"' "$review/stream.jsonl" || true
+          python -m tools.review extract "$review/stream.jsonl" --out "$review/raw.json"
+          echo "raw=$(base64 -w0 "$review/raw.json")" >> "$GITHUB_OUTPUT"
+
+  # Turns the model's output into the check, the comment and the labels. Holds the
+  # App key and never calls the model. Runs even when the ai job failed, so that
+  # a missing verdict shows as a failed check.
+  publish:
+    needs: ai
+    if: >-
+      !cancelled() &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'edited' || github.event.changes.body || github.event.changes.base)
+    runs-on: ubuntu-latest
+    environment: trusted
+    permissions:
+      contents: read
+    env:
+      PR: ${{ github.event.pull_request.number }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-checks: write
+          permission-contents: write # needed to mark a draft ready
+          permission-pull-requests: write
+          permission-issues: write
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Build the check and the comment
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          BOT: ${{ steps.app.outputs.app-slug }}[bot]
+          RAW: ${{ needs.ai.outputs.raw }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr-body.md"
+          printf '%s' "$RAW" | base64 -d > "$RUNNER_TEMP/raw.json"
+          gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.user.login == env.BOT and (.body | startswith("<!-- ai-review"))) | .id' \
+            | head -n 1 > "$RUNNER_TEMP/comment-id"
+          id=$(cat "$RUNNER_TEMP/comment-id")
+          if [ -n "$id" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/comments/$id" --jq .body > "$RUNNER_TEMP/previous.md"
+          fi
+          git fetch --no-tags origin "$HEAD_SHA"
+          python -m tools.review finish "$BASE_SHA" "$HEAD_SHA" --raw "$RUNNER_TEMP/raw.json" \
+            --previous "$RUNNER_TEMP/previous.md" --body "$RUNNER_TEMP/pr-body.md" --out "$RUNNER_TEMP/out"
+
+      - name: Report the ai-review check
+        if: always() && steps.app.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          if [ -s "$RUNNER_TEMP/out/check.json" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/check-runs" --input "$RUNNER_TEMP/out/check.json" --silent
+          else
+            gh api "repos/$GITHUB_REPOSITORY/check-runs" \
+              -f name=ai-review -f head_sha="$HEAD_SHA" \
+              -f status=completed -f conclusion=failure \
+              -f "output[title]=The AI review did not run" \
+              -f "output[summary]=See the Actions log." --silent
+          fi
+
+      - name: Post the comment and route the pull request
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          api="repos/$GITHUB_REPOSITORY"
+          id=$(cat "$RUNNER_TEMP/comment-id")
+          if [ -n "$id" ]; then
+            gh api -X PATCH "$api/issues/comments/$id" -F "body=@$RUNNER_TEMP/out/comment.md" --silent
+          else
+            gh api "$api/issues/$PR/comments" -F "body=@$RUNNER_TEMP/out/comment.md" --silent
+          fi
+          # Labels and draft state describe the PR's latest commit only.
+          if [ "$(gh api "$api/pulls/$PR" --jq .head.sha)" != "$HEAD_SHA" ]; then
+            exit 0
+          fi
+          if [ "$(jq .passed "$RUNNER_TEMP/out/routing.json")" = true ]; then
+            gh api "$api/issues/$PR/labels" -f "labels[]=ai-recommends-approval" --silent
+            gh api -X DELETE "$api/issues/$PR/labels/needs-da-help" --silent 2>/dev/null || true
+            if [ "$(gh api "$api/pulls/$PR" --jq .draft)" = true ]; then
+              node=$(gh api "$api/pulls/$PR" --jq .node_id)
+              gh api graphql -f id="$node" --silent \
+                -f query='mutation($id:ID!){markPullRequestReadyForReview(input:{pullRequestId:$id}){pullRequest{isDraft}}}'
+            fi
+          else
+            gh api -X DELETE "$api/issues/$PR/labels/ai-recommends-approval" --silent 2>/dev/null || true
+            if [ "$(jq .failures "$RUNNER_TEMP/out/routing.json")" -ge 3 ]; then
+              gh api "$api/issues/$PR/labels" -f "labels[]=needs-da-help" --silent
+              gh api "$api/pulls/$PR/requested_reviewers" -f "team_reviewers[]=data-architects" --silent \
+                || echo "::warning::could not request a review from data-architects"
+            fi
           fi

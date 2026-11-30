@@ -1,0 +1,53 @@
+name: pr-routing
+
+# Labels the origin and the change classes. What follows from the AI verdict
+# (ready for review, needs-da-help) is in review.yml, which has the verdict.
+# Runs main's code and people file; the PR's files are read as data.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-routing-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  label:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags origin "$HEAD_SHA"
+          python -m tools.routing "$BASE_SHA" "$HEAD_SHA" --author "$AUTHOR" > "$RUNNER_TEMP/labels.json"
+          api="repos/$GITHUB_REPOSITORY/issues/$PR/labels"
+          jq -r '.add[]' "$RUNNER_TEMP/labels.json" | while read -r label; do
+            gh api "$api" -f "labels[]=$label" --silent
+          done
+          jq -r '.remove[]' "$RUNNER_TEMP/labels.json" | while read -r label; do
+            gh api -X DELETE "$api/$label" --silent 2>/dev/null || true
+          done
