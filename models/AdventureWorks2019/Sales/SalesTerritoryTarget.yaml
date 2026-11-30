@@ -12,18 +12,18 @@ physical:
 owner: sales-team
 subject_area: Sales
 attributes:
-- id: aw2019.sales.sales_territory_target.territory_target_key
+- id: aw2019.sales.sales_territory_target.sales_territory_target_id
   logical:
-    name: Territory Target Key
-    description: Identifies the target.
+    name: Sales Territory Target Identifier
+    description: Surrogate key of one sales target set for a territory.
   physical:
-    name: TerritoryTargetKey
+    name: SalesTerritoryTargetID
     type: int
     nullable: false
   classification: internal
 keys:
   primary:
-  - TerritoryTargetKey
+  - SalesTerritoryTargetID
   unique: []
 indexes: []
 relationships: []
