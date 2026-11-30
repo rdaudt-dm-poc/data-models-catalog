@@ -119,7 +119,7 @@ sql: |
       e.[BusinessEntityID]
       ,p.[Title]
       ,p.[FirstName]
-      ,p.[MiddleName]
+      ,p.[MiddleInitial] AS [MiddleName]
       ,p.[LastName]
       ,p.[Suffix]
       ,e.[JobTitle]

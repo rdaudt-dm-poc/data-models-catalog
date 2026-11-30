@@ -141,7 +141,7 @@ sql: |
       ,ct.[Name] AS [ContactType]
       ,p.[Title]
       ,p.[FirstName]
-      ,p.[MiddleName]
+      ,p.[MiddleInitial] AS [MiddleName]
       ,p.[LastName]
       ,p.[Suffix]
       ,pp.[PhoneNumber]
