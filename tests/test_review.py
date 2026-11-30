@@ -211,3 +211,11 @@ def test_a_rule_reported_by_both_appears_once():
     result = review.normalize({"findings": [finding()], "observations": []}, RULES, {PATH}, "abc123",
                               validator)
     assert [f["message"] for f in result["findings"]] == ["wrong name"]
+
+
+def test_a_long_explanation_is_not_cut_off_mid_sentence():
+    long = "word " * 300 + "the-end."
+    body = review.comment(normalize(observations=[{"message": long}]), 0, "a" * 40)
+    assert "the-end." in body
+    cut = review.comment(normalize(observations=[{"message": "word " * 2000}]), 0, "a" * 40)
+    assert "word …" in cut and len(cut) < 5000
