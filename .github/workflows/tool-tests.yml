@@ -3,7 +3,7 @@ name: tool-tests
 # Unprivileged: runs the PR's own code with a read-only token and no secrets.
 on:
   pull_request:
-    paths: ["tools/**", "tests/**", "standards/**", "schema/**", "lineage/**", ".github/workflows/**", "requirements*.txt"]
+    paths: ["tools/**", "tests/**", "standards/**", "schema/**", "lineage/**", "config/**", ".claude/skills/**", ".github/workflows/**", "requirements*.txt"]
 
 permissions:
   contents: read
