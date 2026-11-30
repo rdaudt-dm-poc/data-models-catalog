@@ -1,7 +1,6 @@
 name: stubs
 
-# Stand-ins for "standards" and "ai-review" until the real checks exist.
-# Delete this file when they do.
+# Stand-in for "ai-review" until the real check exists. Delete this file then.
 on:
   pull_request_target:
     # Only PRs into main: checks attach to the commit, so a run against another
@@ -24,15 +23,13 @@ jobs:
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           permission-checks: write
 
-      - name: Report stub checks
+      - name: Report the stub check
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          for name in standards ai-review; do
-            gh api "repos/$GITHUB_REPOSITORY/check-runs" \
-              -f name="$name" -f head_sha="$HEAD_SHA" \
-              -f status=completed -f conclusion=success \
-              -f "output[title]=STUB" \
-              -f "output[summary]=STUB - not a real review"
-          done
+          gh api "repos/$GITHUB_REPOSITORY/check-runs" \
+            -f name=ai-review -f head_sha="$HEAD_SHA" \
+            -f status=completed -f conclusion=success \
+            -f "output[title]=STUB" \
+            -f "output[summary]=STUB - not a real review"

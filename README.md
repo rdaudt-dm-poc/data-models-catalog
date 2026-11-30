@@ -4,13 +4,14 @@ Proof of concept: data models as code. Anyone on a project team can draft a mode
 change, automated checks and an AI review advise, and a data architect decides.
 
 Status: models and lineage are loaded from the AdventureWorks sample databases.
-`model-schema` is real; `standards` and `ai-review` are stubs that always pass.
+`model-schema` and `standards` are real; `ai-review` is a stub that always passes.
 
 ## What is here
 
 | Path | Content |
 |---|---|
 | `models/<Database>/<Schema>/<Object>.yaml` | One file per table or view: 91 from AdventureWorks2019, 35 from AdventureWorksDW2019 |
+| `standards/RULES.md` | The 15 modeling standards (source: `rules.yaml`). Only violations a change introduces are reported |
 | `schema/model.schema.json` | The structure every model file must pass |
 | `lineage/lineage.json` | View dependencies (real) plus ETL and report links (synthetic, flagged) |
 | `tools/extract/` | `python -m tools.extract` regenerates the files from SQL Server |
