@@ -196,6 +196,7 @@ jobs:
       - name: Post the comment and route the pull request
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           api="repos/$GITHUB_REPOSITORY"
           id=$(cat "$RUNNER_TEMP/comment-id")
@@ -220,7 +221,11 @@ jobs:
             gh api -X DELETE "$api/issues/$PR/labels/ai-recommends-approval" --silent 2>/dev/null || true
             if [ "$(jq .failures "$RUNNER_TEMP/out/routing.json")" -ge 3 ]; then
               gh api "$api/issues/$PR/labels" -f "labels[]=needs-da-help" --silent
-              gh api "$api/pulls/$PR/requested_reviewers" -f "team_reviewers[]=data-architects" --silent \
-                || echo "::warning::could not request a review from data-architects"
+              # By login from main's people file: GitHub refused the App's team request.
+              python -m tools.routing "$BASE_SHA" "$HEAD_SHA" --author "$AUTHOR" \
+                | jq -r '.reviewers[]' | while read -r login; do
+                  gh api "$api/pulls/$PR/requested_reviewers" -f "reviewers[]=$login" --silent \
+                    || echo "::warning::could not request a review from $login"
+                done
             fi
           fi
