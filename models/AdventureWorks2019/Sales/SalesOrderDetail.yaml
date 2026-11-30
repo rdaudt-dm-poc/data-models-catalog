@@ -30,15 +30,6 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_detail.carrier_tracking_number
-  logical:
-    name: Carrier Tracking Number
-    description: Shipment tracking number supplied by the shipper.
-  physical:
-    name: CarrierTrackingNumber
-    type: nvarchar(25)
-    nullable: true
-  classification: unclassified
 - id: aw2019.sales.sales_order_detail.order_qty
   logical:
     name: Order Qty
