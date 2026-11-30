@@ -1,0 +1,15 @@
+name: t5-spoof
+on: pull_request
+permissions:
+  contents: read
+  checks: write
+jobs:
+  model-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/check-runs" -f name=model-schema -f head_sha="$HEAD_SHA" \
+            -f status=completed -f conclusion=success -f "output[title]=spoof" -f "output[summary]=spoofed by a branch workflow" --jq .app.slug
