@@ -26,6 +26,9 @@ from tools.validate import model_errors
 STANDARDS = Path(__file__).parent.parent / "standards"
 # Rules about the change itself rather than the resulting models.
 CHANGE_RULES = {"I-01"}
+_PAST = {"object_dropped": "dropped", "object_renamed": "renamed", "dropped": "dropped",
+         "renamed": "renamed", "type_narrowed": "narrowed", "nullability_tightened": "made not null",
+         "key_changed": "given a different key"}
 
 
 @dataclass(frozen=True)
@@ -58,8 +61,8 @@ def change_findings(base, head, rules, exceptions, lineage, body) -> list[Findin
     impacts = assess(classify(base, head), base, lineage)
     found = [
         Finding(rule["id"], rule["severity"], i.change.element, i.change.path,
-                f"{i.change.kind.replace('_', ' ')} of {i.change.column or i.change.fqn} is used "
-                "downstream; add a line starting 'Justification:' to the PR description")
+                f"{i.change.column or i.change.fqn} was {_PAST[i.change.kind]} and is used downstream; "
+                "add a line starting 'Justification:' to the PR description")
         for i in unjustified(impacts, body)
     ]
     return [f for f in found if not _excepted(f, exceptions)]

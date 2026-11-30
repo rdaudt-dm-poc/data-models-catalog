@@ -226,6 +226,7 @@ def test_i_01_asks_for_a_justification_when_something_downstream_uses_the_change
     found = change_findings(base, head, RULES, [], graph, "")
 
     assert [(f.rule, f.element) for f in found] == [("I-01", "aw.s.invoice.total")]
+    assert found[0].message.startswith("Total was dropped and is used downstream")
     assert change_findings(base, head, RULES, [], graph, "Justification: unused") == []
 
 
