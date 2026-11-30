@@ -1,0 +1,9 @@
+# Standing exceptions a DA approved once. element is the stable id; * matches any text.
+# Violations already on main are never reported, so only exceptions that should
+# also cover NEW elements are needed here.
+- rule: N-02
+  element: "*.rowguid"
+  reason: SQL Server replication column, named this way across AdventureWorks.
+- rule: N-03
+  element: aw2019.person.person.business_entity_id
+  reason: Person shares its key with BusinessEntity.

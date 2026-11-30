@@ -1,0 +1,148 @@
+# DM-STD-01 Data Modeling Standards v1.0 (made up for this POC).
+# This file is the only place a rule is defined. Regenerate RULES.md after a change:
+#   python -m tools.rules_md
+- id: N-01
+  title: Table names
+  statement: Table names are PascalCase singular nouns.
+  rationale: One row is one thing, and names read the same everywhere.
+  scope: object
+  severity: blocking
+  enforcement: deterministic
+  source: DM-STD-01 §2.1
+  examples: {good: [SalesOrderHeader], bad: [sales_orders, Customers]}
+- id: N-02
+  title: Column names
+  statement: Column names are PascalCase, letters and digits only.
+  rationale: Names need no quoting on any platform.
+  scope: attribute
+  severity: blocking
+  enforcement: deterministic
+  source: DM-STD-01 §2.2
+  examples: {good: [OrderDate], bad: [order_date]}
+- id: N-03
+  title: Primary key column name
+  statement: A table's single-column primary key is named <TableName>ID; a Header suffix is dropped (SalesOrderHeader → SalesOrderID).
+  rationale: Predictable join columns across subject areas.
+  scope: attribute
+  severity: blocking
+  enforcement: deterministic
+  source: DM-STD-01 §2.4
+  examples: {good: [SalesOrderID on SalesOrderHeader], bad: [OrderKey on SalesOrderHeader]}
+- id: N-04
+  title: Foreign key column names
+  statement: Foreign key columns match the referenced key's name, optionally with a role prefix.
+  rationale: A join can be read from the names alone.
+  scope: relationship
+  severity: blocking
+  enforcement: both
+  source: DM-STD-01 §2.5
+  examples: {good: [CustomerID, BillToAddressID], bad: [BuyerID referencing CustomerID]}
+- id: N-05
+  title: Abbreviations and reserved words
+  statement: Abbreviations only from the approved list; no reserved words.
+  rationale: Abbreviations are read differently by different teams.
+  scope: attribute
+  severity: blocking
+  enforcement: deterministic
+  source: DM-STD-01 §2.6
+  examples: {good: [OrderQuantity, CustomerID], bad: [OrderQty, Order]}
+  # The check recognises only the short forms listed here; it cannot detect others.
+  params:
+    approved: [ID, URL, XML, GUID]
+    abbreviations: [Qty, Amt, Nbr, Num, Desc, Addr, Acct, Cust, Prod, Ord, Dt, Cd, Nm, Tbl, Pct, Emp, Mgr, Dept, Org, Ref]
+    reserved: [Add, All, Alter, And, Any, As, Between, By, Case, Check, Column, Create, Current, Date, Default, Delete, Desc, Distinct, Drop, Else, End, Exists, From, Group, Having, In, Index, Insert, Into, Is, Join, Key, Like, Not, "Null", "On", Or, Order, Primary, References, Select, Set, Table, Then, Union, Unique, Update, User, Values, View, When, Where, With]
+- id: N-06
+  title: Logical names
+  statement: Logical names are business terms in Title Case, with no abbreviations.
+  rationale: Business readers search by their own words.
+  scope: attribute
+  severity: advisory
+  enforcement: ai
+  source: DM-STD-01 §2.7
+  examples: {good: [Sales Order Identifier], bad: [SO Id]}
+- id: D-01
+  title: Descriptions present
+  statement: Every object and attribute has a logical description.
+  rationale: A model nobody can read cannot be reused.
+  scope: attribute
+  severity: blocking
+  enforcement: deterministic
+  source: DM-STD-01 §3.1
+  examples: {good: [Date the order was placed.], bad: [(empty)]}
+- id: D-02
+  title: Descriptions meaningful
+  statement: A description says what a row or value means, not a restatement of the name.
+  rationale: Restating the name adds nothing.
+  scope: attribute
+  severity: advisory
+  enforcement: ai
+  source: DM-STD-01 §3.2
+  examples: {good: [Date the order was placed.], bad: [The order date.]}
+- id: K-01
+  title: Primary key present
+  statement: Every table has a primary key.
+  rationale: Rows must be identifiable.
+  scope: object
+  severity: blocking
+  enforcement: deterministic
+  source: DM-STD-01 §4.1
+  examples: {good: [primary key SalesOrderID], bad: [no primary key]}
+- id: K-02
+  title: Relationships complete
+  statement: Relationships declare cardinality; their columns exist with matching types.
+  rationale: A broken relationship produces wrong joins.
+  scope: relationship
+  severity: blocking
+  enforcement: deterministic
+  source: DM-STD-01 §4.2
+  examples: {good: [int referencing int], bad: [bigint referencing int]}
+- id: T-01
+  title: Deprecated types
+  statement: No deprecated types (text, ntext, image).
+  rationale: SQL Server will remove them.
+  scope: attribute
+  severity: blocking
+  enforcement: deterministic
+  source: DM-STD-01 §5.1
+  examples: {good: [nvarchar(max)], bad: [ntext]}
+  params: {types: [text, ntext, image]}
+- id: T-02
+  title: Yes/no attributes
+  statement: Yes/no attributes use bit and end in Flag.
+  rationale: Flags are recognisable by name.
+  scope: attribute
+  severity: advisory
+  enforcement: both
+  source: DM-STD-01 §5.2
+  examples: {good: [OnlineOrderFlag], bad: [bit column named Paid]}
+- id: C-01
+  title: Personal information
+  statement: Attributes holding personal information are classified pii.
+  rationale: Handling rules depend on classification.
+  scope: attribute
+  severity: blocking
+  enforcement: both
+  source: DM-STD-01 §6.1
+  examples: {good: [EmailAddress classified pii], bad: [EmailAddress classified internal]}
+  # Names that certainly hold personal data; anything subtler is left to the AI reviewer.
+  params:
+    names: [FirstName, MiddleName, LastName, EmailAddress, Phone, PhoneNumber, BirthDate, NationalIDNumber, PasswordHash, PasswordSalt, Gender, MaritalStatus]
+- id: I-01
+  title: Breaking changes justified
+  statement: Breaking changes (drop, rename, type narrowing, nullability tightening) with downstream consumers carry a justification in the PR.
+  rationale: Consumers need to know why before it happens.
+  scope: change
+  severity: blocking
+  enforcement: both
+  source: DM-STD-01 §7.1
+  examples: {good: [justification given for a rename], bad: [silent column drop under a report]}
+  not_enforced: Needs the diff classification and impact report, which are the next build step.
+- id: I-02
+  title: Dependent views updated
+  statement: Views that depend on a changed column are updated in the same PR, or listed as accepted breakage.
+  rationale: A broken view fails at run time.
+  scope: change
+  severity: blocking
+  enforcement: ai
+  source: DM-STD-01 §7.2
+  examples: {good: [view updated with the rename], bad: [view still selects the old name]}
