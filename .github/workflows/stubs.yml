@@ -4,6 +4,9 @@ name: stubs
 # Delete this file when they do.
 on:
   pull_request_target:
+    # Only PRs into main: checks attach to the commit, so a run against another
+    # base could turn a failing commit green.
+    branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
 
 permissions: {}
