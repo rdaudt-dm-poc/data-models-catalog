@@ -150,9 +150,9 @@ def _safe(text: str) -> str:
     return text[:3000].rsplit(" ", 1)[0] + " …"
 
 
-def _summary(result: dict | None, reason: str) -> str:
+def _summary(result: dict | None, reason: str, heading: str = "No verdict.") -> str:
     if result is None:
-        return f"**No verdict.** {reason}"
+        return f"**{heading}** {reason}"
     verdict = "Recommended" if result["verdict"] == "recommended" else "Not recommended"
     lines = [f"**{verdict}.** This is advice: a data architect decides."]
     for f in result["findings"]:
@@ -167,12 +167,13 @@ def _summary(result: dict | None, reason: str) -> str:
     return "\n".join(lines)
 
 
-def comment(result: dict | None, failures: int, head_sha: str, reason: str = "") -> str:
+def comment(result: dict | None, failures: int, head_sha: str, reason: str = "",
+            heading: str = "No verdict.") -> str:
     foot = f"Reviewed commit {head_sha[:8]}."
     if result:
         foot += f" Rules {result['rules_sha']}."
     return (f"{MARKER} failures={failures} -->\n## AI review\n\n"
-            f"{_summary(result, reason)[:50000]}\n\n{foot}\n")
+            f"{_summary(result, reason, heading)[:50000]}\n\n{foot}\n")
 
 
 def failed_count(previous: str) -> int:
@@ -338,7 +339,8 @@ def main() -> int:
     elif status == "invalid":
         route = {"passed": False, "failures": previous}
     _write(out / "check.json", json.dumps(payload))
-    _write(out / "comment.md", comment(result, route["failures"], args.head, reason))
+    heading = "Nothing to review." if status == "unchanged" else "No verdict."
+    _write(out / "comment.md", comment(result, route["failures"], args.head, reason, heading))
     _write(out / "routing.json", json.dumps(route))
     if result:
         _write(out / "result.json", json.dumps(result, indent=2))
