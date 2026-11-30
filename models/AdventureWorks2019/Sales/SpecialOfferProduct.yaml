@@ -1,0 +1,78 @@
+id: aw2019.sales.special_offer_product
+kind: table
+logical:
+  name: Special Offer Product
+  description: Cross-reference table mapping products to special offer discounts.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: SpecialOfferProduct
+owner: sales-team
+subject_area: Sales
+attributes:
+- id: aw2019.sales.special_offer_product.special_offer_id
+  logical:
+    name: Special Offer Identifier
+    description: Primary key for SpecialOfferProduct records.
+  physical:
+    name: SpecialOfferID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.special_offer_product.product_id
+  logical:
+    name: Product Identifier
+    description: Product identification number. Foreign key to Product.ProductID.
+  physical:
+    name: ProductID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.special_offer_product.rowguid
+  logical:
+    name: Rowguid
+    description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
+      sample.
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.special_offer_product.modified_date
+  logical:
+    name: Modified Date
+    description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - SpecialOfferID
+  - ProductID
+  unique: []
+indexes:
+- name: AK_SpecialOfferProduct_rowguid
+  columns:
+  - rowguid
+  unique: true
+- name: IX_SpecialOfferProduct_ProductID
+  columns:
+  - ProductID
+  unique: false
+relationships:
+- id: aw2019.rel.special_offer_product__product
+  to: aw2019.production.product
+  columns:
+    ProductID: ProductID
+  cardinality: many-to-one
+  identifying: true
+- id: aw2019.rel.special_offer_product__special_offer
+  to: aw2019.sales.special_offer
+  columns:
+    SpecialOfferID: SpecialOfferID
+  cardinality: many-to-one
+  identifying: true

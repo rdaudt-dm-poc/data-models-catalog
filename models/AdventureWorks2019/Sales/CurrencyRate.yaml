@@ -1,0 +1,101 @@
+id: aw2019.sales.currency_rate
+kind: table
+logical:
+  name: Currency Rate
+  description: Currency exchange rates.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: CurrencyRate
+owner: sales-team
+subject_area: Sales
+attributes:
+- id: aw2019.sales.currency_rate.currency_rate_id
+  logical:
+    name: Currency Rate Identifier
+    description: Primary key for CurrencyRate records.
+  physical:
+    name: CurrencyRateID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.currency_rate.currency_rate_date
+  logical:
+    name: Currency Rate Date
+    description: Date and time the exchange rate was obtained.
+  physical:
+    name: CurrencyRateDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.currency_rate.from_currency_code
+  logical:
+    name: From Currency Code
+    description: Exchange rate was converted from this currency code.
+  physical:
+    name: FromCurrencyCode
+    type: nchar(3)
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.currency_rate.to_currency_code
+  logical:
+    name: To Currency Code
+    description: Exchange rate was converted to this currency code.
+  physical:
+    name: ToCurrencyCode
+    type: nchar(3)
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.currency_rate.average_rate
+  logical:
+    name: Average Rate
+    description: Average exchange rate for the day.
+  physical:
+    name: AverageRate
+    type: money
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.currency_rate.end_of_day_rate
+  logical:
+    name: End Of Day Rate
+    description: Final exchange rate for the day.
+  physical:
+    name: EndOfDayRate
+    type: money
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.currency_rate.modified_date
+  logical:
+    name: Modified Date
+    description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - CurrencyRateID
+  unique: []
+indexes:
+- name: AK_CurrencyRate_CurrencyRateDate_FromCurrencyCode_ToCurrencyCode
+  columns:
+  - CurrencyRateDate
+  - FromCurrencyCode
+  - ToCurrencyCode
+  unique: true
+relationships:
+- id: aw2019.rel.currency_rate__currency__from_currency_code
+  to: aw2019.sales.currency
+  columns:
+    FromCurrencyCode: CurrencyCode
+  cardinality: many-to-one
+  identifying: false
+- id: aw2019.rel.currency_rate__currency__to_currency_code
+  to: aw2019.sales.currency
+  columns:
+    ToCurrencyCode: CurrencyCode
+  cardinality: many-to-one
+  identifying: false

@@ -1,0 +1,124 @@
+id: awdw2019.dbo.v_time_series
+kind: view
+logical:
+  name: Time Series
+  description: ''
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: vTimeSeries
+owner: dw-team
+subject_area: Warehouse
+attributes:
+- id: awdw2019.dbo.v_time_series.model_region
+  logical:
+    name: Model Region
+    description: ''
+  physical:
+    name: ModelRegion
+    type: nvarchar(56)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_time_series.time_index
+  logical:
+    name: Time Index
+    description: ''
+  physical:
+    name: TimeIndex
+    type: int
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_time_series.quantity
+  logical:
+    name: Quantity
+    description: ''
+  physical:
+    name: Quantity
+    type: int
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_time_series.amount
+  logical:
+    name: Amount
+    description: ''
+  physical:
+    name: Amount
+    type: money
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_time_series.calendar_year
+  logical:
+    name: Calendar Year
+    description: ''
+  physical:
+    name: CalendarYear
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_time_series.month
+  logical:
+    name: Month
+    description: ''
+  physical:
+    name: Month
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_time_series.reporting_date
+  logical:
+    name: Reporting Date
+    description: ''
+  physical:
+    name: ReportingDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []
+depends_on:
+- awdw2019.dbo.v_dm_prep
+sql: |
+  -- vTimeSeries view supports the creation of time series data mining models.
+  --      - Replaces earlier bike models with successor models.
+  --      - Abbreviates model names to improve readability in mining model viewer
+  --      - Concatenates model and region so that table only has one input.
+  --      - Creates a date field indexed to monthly reporting date for use in prediction.
+  CREATE VIEW [dbo].[vTimeSeries]
+  AS
+      SELECT
+          CASE [Model]
+              WHEN 'Mountain-100' THEN 'M200'
+              WHEN 'Road-150' THEN 'R250'
+              WHEN 'Road-650' THEN 'R750'
+              WHEN 'Touring-1000' THEN 'T1000'
+              ELSE Left([Model], 1) + Right([Model], 3)
+          END + ' ' + [Region] AS [ModelRegion]
+          ,(Convert(Integer, [CalendarYear]) * 100) + Convert(Integer, [Month]) AS [TimeIndex]
+          ,Sum([Quantity]) AS [Quantity]
+          ,Sum([Amount]) AS [Amount]
+          ,CalendarYear
+          ,[Month]
+          ,[dbo].[udfBuildISO8601Date] ([CalendarYear], [Month], 25)
+          as ReportingDate
+      FROM
+          [dbo].[vDMPrep]
+      WHERE
+          [Model] IN ('Mountain-100', 'Mountain-200', 'Road-150', 'Road-250',
+              'Road-650', 'Road-750', 'Touring-1000')
+      GROUP BY
+          CASE [Model]
+              WHEN 'Mountain-100' THEN 'M200'
+              WHEN 'Road-150' THEN 'R250'
+              WHEN 'Road-650' THEN 'R750'
+              WHEN 'Touring-1000' THEN 'T1000'
+              ELSE Left(Model,1) + Right(Model,3)
+          END + ' ' + [Region]
+          ,(Convert(Integer, [CalendarYear]) * 100) + Convert(Integer, [Month])
+          ,CalendarYear
+          ,[Month]
+          ,[dbo].[udfBuildISO8601Date] ([CalendarYear], [Month], 25);

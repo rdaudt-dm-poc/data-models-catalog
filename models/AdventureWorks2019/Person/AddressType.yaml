@@ -1,0 +1,65 @@
+id: aw2019.person.address_type
+kind: table
+logical:
+  name: Address Type
+  description: Types of addresses stored in the Address table.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Person
+  name: AddressType
+owner: person-team
+subject_area: Person
+attributes:
+- id: aw2019.person.address_type.address_type_id
+  logical:
+    name: Address Type Identifier
+    description: Primary key for AddressType records.
+  physical:
+    name: AddressTypeID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.address_type.name
+  logical:
+    name: Name
+    description: Address type description. For example, Billing, Home, or Shipping.
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.address_type.rowguid
+  logical:
+    name: Rowguid
+    description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
+      sample.
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.address_type.modified_date
+  logical:
+    name: Modified Date
+    description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - AddressTypeID
+  unique: []
+indexes:
+- name: AK_AddressType_Name
+  columns:
+  - Name
+  unique: true
+- name: AK_AddressType_rowguid
+  columns:
+  - rowguid
+  unique: true
+relationships: []

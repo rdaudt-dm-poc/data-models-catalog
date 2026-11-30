@@ -1,0 +1,51 @@
+id: aw2019.person.country_region
+kind: table
+logical:
+  name: Country Region
+  description: Lookup table containing the ISO standard codes for countries and regions.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Person
+  name: CountryRegion
+owner: person-team
+subject_area: Person
+attributes:
+- id: aw2019.person.country_region.country_region_code
+  logical:
+    name: Country Region Code
+    description: ISO standard code for countries and regions.
+  physical:
+    name: CountryRegionCode
+    type: nvarchar(3)
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.country_region.name
+  logical:
+    name: Name
+    description: Country or region name.
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.country_region.modified_date
+  logical:
+    name: Modified Date
+    description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - CountryRegionCode
+  unique: []
+indexes:
+- name: AK_CountryRegion_Name
+  columns:
+  - Name
+  unique: true
+relationships: []

@@ -1,0 +1,77 @@
+id: awdw2019.dbo.dim_organization
+kind: table
+logical:
+  name: Dim Organization
+  description: ''
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: DimOrganization
+owner: dw-team
+subject_area: Warehouse
+attributes:
+- id: awdw2019.dbo.dim_organization.organization_key
+  logical:
+    name: Organization Key
+    description: ''
+  physical:
+    name: OrganizationKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_organization.parent_organization_key
+  logical:
+    name: Parent Organization Key
+    description: ''
+  physical:
+    name: ParentOrganizationKey
+    type: int
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_organization.percentage_of_ownership
+  logical:
+    name: Percentage Of Ownership
+    description: ''
+  physical:
+    name: PercentageOfOwnership
+    type: nvarchar(16)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_organization.organization_name
+  logical:
+    name: Organization Name
+    description: ''
+  physical:
+    name: OrganizationName
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.dim_organization.currency_key
+  logical:
+    name: Currency Key
+    description: ''
+  physical:
+    name: CurrencyKey
+    type: int
+    nullable: true
+  classification: unclassified
+keys:
+  primary:
+  - OrganizationKey
+  unique: []
+indexes: []
+relationships:
+- id: awdw2019.rel.dim_organization__dim_currency
+  to: awdw2019.dbo.dim_currency
+  columns:
+    CurrencyKey: CurrencyKey
+  cardinality: many-to-one
+  identifying: false
+- id: awdw2019.rel.dim_organization__dim_organization
+  to: awdw2019.dbo.dim_organization
+  columns:
+    ParentOrganizationKey: OrganizationKey
+  cardinality: many-to-one
+  identifying: false

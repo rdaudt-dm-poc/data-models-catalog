@@ -1,0 +1,56 @@
+id: awdw2019.dbo.dim_sales_reason
+kind: table
+logical:
+  name: Dim Sales Reason
+  description: ''
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: DimSalesReason
+owner: dw-team
+subject_area: Warehouse
+attributes:
+- id: awdw2019.dbo.dim_sales_reason.sales_reason_key
+  logical:
+    name: Sales Reason Key
+    description: ''
+  physical:
+    name: SalesReasonKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_sales_reason.sales_reason_alternate_key
+  logical:
+    name: Sales Reason Alternate Key
+    description: ''
+  physical:
+    name: SalesReasonAlternateKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_sales_reason.sales_reason_name
+  logical:
+    name: Sales Reason Name
+    description: ''
+  physical:
+    name: SalesReasonName
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_sales_reason.sales_reason_reason_type
+  logical:
+    name: Sales Reason Reason Type
+    description: ''
+  physical:
+    name: SalesReasonReasonType
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - SalesReasonKey
+  unique: []
+indexes: []
+relationships: []

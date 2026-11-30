@@ -1,0 +1,125 @@
+id: aw2019.sales.sales_territory
+kind: table
+logical:
+  name: Sales Territory
+  description: Sales territory lookup table.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: SalesTerritory
+owner: sales-team
+subject_area: Sales
+attributes:
+- id: aw2019.sales.sales_territory.territory_id
+  logical:
+    name: Territory Identifier
+    description: Primary key for SalesTerritory records.
+  physical:
+    name: TerritoryID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_territory.name
+  logical:
+    name: Name
+    description: Sales territory description
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_territory.country_region_code
+  logical:
+    name: Country Region Code
+    description: ISO standard country or region code. Foreign key to CountryRegion.CountryRegionCode.
+  physical:
+    name: CountryRegionCode
+    type: nvarchar(3)
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_territory.group
+  logical:
+    name: Group
+    description: Geographic area to which the sales territory belong.
+  physical:
+    name: Group
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_territory.sales_ytd
+  logical:
+    name: Sales YTD
+    description: Sales in the territory year to date.
+  physical:
+    name: SalesYTD
+    type: money
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_territory.sales_last_year
+  logical:
+    name: Sales Last Year
+    description: Sales in the territory the previous year.
+  physical:
+    name: SalesLastYear
+    type: money
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_territory.cost_ytd
+  logical:
+    name: Cost YTD
+    description: Business costs in the territory year to date.
+  physical:
+    name: CostYTD
+    type: money
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_territory.cost_last_year
+  logical:
+    name: Cost Last Year
+    description: Business costs in the territory the previous year.
+  physical:
+    name: CostLastYear
+    type: money
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_territory.rowguid
+  logical:
+    name: Rowguid
+    description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
+      sample.
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_territory.modified_date
+  logical:
+    name: Modified Date
+    description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - TerritoryID
+  unique: []
+indexes:
+- name: AK_SalesTerritory_Name
+  columns:
+  - Name
+  unique: true
+- name: AK_SalesTerritory_rowguid
+  columns:
+  - rowguid
+  unique: true
+relationships:
+- id: aw2019.rel.sales_territory__country_region
+  to: aw2019.person.country_region
+  columns:
+    CountryRegionCode: CountryRegionCode
+  cardinality: many-to-one
+  identifying: false

@@ -1,0 +1,93 @@
+id: aw2019.sales.sales_territory_history
+kind: table
+logical:
+  name: Sales Territory History
+  description: Sales representative transfers to other sales territories.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: SalesTerritoryHistory
+owner: sales-team
+subject_area: Sales
+attributes:
+- id: aw2019.sales.sales_territory_history.business_entity_id
+  logical:
+    name: Business Entity Identifier
+    description: Primary key. The sales rep.  Foreign key to SalesPerson.BusinessEntityID.
+  physical:
+    name: BusinessEntityID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_territory_history.territory_id
+  logical:
+    name: Territory Identifier
+    description: Primary key. Territory identification number. Foreign key to SalesTerritory.SalesTerritoryID.
+  physical:
+    name: TerritoryID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_territory_history.start_date
+  logical:
+    name: Start Date
+    description: Primary key. Date the sales representive started work in the territory.
+  physical:
+    name: StartDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_territory_history.end_date
+  logical:
+    name: End Date
+    description: Date the sales representative left work in the territory.
+  physical:
+    name: EndDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.sales_territory_history.rowguid
+  logical:
+    name: Rowguid
+    description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
+      sample.
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_territory_history.modified_date
+  logical:
+    name: Modified Date
+    description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - BusinessEntityID
+  - StartDate
+  - TerritoryID
+  unique: []
+indexes:
+- name: AK_SalesTerritoryHistory_rowguid
+  columns:
+  - rowguid
+  unique: true
+relationships:
+- id: aw2019.rel.sales_territory_history__sales_person
+  to: aw2019.sales.sales_person
+  columns:
+    BusinessEntityID: BusinessEntityID
+  cardinality: many-to-one
+  identifying: true
+- id: aw2019.rel.sales_territory_history__sales_territory
+  to: aw2019.sales.sales_territory
+  columns:
+    TerritoryID: TerritoryID
+  cardinality: many-to-one
+  identifying: true

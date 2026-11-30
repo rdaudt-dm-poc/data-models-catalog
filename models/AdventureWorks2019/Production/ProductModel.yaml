@@ -1,0 +1,83 @@
+id: aw2019.production.product_model
+kind: table
+logical:
+  name: Product Model
+  description: Product model classification.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: ProductModel
+owner: production-team
+subject_area: Production
+attributes:
+- id: aw2019.production.product_model.product_model_id
+  logical:
+    name: Product Model Identifier
+    description: Primary key for ProductModel records.
+  physical:
+    name: ProductModelID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_model.name
+  logical:
+    name: Name
+    description: Product model description.
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_model.catalog_description
+  logical:
+    name: Catalog Description
+    description: Detailed product catalog information in xml format.
+  physical:
+    name: CatalogDescription
+    type: xml
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product_model.instructions
+  logical:
+    name: Instructions
+    description: Manufacturing instructions in xml format.
+  physical:
+    name: Instructions
+    type: xml
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product_model.rowguid
+  logical:
+    name: Rowguid
+    description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
+      sample.
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_model.modified_date
+  logical:
+    name: Modified Date
+    description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - ProductModelID
+  unique: []
+indexes:
+- name: AK_ProductModel_Name
+  columns:
+  - Name
+  unique: true
+- name: AK_ProductModel_rowguid
+  columns:
+  - rowguid
+  unique: true
+relationships: []

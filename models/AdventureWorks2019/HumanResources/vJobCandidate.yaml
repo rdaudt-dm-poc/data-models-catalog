@@ -1,0 +1,201 @@
+id: aw2019.human_resources.v_job_candidate
+kind: view
+logical:
+  name: Job Candidate
+  description: Job candidate names and resumes.
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: HumanResources
+  name: vJobCandidate
+owner: humanresources-team
+subject_area: HumanResources
+attributes:
+- id: aw2019.human_resources.v_job_candidate.job_candidate_id
+  logical:
+    name: Job Candidate Identifier
+    description: ''
+  physical:
+    name: JobCandidateID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate.business_entity_id
+  logical:
+    name: Business Entity Identifier
+    description: ''
+  physical:
+    name: BusinessEntityID
+    type: int
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate.name_prefix
+  logical:
+    name: Name Prefix
+    description: ''
+  physical:
+    name: Name.Prefix
+    type: nvarchar(30)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate.name_first
+  logical:
+    name: Name First
+    description: ''
+  physical:
+    name: Name.First
+    type: nvarchar(30)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate.name_middle
+  logical:
+    name: Name Middle
+    description: ''
+  physical:
+    name: Name.Middle
+    type: nvarchar(30)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate.name_last
+  logical:
+    name: Name Last
+    description: ''
+  physical:
+    name: Name.Last
+    type: nvarchar(30)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate.name_suffix
+  logical:
+    name: Name Suffix
+    description: ''
+  physical:
+    name: Name.Suffix
+    type: nvarchar(30)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate.skills
+  logical:
+    name: Skills
+    description: ''
+  physical:
+    name: Skills
+    type: nvarchar(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate.addr_type
+  logical:
+    name: Addr Type
+    description: ''
+  physical:
+    name: Addr.Type
+    type: nvarchar(30)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate.addr_loc_country_region
+  logical:
+    name: Addr Loc Country Region
+    description: ''
+  physical:
+    name: Addr.Loc.CountryRegion
+    type: nvarchar(100)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate.addr_loc_state
+  logical:
+    name: Addr Loc State
+    description: ''
+  physical:
+    name: Addr.Loc.State
+    type: nvarchar(100)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate.addr_loc_city
+  logical:
+    name: Addr Loc City
+    description: ''
+  physical:
+    name: Addr.Loc.City
+    type: nvarchar(100)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate.addr_postal_code
+  logical:
+    name: Addr Postal Code
+    description: ''
+  physical:
+    name: Addr.PostalCode
+    type: nvarchar(20)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate.e_mail
+  logical:
+    name: E Mail
+    description: ''
+  physical:
+    name: EMail
+    type: nvarchar(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate.web_site
+  logical:
+    name: Web Site
+    description: ''
+  physical:
+    name: WebSite
+    type: nvarchar(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate.modified_date
+  logical:
+    name: Modified Date
+    description: ''
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []
+depends_on:
+- aw2019.human_resources.job_candidate
+sql: |
+  CREATE VIEW [HumanResources].[vJobCandidate]
+  AS
+  SELECT
+      jc.[JobCandidateID]
+      ,jc.[BusinessEntityID]
+      ,[Resume].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (/Resume/Name/Name.Prefix)[1]', 'nvarchar(30)') AS [Name.Prefix]
+      ,[Resume].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (/Resume/Name/Name.First)[1]', 'nvarchar(30)') AS [Name.First]
+      ,[Resume].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (/Resume/Name/Name.Middle)[1]', 'nvarchar(30)') AS [Name.Middle]
+      ,[Resume].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (/Resume/Name/Name.Last)[1]', 'nvarchar(30)') AS [Name.Last]
+      ,[Resume].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (/Resume/Name/Name.Suffix)[1]', 'nvarchar(30)') AS [Name.Suffix]
+      ,[Resume].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (/Resume/Skills)[1]', 'nvarchar(max)') AS [Skills]
+      ,[Resume].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Address/Addr.Type)[1]', 'nvarchar(30)') AS [Addr.Type]
+      ,[Resume].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Address/Addr.Location/Location/Loc.CountryRegion)[1]', 'nvarchar(100)') AS [Addr.Loc.CountryRegion]
+      ,[Resume].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Address/Addr.Location/Location/Loc.State)[1]', 'nvarchar(100)') AS [Addr.Loc.State]
+      ,[Resume].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Address/Addr.Location/Location/Loc.City)[1]', 'nvarchar(100)') AS [Addr.Loc.City]
+      ,[Resume].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Address/Addr.PostalCode)[1]', 'nvarchar(20)') AS [Addr.PostalCode]
+      ,[Resume].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (/Resume/EMail)[1]', 'nvarchar(max)') AS [EMail]
+      ,[Resume].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (/Resume/WebSite)[1]', 'nvarchar(max)') AS [WebSite]
+      ,jc.[ModifiedDate]
+  FROM [HumanResources].[JobCandidate] jc
+  CROSS APPLY jc.[Resume].nodes(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+      /Resume') AS Resume(ref);

@@ -1,0 +1,371 @@
+id: awdw2019.dbo.v_target_mail
+kind: view
+logical:
+  name: Target Mail
+  description: ''
+physical:
+  platform: sqlserver
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: vTargetMail
+owner: dw-team
+subject_area: Warehouse
+attributes:
+- id: awdw2019.dbo.v_target_mail.customer_key
+  logical:
+    name: Customer Key
+    description: ''
+  physical:
+    name: CustomerKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.geography_key
+  logical:
+    name: Geography Key
+    description: ''
+  physical:
+    name: GeographyKey
+    type: int
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.customer_alternate_key
+  logical:
+    name: Customer Alternate Key
+    description: ''
+  physical:
+    name: CustomerAlternateKey
+    type: nvarchar(15)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.title
+  logical:
+    name: Title
+    description: ''
+  physical:
+    name: Title
+    type: nvarchar(8)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.first_name
+  logical:
+    name: First Name
+    description: ''
+  physical:
+    name: FirstName
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.middle_name
+  logical:
+    name: Middle Name
+    description: ''
+  physical:
+    name: MiddleName
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.last_name
+  logical:
+    name: Last Name
+    description: ''
+  physical:
+    name: LastName
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.name_style
+  logical:
+    name: Name Style
+    description: ''
+  physical:
+    name: NameStyle
+    type: bit
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.birth_date
+  logical:
+    name: Birth Date
+    description: ''
+  physical:
+    name: BirthDate
+    type: date
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.marital_status
+  logical:
+    name: Marital Status
+    description: ''
+  physical:
+    name: MaritalStatus
+    type: nchar(1)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.suffix
+  logical:
+    name: Suffix
+    description: ''
+  physical:
+    name: Suffix
+    type: nvarchar(10)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.gender
+  logical:
+    name: Gender
+    description: ''
+  physical:
+    name: Gender
+    type: nvarchar(1)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.email_address
+  logical:
+    name: Email Address
+    description: ''
+  physical:
+    name: EmailAddress
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.yearly_income
+  logical:
+    name: Yearly Income
+    description: ''
+  physical:
+    name: YearlyIncome
+    type: money
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.total_children
+  logical:
+    name: Total Children
+    description: ''
+  physical:
+    name: TotalChildren
+    type: tinyint
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.number_children_at_home
+  logical:
+    name: Number Children At Home
+    description: ''
+  physical:
+    name: NumberChildrenAtHome
+    type: tinyint
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.english_education
+  logical:
+    name: English Education
+    description: ''
+  physical:
+    name: EnglishEducation
+    type: nvarchar(40)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.spanish_education
+  logical:
+    name: Spanish Education
+    description: ''
+  physical:
+    name: SpanishEducation
+    type: nvarchar(40)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.french_education
+  logical:
+    name: French Education
+    description: ''
+  physical:
+    name: FrenchEducation
+    type: nvarchar(40)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.english_occupation
+  logical:
+    name: English Occupation
+    description: ''
+  physical:
+    name: EnglishOccupation
+    type: nvarchar(100)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.spanish_occupation
+  logical:
+    name: Spanish Occupation
+    description: ''
+  physical:
+    name: SpanishOccupation
+    type: nvarchar(100)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.french_occupation
+  logical:
+    name: French Occupation
+    description: ''
+  physical:
+    name: FrenchOccupation
+    type: nvarchar(100)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.house_owner_flag
+  logical:
+    name: House Owner Flag
+    description: ''
+  physical:
+    name: HouseOwnerFlag
+    type: nchar(1)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.number_cars_owned
+  logical:
+    name: Number Cars Owned
+    description: ''
+  physical:
+    name: NumberCarsOwned
+    type: tinyint
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.address_line1
+  logical:
+    name: Address Line1
+    description: ''
+  physical:
+    name: AddressLine1
+    type: nvarchar(120)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.address_line2
+  logical:
+    name: Address Line2
+    description: ''
+  physical:
+    name: AddressLine2
+    type: nvarchar(120)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.phone
+  logical:
+    name: Phone
+    description: ''
+  physical:
+    name: Phone
+    type: nvarchar(20)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.date_first_purchase
+  logical:
+    name: Date First Purchase
+    description: ''
+  physical:
+    name: DateFirstPurchase
+    type: date
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.commute_distance
+  logical:
+    name: Commute Distance
+    description: ''
+  physical:
+    name: CommuteDistance
+    type: nvarchar(15)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.region
+  logical:
+    name: Region
+    description: ''
+  physical:
+    name: Region
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.age
+  logical:
+    name: Age
+    description: ''
+  physical:
+    name: Age
+    type: int
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_target_mail.bike_buyer
+  logical:
+    name: Bike Buyer
+    description: ''
+  physical:
+    name: BikeBuyer
+    type: int
+    nullable: false
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []
+depends_on:
+- awdw2019.dbo.dim_customer
+- awdw2019.dbo.v_dm_prep
+sql: |
+  -- vTargetMail supports targeted mailing data model
+  -- Uses vDMPrep to determine if a customer buys a bike and joins to DimCustomer
+  CREATE VIEW [dbo].[vTargetMail]
+  AS
+      SELECT
+          c.[CustomerKey],
+          c.[GeographyKey],
+          c.[CustomerAlternateKey],
+          c.[Title],
+          c.[FirstName],
+          c.[MiddleName],
+          c.[LastName],
+          c.[NameStyle],
+          c.[BirthDate],
+          c.[MaritalStatus],
+          c.[Suffix],
+          c.[Gender],
+          c.[EmailAddress],
+          c.[YearlyIncome],
+          c.[TotalChildren],
+          c.[NumberChildrenAtHome],
+          c.[EnglishEducation],
+          c.[SpanishEducation],
+          c.[FrenchEducation],
+          c.[EnglishOccupation],
+          c.[SpanishOccupation],
+          c.[FrenchOccupation],
+          c.[HouseOwnerFlag],
+          c.[NumberCarsOwned],
+          c.[AddressLine1],
+          c.[AddressLine2],
+          c.[Phone],
+          c.[DateFirstPurchase],
+          c.[CommuteDistance],
+          x.[Region],
+          x.[Age],
+          CASE x.[Bikes]
+              WHEN 0 THEN 0
+              ELSE 1
+          END AS [BikeBuyer]
+      FROM
+          [dbo].[DimCustomer] c INNER JOIN (
+              SELECT
+                  [CustomerKey]
+                  ,[Region]
+                  ,[Age]
+                  ,Sum(
+                      CASE [EnglishProductCategoryName]
+                          WHEN 'Bikes' THEN 1
+                          ELSE 0
+                      END) AS [Bikes]
+              FROM
+                  [dbo].[vDMPrep]
+              GROUP BY
+                  [CustomerKey]
+                  ,[Region]
+                  ,[Age]
+              ) AS [x]
+          ON c.[CustomerKey] = x.[CustomerKey]
+  ;
