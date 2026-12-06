@@ -1,0 +1,6 @@
+# The app (tools, rules, schema, people, lineage, assistant guidance) that checks
+# and reviews model changes. CI and scripts/bootstrap use exactly this commit.
+# Changing it changes what is enforced, so a data architect approves the change.
+repo: rdaudt-dm-poc/data-models-catalog-app
+sha: 16250146291be637b7933688d9a9741d02a1f6d0
+tag: v0.1.0
