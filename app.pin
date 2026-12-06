@@ -2,5 +2,5 @@
 # and reviews model changes. CI and scripts/bootstrap use exactly this commit.
 # Changing it changes what is enforced, so a data architect approves the change.
 repo: rdaudt-dm-poc/data-models-catalog-app
-sha: 16250146291be637b7933688d9a9741d02a1f6d0
-tag: v0.1.0
+sha: 637415b3db2cdd33ce8e295666762e5dd7e5674d
+tag: v0.2.0

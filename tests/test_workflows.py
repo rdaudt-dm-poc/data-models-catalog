@@ -121,3 +121,13 @@ def test_no_checkout_takes_its_ref_from_the_event(path):
             if step.get("uses", "").startswith("actions/checkout@"):
                 assert "github.event" not in str(step.get("with", {}).get("ref", ""))
                 assert "github.event" not in str(step.get("with", {}).get("repository", ""))
+
+
+# pin-review comments on a PR with the workflow token only: no secrets, no environment.
+def test_pin_review_runs_for_app_pin_changes_and_can_only_comment():
+    workflow = yaml.safe_load((WORKFLOWS / "pin-review.yml").read_text(encoding="utf-8"))
+    trigger = workflow[True]["pull_request_target"]
+    assert trigger["paths"] == ["app.pin"] and trigger["branches"] == ["main"]
+    job = workflow["jobs"]["comment"]
+    assert job["permissions"] == {"contents": "read", "pull-requests": "write"}
+    assert "environment" not in job and "secrets." not in yaml.safe_dump(job)
