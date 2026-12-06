@@ -33,7 +33,29 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install -r requirements.txt
+      - id: pin
+        # The app is the commit app.pin names on main, never a branch or the PR's code.
+        run: |
+          repo=$(sed -n 's/^repo: *//p' app.pin)
+          sha=$(sed -n 's/^sha: *//p' app.pin)
+          printf '%s' "$repo" | grep -Eq '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$' || { echo "::error::app.pin: repo must be owner/name"; exit 1; }
+          printf '%s' "$sha" | grep -Eq '^[0-9a-f]{40}$' || { echo "::error::app.pin: sha must be a full commit id"; exit 1; }
+          echo "repo=$repo" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          # -P stops the current directory shadowing the pinned app on sys.path.
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/.app" >> "$GITHUB_ENV"
+          echo "PYTHONSAFEPATH=1" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ steps.pin.outputs.repo }}
+          ref: ${{ steps.pin.outputs.sha }}
+          path: .app
+          persist-credentials: false
+
+      - run: |
+          pip install -r .app/requirements.txt
+          python -c "import pathlib, tools; assert pathlib.Path(tools.__file__).resolve().parent.parent == pathlib.Path('.app').resolve(), tools.__file__"
 
       - env:
           GH_TOKEN: ${{ github.token }}

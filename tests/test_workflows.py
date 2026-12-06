@@ -80,3 +80,44 @@ def test_decision_jobs_get_no_write_access_from_the_workflow_token():
     for job in [*jobs("decisions.yml").values(), *jobs("decision-reply.yml").values()]:
         assert job["permissions"] == {"contents": "read"}
         assert job["environment"] == "trusted"
+
+
+# The checks run the app at the commit app.pin names on main, and nothing else.
+def tool_jobs():
+    found = []
+    for path in sorted(WORKFLOWS.glob("*.yml")):
+        if path.name == "tool-tests.yml":  # unprivileged: tests the PR's own code
+            continue
+        for name, job in yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"].items():
+            if "python -m tools." in yaml.safe_dump(job["steps"]):
+                found.append(pytest.param(job["steps"], id=f"{path.name}:{name}"))
+    return found
+
+
+@pytest.mark.parametrize("steps", tool_jobs())
+def test_a_job_that_runs_tools_runs_the_pinned_app(steps):
+    checkouts = [s for s in steps if s.get("uses", "").startswith("actions/checkout@")]
+    models, app = checkouts[0], checkouts[-1]
+    assert models["with"]["ref"] == "main" and "repository" not in models["with"]
+    assert app is not models
+    assert app["with"] == {"repository": "${{ steps.pin.outputs.repo }}",
+                           "ref": "${{ steps.pin.outputs.sha }}",
+                           "path": ".app", "persist-credentials": False}
+    pin = next(s for s in steps if s.get("id") == "pin")
+    assert steps.index(pin) < steps.index(app)
+    assert "app.pin" in pin["run"] and "[0-9a-f]{40}" in pin["run"]
+    # The current directory must not shadow the pinned app on sys.path.
+    assert "PYTHONSAFEPATH=1" in pin["run"] and "PYTHONPATH=$GITHUB_WORKSPACE/.app" in pin["run"]
+    install = next(s for s in steps if "pip install" in s.get("run", ""))
+    assert "-r .app/requirements.txt" in install["run"] and "tools.__file__" in install["run"]
+    assert steps.index(app) < steps.index(install)
+
+
+# A pull request's code must never be what a trusted job executes.
+@pytest.mark.parametrize("path", sorted(WORKFLOWS.glob("*.yml")), ids=lambda p: p.name)
+def test_no_checkout_takes_its_ref_from_the_event(path):
+    for job in yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"].values():
+        for step in job["steps"]:
+            if step.get("uses", "").startswith("actions/checkout@"):
+                assert "github.event" not in str(step.get("with", {}).get("ref", ""))
+                assert "github.event" not in str(step.get("with", {}).get("repository", ""))
