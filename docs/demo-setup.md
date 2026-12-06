@@ -56,21 +56,57 @@ window signed in as that account.
 
 The list should show `rdaudt` and `roquedaudt`.
 
-The GitHub CLI, as the DA only:
+Use two PowerShell windows, each with its own GitHub CLI configuration.
+These are operator setup commands, not steps for the project team member.
 
-    gh auth login
+**Project team window:**
+
+    cd D:\projects\dmc-team
+    $env:GH_CONFIG_DIR = "$env:APPDATA\gh-team"
+    $env:DMC_EXPECTED_LOGIN = "roquedaudt"
+    Remove-Item Env:GH_TOKEN, Env:GITHUB_TOKEN -ErrorAction SilentlyContinue
+    gh auth login --hostname github.com --web --git-protocol https
     gh api user --jq .login
 
-The second command must print `rdaudt`. `gh` always acts as this account, in
-either clone, so open project team pull requests and issues in the browser.
+Sign in using the project team browser profile. The result must be `roquedaudt`.
+Decline any offer to configure Git authentication through `gh`; retain the
+existing Git Credential Manager configuration.
 
-## 4. Install the tools in the DA clone
+**DA window:**
+
+    cd D:\projects\data-models-catalog
+    $env:GH_CONFIG_DIR = "$env:APPDATA\gh-da"
+    $env:DMC_EXPECTED_LOGIN = "rdaudt"
+    Remove-Item Env:GH_TOKEN, Env:GITHUB_TOKEN -ErrorAction SilentlyContinue
+    gh auth login --hostname github.com --web --git-protocol https
+    gh api user --jq .login
+
+Sign in using the DA browser profile. The result must be `rdaudt`.
+Again, retain Git Credential Manager for Git operations.
+
+After both logins, repeat `gh api user --jq .login` in both windows to verify
+that neither login changed the other. Verify `git remote -v` in each clone:
+the HTTPS remote username must match the intended account. Separate CLI
+configuration directories isolate session configuration, not OS permissions;
+this is a demo setup, not a production security boundary.
+
+**Every subsequent demo session:** repeat the `cd`, environment assignments,
+token removal and identity check in each respective window, skipping
+`gh auth login` if the expected identity is already active. Launch `claude`
+from that window only after verification. Claude inherits these variables.
+Do not switch `gh` accounts inside a running Claude session.
+
+## 4. Install the tools in both clones
 
     cd D:\projects\data-models-catalog
     python -m venv .venv
     .venv\Scripts\python -m pip install -r requirements.txt
 
-For AI-assisted authoring in the project team clone, do the same there.
+Also install the tools in the project team clone:
+
+    cd D:\projects\dmc-team
+    python -m venv .venv
+    .venv\Scripts\python -m pip install -r requirements.txt
 
 ## 5. Check the setup
 
@@ -109,7 +145,10 @@ count on a branch the DA pushed.
 
 - Git pushed as the wrong account: `git credential-manager github logout <account>`,
   then sign in again as in step 3.
-- `gh` shows the wrong account: `gh auth logout`, then `gh auth login`.
+- `gh` shows the wrong account: stop Claude, check `GH_CONFIG_DIR` and
+  token overrides, and authenticate again in that window. Recheck both windows.
+- A push has the wrong identity: stop before opening a pull request; fix Git
+  credentials and repeat the push identity test on a fresh branch.
 - `cherry-pick` asks for an identity: step 1.
 
 Then follow [the demo script](demo-script.md).

@@ -18,11 +18,66 @@ the DA pushed, and the origin label comes from who opened the pull request.
 ## Set up once
 
 Follow [the setup guide](demo-setup.md): tools, the two clones, both sign-ins and
-a check that each clone pushes as its own account.
+a check that each clone pushes as its own account. Keep both PowerShell
+windows open with their separate `GH_CONFIG_DIR` and `DMC_EXPECTED_LOGIN`
+settings. Verify both identities again before launching Claude.
 
-## How to start a scenario
+## Live AI-assisted authoring (recommended opening)
 
-Each scenario copies a prepared `seed/` branch onto the current `main`. Replace
+Run this as scenario 1 instead of its seed-based version below. The operator
+starts Claude in the project team window (`roquedaudt`, `dmc-team`). The
+project team member only interacts with Claude, not Git or GitHub.
+
+    claude
+
+**Say to Claude:**
+
+> We need to record the promotion code a customer entered when placing a sales order.
+
+Answer its business questions truthfully. For this demo assume one optional
+promotion code per order, text up to 50 characters, not personal information.
+Review the proposed design and agree before Claude edits the model. These
+answers are demo assumptions, not claims about the sample database.
+
+**Say to Claude:**
+
+> Please show me the proposed change, any downstream impact, and whether it meets our modelling standards. Do not submit it yet.
+
+Claude creates a local model branch, edits YAML and runs the local checks.
+At this stage the remote `main` and the physical database are unchanged.
+
+**Say to Claude:**
+
+> Prepare this change for review by the data architecture team.
+
+Claude prepares the local commit, review and description. When it presents
+the submission and explains publication to the public repository, confirm:
+
+> Yes, submit this change for review.
+
+Claude must push and open the draft request itself using `open-model-pr`.
+It should return the request number and status. The team member does not
+run Git commands or open GitHub. The operator notes this request number for
+metrics and records the actual `model/` branch name for cleanup.
+
+**Show:** the DA browser or operator view of the request, correct author
+and pushing identity, automated checks, impact and AI review. Expect a safe
+additive change, but live AI output is not guaranteed to match the seed.
+The DA approves and merges manually as in scenario 1. The official catalog
+changes only on merge. If the live attempt fails, preserve or close its
+request as appropriate and use scenario 1's prepared seed on a fresh branch;
+do not run both successful variants against the same baseline.
+
+**Optional live status follow-up:** in the team Claude session, ask
+"What is the status of my proposed change? Explain any findings and what
+I need to do next." Claude can use the request number to inspect its status.
+
+The remaining scenarios use seeds deliberately for repeatable governance
+and failure demonstrations, not as a simulation of the end-user interface.
+
+## How to start a seeded scenario (operator only)
+
+Each seeded scenario copies a prepared `seed/` branch onto the current `main`. Replace
 `s01` and use a new run number each time.
 
     git fetch origin
@@ -32,10 +87,13 @@ Each scenario copies a prepared `seed/` branch onto the current `main`. Replace
 
 Then open a **draft** pull request:
 
-- Project team: in the `roquedaudt` window, open
-  `https://github.com/rdaudt-dm-poc/data-models-catalog/compare/main...demo/run1-s01?expand=1`
-  and choose **Create draft pull request**.
-- DA: `gh pr create --draft --base main --title "..." --body "..."`
+In the PowerShell window for the scenario's role, verify the login and run:
+
+    gh api user --jq .login
+    gh pr create --draft --base main --title "..." --body "..."
+
+Use the scenario's title and description. This is operator-only setup, not
+what a real project team member does. Verify the resulting request author.
 
 Checks and the AI review take one to two minutes. Run one scenario at a time up
 to its merge or close. If `main` moves under a pull request that needs a normal
@@ -51,14 +109,15 @@ The metrics at the end start from it.
 
 ## Short version
 
-For limited time: 2 (real view impact), 3 (breaking drop) and 5 (solo override).
+For limited time: live scenario 1 (AI authoring and submission), 2 (real view
+impact), 3 (breaking drop) and 5 (solo override).
 Open the pull requests for 2 and 3 beforehand so nobody waits for checks.
 
 ## Project team changes
 
 ### 1. Clean additive change
 
-Clone: project team. Seed: `s01`.
+Clone: project team. Seed: `s01` (fallback if the live opening was not used).
 
 - Title: `Add promotion code to sales orders`
 - Description: `Summary: record the promotion code a customer entered.`
@@ -164,8 +223,10 @@ to the DA.
 
 ### 7. Requested change
 
-1. As `roquedaudt`, open an issue: title `We need the invoice date in internet
-   sales`, body saying what, why and by when. (There is no issue template yet.)
+1. In the project team PowerShell window, as `roquedaudt`, ask Claude to
+   prepare an issue titled `We need the invoice date in internet sales`, with
+   what, why and by when. Confirm before Claude creates it with `gh issue create`.
+   Note the issue number. (There is no issue template yet.)
 2. In the DA clone, seed `s07`. Title `Add invoice date to internet sales`,
    description `Summary: new conformed date for finance. Closes #<number>`.
 3. When green, comment:
@@ -235,7 +296,8 @@ Scenarios 1, 2, 5, 6 and 7 change `main`. In the DA clone:
 
 Comment `/decision self-merge` with a reason (and a line per finding, if the
 reply asks), then merge through the bypass. Close any demo pull request still
-open, and delete the `demo/` branches. Keep the `seed/` branches.
+open, and delete only the branches created for this demo, including its
+`demo/` and live `model/` branches. Keep the `seed/` branches and unrelated work.
 
 ## Say openly
 
