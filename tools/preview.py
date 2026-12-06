@@ -18,11 +18,10 @@ from tools.check_parse import model_files
 from tools.diff_classify import classify
 from tools.impact import LINEAGE, MARKER, assess, render
 from tools.lineage import FileLineage
+from tools.paths import models_root, pin_warning
 from tools.review import validator_findings
 from tools.routing import labels
 from tools.validate import model_errors
-
-ROOT = Path(__file__).parent.parent
 
 
 def working_files(root: Path) -> dict[str, str]:
@@ -65,10 +64,14 @@ def main() -> int:
     parser.add_argument("--body")
     args = parser.parse_args()
 
-    fork_point = subprocess.run(["git", "merge-base", args.base, "HEAD"], cwd=ROOT,
+    root = models_root()
+    warning = pin_warning(root)
+    if warning:
+        print(warning, file=sys.stderr)
+    fork_point = subprocess.run(["git", "merge-base", args.base, "HEAD"], cwd=root,
                                 capture_output=True, check=True, text=True).stdout.strip()
     body = Path(args.body).read_text(encoding="utf-8") if args.body else ""
-    text, ok = preview(model_files(fork_point, ROOT), working_files(ROOT), body)
+    text, ok = preview(model_files(fork_point, root), working_files(root), body)
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     print(text, end="")
     return 0 if ok else 1

@@ -2,7 +2,8 @@
 
 Usage: python -m tools.extract [SERVER]
 
-This overwrites models/. Hand edits made since the last extraction are lost.
+This overwrites models/ in the models repository (the current directory's repository,
+or DMC_MODELS_ROOT) and lineage/lineage.json in the app. Hand edits made since the last extraction are lost.
 """
 
 import datetime
@@ -15,14 +16,14 @@ import yaml
 
 from tools.extract import catalog
 from tools.extract.build import PREFIXES, build_lineage, build_models, dump_yaml
+from tools.paths import APP_ROOT, models_root
 from tools.validate import model_errors
 
 HERE = Path(__file__).parent
-ROOT = HERE.parent.parent
 
 
-def write(path: str, content: str) -> None:
-    target = ROOT / path
+def write(root: Path, path: str, content: str) -> None:
+    target = root / path
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(content, encoding="utf-8", newline="\n")
 
@@ -46,10 +47,11 @@ def main() -> int:
         return 1
     lineage = build_lineage(catalogs, synthetic, datetime.date.today())
 
-    shutil.rmtree(ROOT / "models", ignore_errors=True)
+    models = models_root()
+    shutil.rmtree(models / "models", ignore_errors=True)
     for path, content in files.items():
-        write(path, content)
-    write("lineage/lineage.json", json.dumps(lineage, indent=2) + "\n")
+        write(models, path, content)
+    write(APP_ROOT, "lineage/lineage.json", json.dumps(lineage, indent=2) + "\n")
     real = sum(not edge["synthetic"] for edge in lineage["edges"])
     print(f"lineage: {real} real edges, {len(lineage['edges']) - real} synthetic, "
           f"{len(lineage['consumers'])} synthetic consumers")
