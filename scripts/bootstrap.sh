@@ -5,8 +5,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-repo=$(sed -n 's/^repo: *//p' app.pin)
-sha=$(sed -n 's/^sha: *//p' app.pin)
+# tr: a Windows checkout may give app.pin CRLF line endings.
+repo=$(tr -d '\r' < app.pin | sed -n 's/^repo: *//p')
+sha=$(tr -d '\r' < app.pin | sed -n 's/^sha: *//p')
 printf '%s' "$repo" | grep -Eq '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$' || { echo "app.pin: repo must be owner/name" >&2; exit 1; }
 printf '%s' "$sha" | grep -Eq '^[0-9a-f]{40}$' || { echo "app.pin: sha must be a full commit id" >&2; exit 1; }
 
