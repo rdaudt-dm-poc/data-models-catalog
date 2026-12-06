@@ -1,0 +1,26 @@
+name: repo-tests
+
+# Unprivileged: checks this repository's own workflow files and layout, with a
+# read-only token and no secrets. The app's own tests run in the app repository.
+on:
+  pull_request:
+    paths: [".github/**", "app.pin", "scripts/**", "tests/**", "CLAUDE.md", ".gitignore"]
+
+permissions:
+  contents: read
+
+jobs:
+  repo-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - run: pip install PyYAML==6.0.4 pytest==9.2.0
+
+      - run: python -m pytest -q tests
