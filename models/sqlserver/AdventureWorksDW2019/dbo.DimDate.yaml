@@ -1,0 +1,193 @@
+id: awdw2019.dbo.dim_date
+kind: table
+logical:
+  name: Dim Date
+description: ''
+physical:
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: DimDate
+owner: dw-team
+attributes:
+- id: awdw2019.dbo.dim_date.date_key
+  logical:
+    name: Date Key
+  description: ''
+  physical:
+    name: DateKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.full_date_alternate_key
+  logical:
+    name: Full Date Alternate Key
+  description: ''
+  physical:
+    name: FullDateAlternateKey
+    type: date
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.day_number_of_week
+  logical:
+    name: Day Number Of Week
+  description: ''
+  physical:
+    name: DayNumberOfWeek
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.english_day_name_of_week
+  logical:
+    name: English Day Name Of Week
+  description: ''
+  physical:
+    name: EnglishDayNameOfWeek
+    type: nvarchar(10)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.spanish_day_name_of_week
+  logical:
+    name: Spanish Day Name Of Week
+  description: ''
+  physical:
+    name: SpanishDayNameOfWeek
+    type: nvarchar(10)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.french_day_name_of_week
+  logical:
+    name: French Day Name Of Week
+  description: ''
+  physical:
+    name: FrenchDayNameOfWeek
+    type: nvarchar(10)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.day_number_of_month
+  logical:
+    name: Day Number Of Month
+  description: ''
+  physical:
+    name: DayNumberOfMonth
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.day_number_of_year
+  logical:
+    name: Day Number Of Year
+  description: ''
+  physical:
+    name: DayNumberOfYear
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.week_number_of_year
+  logical:
+    name: Week Number Of Year
+  description: ''
+  physical:
+    name: WeekNumberOfYear
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.english_month_name
+  logical:
+    name: English Month Name
+  description: ''
+  physical:
+    name: EnglishMonthName
+    type: nvarchar(10)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.spanish_month_name
+  logical:
+    name: Spanish Month Name
+  description: ''
+  physical:
+    name: SpanishMonthName
+    type: nvarchar(10)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.french_month_name
+  logical:
+    name: French Month Name
+  description: ''
+  physical:
+    name: FrenchMonthName
+    type: nvarchar(10)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.month_number_of_year
+  logical:
+    name: Month Number Of Year
+  description: ''
+  physical:
+    name: MonthNumberOfYear
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.calendar_quarter
+  logical:
+    name: Calendar Quarter
+  description: ''
+  physical:
+    name: CalendarQuarter
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.calendar_year
+  logical:
+    name: Calendar Year
+  description: ''
+  physical:
+    name: CalendarYear
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.calendar_semester
+  logical:
+    name: Calendar Semester
+  description: ''
+  physical:
+    name: CalendarSemester
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.fiscal_quarter
+  logical:
+    name: Fiscal Quarter
+  description: ''
+  physical:
+    name: FiscalQuarter
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.fiscal_year
+  logical:
+    name: Fiscal Year
+  description: ''
+  physical:
+    name: FiscalYear
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_date.fiscal_semester
+  logical:
+    name: Fiscal Semester
+  description: ''
+  physical:
+    name: FiscalSemester
+    type: tinyint
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - DateKey
+  unique: []
+indexes:
+- name: AK_DimDate_FullDateAlternateKey
+  columns:
+  - FullDateAlternateKey
+  unique: true
+relationships: []

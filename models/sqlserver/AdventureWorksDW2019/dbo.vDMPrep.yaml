@@ -1,0 +1,191 @@
+id: awdw2019.dbo.v_dm_prep
+kind: view
+logical:
+  name: DM Prep
+description: ''
+physical:
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: vDMPrep
+owner: dw-team
+attributes:
+- id: awdw2019.dbo.v_dm_prep.english_product_category_name
+  logical:
+    name: English Product Category Name
+  description: ''
+  physical:
+    name: EnglishProductCategoryName
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_dm_prep.model
+  logical:
+    name: Model
+  description: ''
+  physical:
+    name: Model
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_dm_prep.customer_key
+  logical:
+    name: Customer Key
+  description: ''
+  physical:
+    name: CustomerKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_dm_prep.region
+  logical:
+    name: Region
+  description: ''
+  physical:
+    name: Region
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_dm_prep.age
+  logical:
+    name: Age
+  description: ''
+  physical:
+    name: Age
+    type: int
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.v_dm_prep.income_group
+  logical:
+    name: Income Group
+  description: ''
+  physical:
+    name: IncomeGroup
+    type: varchar(8)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_dm_prep.calendar_year
+  logical:
+    name: Calendar Year
+  description: ''
+  physical:
+    name: CalendarYear
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_dm_prep.fiscal_year
+  logical:
+    name: Fiscal Year
+  description: ''
+  physical:
+    name: FiscalYear
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_dm_prep.month
+  logical:
+    name: Month
+  description: ''
+  physical:
+    name: Month
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_dm_prep.order_number
+  logical:
+    name: Order Number
+  description: ''
+  physical:
+    name: OrderNumber
+    type: nvarchar(20)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_dm_prep.line_number
+  logical:
+    name: Line Number
+  description: ''
+  physical:
+    name: LineNumber
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_dm_prep.quantity
+  logical:
+    name: Quantity
+  description: ''
+  physical:
+    name: Quantity
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_dm_prep.amount
+  logical:
+    name: Amount
+  description: ''
+  physical:
+    name: Amount
+    type: money
+    nullable: false
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []
+depends_on:
+- awdw2019.dbo.dim_customer
+- awdw2019.dbo.dim_date
+- awdw2019.dbo.dim_geography
+- awdw2019.dbo.dim_product
+- awdw2019.dbo.dim_product_category
+- awdw2019.dbo.dim_product_subcategory
+- awdw2019.dbo.dim_sales_territory
+- awdw2019.dbo.fact_internet_sales
+sql: |
+  -- vDMPrep will be used as a data source by the other data mining views.
+  -- Uses DW data at customer, product, day, etc. granularity and
+  -- gets region, model, year, month, etc.
+  CREATE VIEW [dbo].[vDMPrep]
+  AS
+      SELECT
+          pc.[EnglishProductCategoryName]
+          ,Coalesce(p.[ModelName], p.[EnglishProductName]) AS [Model]
+          ,c.[CustomerKey]
+          ,s.[SalesTerritoryGroup] AS [Region]
+          ,CASE
+              WHEN Month(GetDate()) < Month(c.[BirthDate])
+                  THEN DateDiff(yy,c.[BirthDate],GetDate()) - 1
+              WHEN Month(GetDate()) = Month(c.[BirthDate])
+              AND Day(GetDate()) < Day(c.[BirthDate])
+                  THEN DateDiff(yy,c.[BirthDate],GetDate()) - 1
+              ELSE DateDiff(yy,c.[BirthDate],GetDate())
+          END AS [Age]
+          ,CASE
+              WHEN c.[YearlyIncome] < 40000 THEN 'Low'
+              WHEN c.[YearlyIncome] > 60000 THEN 'High'
+              ELSE 'Moderate'
+          END AS [IncomeGroup]
+          ,d.[CalendarYear]
+          ,d.[FiscalYear]
+          ,d.[MonthNumberOfYear] AS [Month]
+          ,f.[SalesOrderNumber] AS [OrderNumber]
+          ,f.SalesOrderLineNumber AS LineNumber
+          ,f.OrderQuantity AS Quantity
+          ,f.ExtendedAmount AS Amount
+      FROM
+          [dbo].[FactInternetSales] f
+      INNER JOIN [dbo].[DimDate] d
+          ON f.[OrderDateKey] = d.[DateKey]
+      INNER JOIN [dbo].[DimProduct] p
+          ON f.[ProductKey] = p.[ProductKey]
+      INNER JOIN [dbo].[DimProductSubcategory] psc
+          ON p.[ProductSubcategoryKey] = psc.[ProductSubcategoryKey]
+      INNER JOIN [dbo].[DimProductCategory] pc
+          ON psc.[ProductCategoryKey] = pc.[ProductCategoryKey]
+      INNER JOIN [dbo].[DimCustomer] c
+          ON f.[CustomerKey] = c.[CustomerKey]
+      INNER JOIN [dbo].[DimGeography] g
+          ON c.[GeographyKey] = g.[GeographyKey]
+      INNER JOIN [dbo].[DimSalesTerritory] s
+          ON g.[SalesTerritoryKey] = s.[SalesTerritoryKey]
+  ;

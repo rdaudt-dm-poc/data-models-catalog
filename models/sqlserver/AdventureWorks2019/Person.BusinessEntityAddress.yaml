@@ -1,0 +1,96 @@
+id: aw2019.person.business_entity_address
+kind: table
+logical:
+  name: Business Entity Address
+description: Cross-reference table mapping customers, vendors, and employees to their addresses.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Person
+  name: BusinessEntityAddress
+owner: person-team
+attributes:
+- id: aw2019.person.business_entity_address.business_entity_id
+  logical:
+    name: Business Entity Identifier
+  description: Primary key. Foreign key to BusinessEntity.BusinessEntityID.
+  physical:
+    name: BusinessEntityID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.business_entity_address.address_id
+  logical:
+    name: Address Identifier
+  description: Primary key. Foreign key to Address.AddressID.
+  physical:
+    name: AddressID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.business_entity_address.address_type_id
+  logical:
+    name: Address Type Identifier
+  description: Primary key. Foreign key to AddressType.AddressTypeID.
+  physical:
+    name: AddressTypeID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.business_entity_address.rowguid
+  logical:
+    name: Rowguid
+  description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
+    sample.
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.business_entity_address.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - BusinessEntityID
+  - AddressID
+  - AddressTypeID
+  unique: []
+indexes:
+- name: AK_BusinessEntityAddress_rowguid
+  columns:
+  - rowguid
+  unique: true
+- name: IX_BusinessEntityAddress_AddressID
+  columns:
+  - AddressID
+  unique: false
+- name: IX_BusinessEntityAddress_AddressTypeID
+  columns:
+  - AddressTypeID
+  unique: false
+relationships:
+- id: aw2019.rel.business_entity_address__address
+  to: aw2019.person.address
+  columns:
+    AddressID: AddressID
+  cardinality: many-to-one
+  identifying: true
+- id: aw2019.rel.business_entity_address__address_type
+  to: aw2019.person.address_type
+  columns:
+    AddressTypeID: AddressTypeID
+  cardinality: many-to-one
+  identifying: true
+- id: aw2019.rel.business_entity_address__business_entity
+  to: aw2019.person.business_entity
+  columns:
+    BusinessEntityID: BusinessEntityID
+  cardinality: many-to-one
+  identifying: true

@@ -1,0 +1,36 @@
+id: awdw2019.dbo.dim_scenario
+kind: table
+logical:
+  name: Dim Scenario
+description: ''
+physical:
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: DimScenario
+owner: dw-team
+attributes:
+- id: awdw2019.dbo.dim_scenario.scenario_key
+  logical:
+    name: Scenario Key
+  description: ''
+  physical:
+    name: ScenarioKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.dim_scenario.scenario_name
+  logical:
+    name: Scenario Name
+  description: ''
+  physical:
+    name: ScenarioName
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+keys:
+  primary:
+  - ScenarioKey
+  unique: []
+indexes: []
+relationships: []

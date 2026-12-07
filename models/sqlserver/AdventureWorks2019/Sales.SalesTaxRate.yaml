@@ -1,0 +1,98 @@
+id: aw2019.sales.sales_tax_rate
+kind: table
+logical:
+  name: Sales Tax Rate
+description: Tax rate lookup table.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: SalesTaxRate
+owner: sales-team
+attributes:
+- id: aw2019.sales.sales_tax_rate.sales_tax_rate_id
+  logical:
+    name: Sales Tax Rate Identifier
+  description: Primary key for SalesTaxRate records.
+  physical:
+    name: SalesTaxRateID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_tax_rate.state_province_id
+  logical:
+    name: State Province Identifier
+  description: State, province, or country/region the sales tax applies to.
+  physical:
+    name: StateProvinceID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_tax_rate.tax_type
+  logical:
+    name: Tax Type
+  description: 1 = Tax applied to retail transactions, 2 = Tax applied to wholesale transactions, 3 =
+    Tax applied to all sales (retail and wholesale) transactions.
+  physical:
+    name: TaxType
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_tax_rate.tax_rate
+  logical:
+    name: Tax Rate
+  description: Tax rate amount.
+  physical:
+    name: TaxRate
+    type: smallmoney
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_tax_rate.name
+  logical:
+    name: Name
+  description: Tax rate description.
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_tax_rate.rowguid
+  logical:
+    name: Rowguid
+  description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
+    sample.
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_tax_rate.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - SalesTaxRateID
+  unique: []
+indexes:
+- name: AK_SalesTaxRate_rowguid
+  columns:
+  - rowguid
+  unique: true
+- name: AK_SalesTaxRate_StateProvinceID_TaxType
+  columns:
+  - StateProvinceID
+  - TaxType
+  unique: true
+relationships:
+- id: aw2019.rel.sales_tax_rate__state_province
+  to: aw2019.person.state_province
+  columns:
+    StateProvinceID: StateProvinceID
+  cardinality: many-to-one
+  identifying: false

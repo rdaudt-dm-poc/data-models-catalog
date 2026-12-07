@@ -1,0 +1,95 @@
+id: aw2019.production.product_inventory
+kind: table
+logical:
+  name: Product Inventory
+description: Product inventory information.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: ProductInventory
+owner: production-team
+attributes:
+- id: aw2019.production.product_inventory.product_id
+  logical:
+    name: Product Identifier
+  description: Product identification number. Foreign key to Product.ProductID.
+  physical:
+    name: ProductID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_inventory.location_id
+  logical:
+    name: Location Identifier
+  description: Inventory location identification number. Foreign key to Location.LocationID.
+  physical:
+    name: LocationID
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_inventory.shelf
+  logical:
+    name: Shelf
+  description: Storage compartment within an inventory location.
+  physical:
+    name: Shelf
+    type: nvarchar(10)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_inventory.bin
+  logical:
+    name: Bin
+  description: Storage container on a shelf in an inventory location.
+  physical:
+    name: Bin
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_inventory.quantity
+  logical:
+    name: Quantity
+  description: Quantity of products in the inventory location.
+  physical:
+    name: Quantity
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_inventory.rowguid
+  logical:
+    name: Rowguid
+  description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
+    sample.
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_inventory.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - ProductID
+  - LocationID
+  unique: []
+indexes: []
+relationships:
+- id: aw2019.rel.product_inventory__location
+  to: aw2019.production.location
+  columns:
+    LocationID: LocationID
+  cardinality: many-to-one
+  identifying: true
+- id: aw2019.rel.product_inventory__product
+  to: aw2019.production.product
+  columns:
+    ProductID: ProductID
+  cardinality: many-to-one
+  identifying: true

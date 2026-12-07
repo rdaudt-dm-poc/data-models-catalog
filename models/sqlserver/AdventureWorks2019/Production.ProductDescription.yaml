@@ -1,0 +1,59 @@
+id: aw2019.production.product_description
+kind: table
+logical:
+  name: Product Description
+description: Product descriptions in several languages.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: ProductDescription
+owner: production-team
+attributes:
+- id: aw2019.production.product_description.product_description_id
+  logical:
+    name: Product Description Identifier
+  description: Primary key for ProductDescription records.
+  physical:
+    name: ProductDescriptionID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_description.description
+  logical:
+    name: Description
+  description: Description of the product.
+  physical:
+    name: Description
+    type: nvarchar(400)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_description.rowguid
+  logical:
+    name: Rowguid
+  description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
+    sample.
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_description.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - ProductDescriptionID
+  unique: []
+indexes:
+- name: AK_ProductDescription_rowguid
+  columns:
+  - rowguid
+  unique: true
+relationships: []

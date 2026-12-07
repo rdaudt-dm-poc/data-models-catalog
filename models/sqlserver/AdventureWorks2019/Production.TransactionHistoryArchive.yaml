@@ -1,0 +1,108 @@
+id: aw2019.production.transaction_history_archive
+kind: table
+logical:
+  name: Transaction History Archive
+description: Transactions for previous years.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: TransactionHistoryArchive
+owner: production-team
+attributes:
+- id: aw2019.production.transaction_history_archive.transaction_id
+  logical:
+    name: Transaction Identifier
+  description: Primary key for TransactionHistoryArchive records.
+  physical:
+    name: TransactionID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.transaction_history_archive.product_id
+  logical:
+    name: Product Identifier
+  description: Product identification number. Foreign key to Product.ProductID.
+  physical:
+    name: ProductID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.transaction_history_archive.reference_order_id
+  logical:
+    name: Reference Order Identifier
+  description: Purchase order, sales order, or work order identification number.
+  physical:
+    name: ReferenceOrderID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.transaction_history_archive.reference_order_line_id
+  logical:
+    name: Reference Order Line Identifier
+  description: Line number associated with the purchase order, sales order, or work order.
+  physical:
+    name: ReferenceOrderLineID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.transaction_history_archive.transaction_date
+  logical:
+    name: Transaction Date
+  description: Date and time of the transaction.
+  physical:
+    name: TransactionDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.transaction_history_archive.transaction_type
+  logical:
+    name: Transaction Type
+  description: W = Work Order, S = Sales Order, P = Purchase Order
+  physical:
+    name: TransactionType
+    type: nchar(1)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.transaction_history_archive.quantity
+  logical:
+    name: Quantity
+  description: Product quantity.
+  physical:
+    name: Quantity
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.transaction_history_archive.actual_cost
+  logical:
+    name: Actual Cost
+  description: Product cost.
+  physical:
+    name: ActualCost
+    type: money
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.transaction_history_archive.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - TransactionID
+  unique: []
+indexes:
+- name: IX_TransactionHistoryArchive_ProductID
+  columns:
+  - ProductID
+  unique: false
+- name: IX_TransactionHistoryArchive_ReferenceOrderID_ReferenceOrderLineID
+  columns:
+  - ReferenceOrderID
+  - ReferenceOrderLineID
+  unique: false
+relationships: []

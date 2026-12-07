@@ -1,0 +1,301 @@
+id: awdw2019.dbo.fact_internet_sales
+kind: table
+logical:
+  name: Internet Sales
+description: ''
+physical:
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: FactInternetSales
+owner: dw-team
+attributes:
+- id: awdw2019.dbo.fact_internet_sales.product_key
+  logical:
+    name: Product Key
+  description: ''
+  physical:
+    name: ProductKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.order_date_key
+  logical:
+    name: Order Date Key
+  description: ''
+  physical:
+    name: OrderDateKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.due_date_key
+  logical:
+    name: Due Date Key
+  description: ''
+  physical:
+    name: DueDateKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.ship_date_key
+  logical:
+    name: Ship Date Key
+  description: ''
+  physical:
+    name: ShipDateKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.customer_key
+  logical:
+    name: Customer Key
+  description: ''
+  physical:
+    name: CustomerKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.promotion_key
+  logical:
+    name: Promotion Key
+  description: ''
+  physical:
+    name: PromotionKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.currency_key
+  logical:
+    name: Currency Key
+  description: ''
+  physical:
+    name: CurrencyKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.sales_territory_key
+  logical:
+    name: Sales Territory Key
+  description: ''
+  physical:
+    name: SalesTerritoryKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.sales_order_number
+  logical:
+    name: Sales Order Number
+  description: ''
+  physical:
+    name: SalesOrderNumber
+    type: nvarchar(20)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.sales_order_line_number
+  logical:
+    name: Sales Order Line Number
+  description: ''
+  physical:
+    name: SalesOrderLineNumber
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.revision_number
+  logical:
+    name: Revision Number
+  description: ''
+  physical:
+    name: RevisionNumber
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.order_quantity
+  logical:
+    name: Order Quantity
+  description: ''
+  physical:
+    name: OrderQuantity
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.unit_price
+  logical:
+    name: Unit Price
+  description: ''
+  physical:
+    name: UnitPrice
+    type: money
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.extended_amount
+  logical:
+    name: Extended Amount
+  description: ''
+  physical:
+    name: ExtendedAmount
+    type: money
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.unit_price_discount_pct
+  logical:
+    name: Unit Price Discount Pct
+  description: ''
+  physical:
+    name: UnitPriceDiscountPct
+    type: float
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.discount_amount
+  logical:
+    name: Discount Amount
+  description: ''
+  physical:
+    name: DiscountAmount
+    type: float
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.product_standard_cost
+  logical:
+    name: Product Standard Cost
+  description: ''
+  physical:
+    name: ProductStandardCost
+    type: money
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.total_product_cost
+  logical:
+    name: Total Product Cost
+  description: ''
+  physical:
+    name: TotalProductCost
+    type: money
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.sales_amount
+  logical:
+    name: Sales Amount
+  description: ''
+  physical:
+    name: SalesAmount
+    type: money
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.tax_amt
+  logical:
+    name: Tax Amt
+  description: ''
+  physical:
+    name: TaxAmt
+    type: money
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.freight
+  logical:
+    name: Freight
+  description: ''
+  physical:
+    name: Freight
+    type: money
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.carrier_tracking_number
+  logical:
+    name: Carrier Tracking Number
+  description: ''
+  physical:
+    name: CarrierTrackingNumber
+    type: nvarchar(25)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.customer_po_number
+  logical:
+    name: Customer PO Number
+  description: ''
+  physical:
+    name: CustomerPONumber
+    type: nvarchar(25)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.order_date
+  logical:
+    name: Order Date
+  description: ''
+  physical:
+    name: OrderDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.due_date
+  logical:
+    name: Due Date
+  description: ''
+  physical:
+    name: DueDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.fact_internet_sales.ship_date
+  logical:
+    name: Ship Date
+  description: ''
+  physical:
+    name: ShipDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+keys:
+  primary:
+  - SalesOrderNumber
+  - SalesOrderLineNumber
+  unique: []
+indexes: []
+relationships:
+- id: awdw2019.rel.fact_internet_sales__dim_currency
+  to: awdw2019.dbo.dim_currency
+  columns:
+    CurrencyKey: CurrencyKey
+  cardinality: many-to-one
+  identifying: false
+- id: awdw2019.rel.fact_internet_sales__dim_customer
+  to: awdw2019.dbo.dim_customer
+  columns:
+    CustomerKey: CustomerKey
+  cardinality: many-to-one
+  identifying: false
+- id: awdw2019.rel.fact_internet_sales__dim_date__due_date_key
+  to: awdw2019.dbo.dim_date
+  columns:
+    DueDateKey: DateKey
+  cardinality: many-to-one
+  identifying: false
+- id: awdw2019.rel.fact_internet_sales__dim_date__order_date_key
+  to: awdw2019.dbo.dim_date
+  columns:
+    OrderDateKey: DateKey
+  cardinality: many-to-one
+  identifying: false
+- id: awdw2019.rel.fact_internet_sales__dim_date__ship_date_key
+  to: awdw2019.dbo.dim_date
+  columns:
+    ShipDateKey: DateKey
+  cardinality: many-to-one
+  identifying: false
+- id: awdw2019.rel.fact_internet_sales__dim_product
+  to: awdw2019.dbo.dim_product
+  columns:
+    ProductKey: ProductKey
+  cardinality: many-to-one
+  identifying: false
+- id: awdw2019.rel.fact_internet_sales__dim_promotion
+  to: awdw2019.dbo.dim_promotion
+  columns:
+    PromotionKey: PromotionKey
+  cardinality: many-to-one
+  identifying: false
+- id: awdw2019.rel.fact_internet_sales__dim_sales_territory
+  to: awdw2019.dbo.dim_sales_territory
+  columns:
+    SalesTerritoryKey: SalesTerritoryKey
+  cardinality: many-to-one
+  identifying: false

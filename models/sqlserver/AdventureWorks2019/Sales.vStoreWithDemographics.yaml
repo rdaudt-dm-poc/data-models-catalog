@@ -1,0 +1,153 @@
+id: aw2019.sales.v_store_with_demographics
+kind: view
+logical:
+  name: Store With Demographics
+description: Stores (including demographics) that sell Adventure Works Cycles products to consumers.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: vStoreWithDemographics
+owner: sales-team
+attributes:
+- id: aw2019.sales.v_store_with_demographics.business_entity_id
+  logical:
+    name: Business Entity Identifier
+  description: ''
+  physical:
+    name: BusinessEntityID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.v_store_with_demographics.name
+  logical:
+    name: Name
+  description: ''
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.v_store_with_demographics.annual_sales
+  logical:
+    name: Annual Sales
+  description: ''
+  physical:
+    name: AnnualSales
+    type: money
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_store_with_demographics.annual_revenue
+  logical:
+    name: Annual Revenue
+  description: ''
+  physical:
+    name: AnnualRevenue
+    type: money
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_store_with_demographics.bank_name
+  logical:
+    name: Bank Name
+  description: ''
+  physical:
+    name: BankName
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_store_with_demographics.business_type
+  logical:
+    name: Business Type
+  description: ''
+  physical:
+    name: BusinessType
+    type: nvarchar(5)
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_store_with_demographics.year_opened
+  logical:
+    name: Year Opened
+  description: ''
+  physical:
+    name: YearOpened
+    type: int
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_store_with_demographics.specialty
+  logical:
+    name: Specialty
+  description: ''
+  physical:
+    name: Specialty
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_store_with_demographics.square_feet
+  logical:
+    name: Square Feet
+  description: ''
+  physical:
+    name: SquareFeet
+    type: int
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_store_with_demographics.brands
+  logical:
+    name: Brands
+  description: ''
+  physical:
+    name: Brands
+    type: nvarchar(30)
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_store_with_demographics.internet
+  logical:
+    name: Internet
+  description: ''
+  physical:
+    name: Internet
+    type: nvarchar(30)
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.v_store_with_demographics.number_employees
+  logical:
+    name: Number Employees
+  description: ''
+  physical:
+    name: NumberEmployees
+    type: int
+    nullable: true
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []
+depends_on:
+- aw2019.sales.store
+sql: |
+  CREATE VIEW [Sales].[vStoreWithDemographics] AS
+  SELECT
+      s.[BusinessEntityID]
+      ,s.[Name]
+      ,s.[Demographics].value('declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/StoreSurvey";
+          (/StoreSurvey/AnnualSales)[1]', 'money') AS [AnnualSales]
+      ,s.[Demographics].value('declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/StoreSurvey";
+          (/StoreSurvey/AnnualRevenue)[1]', 'money') AS [AnnualRevenue]
+      ,s.[Demographics].value('declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/StoreSurvey";
+          (/StoreSurvey/BankName)[1]', 'nvarchar(50)') AS [BankName]
+      ,s.[Demographics].value('declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/StoreSurvey";
+          (/StoreSurvey/BusinessType)[1]', 'nvarchar(5)') AS [BusinessType]
+      ,s.[Demographics].value('declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/StoreSurvey";
+          (/StoreSurvey/YearOpened)[1]', 'integer') AS [YearOpened]
+      ,s.[Demographics].value('declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/StoreSurvey";
+          (/StoreSurvey/Specialty)[1]', 'nvarchar(50)') AS [Specialty]
+      ,s.[Demographics].value('declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/StoreSurvey";
+          (/StoreSurvey/SquareFeet)[1]', 'integer') AS [SquareFeet]
+      ,s.[Demographics].value('declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/StoreSurvey";
+          (/StoreSurvey/Brands)[1]', 'nvarchar(30)') AS [Brands]
+      ,s.[Demographics].value('declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/StoreSurvey";
+          (/StoreSurvey/Internet)[1]', 'nvarchar(30)') AS [Internet]
+      ,s.[Demographics].value('declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/StoreSurvey";
+          (/StoreSurvey/NumberEmployees)[1]', 'integer') AS [NumberEmployees]
+  FROM [Sales].[Store] s;

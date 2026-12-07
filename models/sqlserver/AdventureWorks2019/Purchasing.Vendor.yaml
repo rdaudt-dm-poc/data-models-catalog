@@ -1,0 +1,101 @@
+id: aw2019.purchasing.vendor
+kind: table
+logical:
+  name: Vendor
+description: Companies from whom Adventure Works Cycles purchases parts or other goods.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Purchasing
+  name: Vendor
+owner: purchasing-team
+attributes:
+- id: aw2019.purchasing.vendor.business_entity_id
+  logical:
+    name: Business Entity Identifier
+  description: Primary key for Vendor records.  Foreign key to BusinessEntity.BusinessEntityID
+  physical:
+    name: BusinessEntityID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.vendor.account_number
+  logical:
+    name: Account Number
+  description: Vendor account (identification) number.
+  physical:
+    name: AccountNumber
+    type: nvarchar(15)
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.vendor.name
+  logical:
+    name: Name
+  description: Company name.
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.vendor.credit_rating
+  logical:
+    name: Credit Rating
+  description: 1 = Superior, 2 = Excellent, 3 = Above average, 4 = Average, 5 = Below average
+  physical:
+    name: CreditRating
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.vendor.preferred_vendor_status
+  logical:
+    name: Preferred Vendor Status
+  description: 0 = Do not use if another vendor is available. 1 = Preferred over other vendors supplying
+    the same product.
+  physical:
+    name: PreferredVendorStatus
+    type: bit
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.vendor.active_flag
+  logical:
+    name: Active Flag
+  description: 0 = Vendor no longer used. 1 = Vendor is actively used.
+  physical:
+    name: ActiveFlag
+    type: bit
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.vendor.purchasing_web_service_url
+  logical:
+    name: Purchasing Web Service URL
+  description: Vendor URL.
+  physical:
+    name: PurchasingWebServiceURL
+    type: nvarchar(1024)
+    nullable: true
+  classification: unclassified
+- id: aw2019.purchasing.vendor.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - BusinessEntityID
+  unique: []
+indexes:
+- name: AK_Vendor_AccountNumber
+  columns:
+  - AccountNumber
+  unique: true
+relationships:
+- id: aw2019.rel.vendor__business_entity
+  to: aw2019.person.business_entity
+  columns:
+    BusinessEntityID: BusinessEntityID
+  cardinality: one-to-one
+  identifying: true

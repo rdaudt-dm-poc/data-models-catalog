@@ -1,0 +1,280 @@
+id: aw2019.production.product
+kind: table
+logical:
+  name: Product
+description: Products sold or used in the manfacturing of sold products.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: Product
+owner: production-team
+attributes:
+- id: aw2019.production.product.product_id
+  logical:
+    name: Product Identifier
+  description: Primary key for Product records.
+  physical:
+    name: ProductID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product.name
+  logical:
+    name: Name
+  description: Name of the product.
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product.product_number
+  logical:
+    name: Product Number
+  description: Unique product identification number.
+  physical:
+    name: ProductNumber
+    type: nvarchar(25)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product.make_flag
+  logical:
+    name: Make Flag
+  description: 0 = Product is purchased, 1 = Product is manufactured in-house.
+  physical:
+    name: MakeFlag
+    type: bit
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product.finished_goods_flag
+  logical:
+    name: Finished Goods Flag
+  description: 0 = Product is not a salable item. 1 = Product is salable.
+  physical:
+    name: FinishedGoodsFlag
+    type: bit
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product.color
+  logical:
+    name: Color
+  description: Product color.
+  physical:
+    name: Color
+    type: nvarchar(15)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product.safety_stock_level
+  logical:
+    name: Safety Stock Level
+  description: Minimum inventory quantity.
+  physical:
+    name: SafetyStockLevel
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product.reorder_point
+  logical:
+    name: Reorder Point
+  description: Inventory level that triggers a purchase order or work order.
+  physical:
+    name: ReorderPoint
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product.standard_cost
+  logical:
+    name: Standard Cost
+  description: Standard cost of the product.
+  physical:
+    name: StandardCost
+    type: money
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product.list_price
+  logical:
+    name: List Price
+  description: Selling price.
+  physical:
+    name: ListPrice
+    type: money
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product.size
+  logical:
+    name: Size
+  description: Product size.
+  physical:
+    name: Size
+    type: nvarchar(5)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product.size_unit_measure_code
+  logical:
+    name: Size Unit Measure Code
+  description: Unit of measure for Size column.
+  physical:
+    name: SizeUnitMeasureCode
+    type: nchar(3)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product.weight_unit_measure_code
+  logical:
+    name: Weight Unit Measure Code
+  description: Unit of measure for Weight column.
+  physical:
+    name: WeightUnitMeasureCode
+    type: nchar(3)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product.weight
+  logical:
+    name: Weight
+  description: Product weight.
+  physical:
+    name: Weight
+    type: decimal(8,2)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product.days_to_manufacture
+  logical:
+    name: Days To Manufacture
+  description: Number of days required to manufacture the product.
+  physical:
+    name: DaysToManufacture
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product.product_line
+  logical:
+    name: Product Line
+  description: R = Road, M = Mountain, T = Touring, S = Standard
+  physical:
+    name: ProductLine
+    type: nchar(2)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product.class
+  logical:
+    name: Class
+  description: H = High, M = Medium, L = Low
+  physical:
+    name: Class
+    type: nchar(2)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product.style
+  logical:
+    name: Style
+  description: W = Womens, M = Mens, U = Universal
+  physical:
+    name: Style
+    type: nchar(2)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product.product_subcategory_id
+  logical:
+    name: Product Subcategory Identifier
+  description: Product is a member of this product subcategory. Foreign key to ProductSubCategory.ProductSubCategoryID.
+  physical:
+    name: ProductSubcategoryID
+    type: int
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product.product_model_id
+  logical:
+    name: Product Model Identifier
+  description: Product is a member of this product model. Foreign key to ProductModel.ProductModelID.
+  physical:
+    name: ProductModelID
+    type: int
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product.sell_start_date
+  logical:
+    name: Sell Start Date
+  description: Date the product was available for sale.
+  physical:
+    name: SellStartDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product.sell_end_date
+  logical:
+    name: Sell End Date
+  description: Date the product was no longer available for sale.
+  physical:
+    name: SellEndDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product.discontinued_date
+  logical:
+    name: Discontinued Date
+  description: Date the product was discontinued.
+  physical:
+    name: DiscontinuedDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product.rowguid
+  logical:
+    name: Rowguid
+  description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
+    sample.
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - ProductID
+  unique: []
+indexes:
+- name: AK_Product_Name
+  columns:
+  - Name
+  unique: true
+- name: AK_Product_ProductNumber
+  columns:
+  - ProductNumber
+  unique: true
+- name: AK_Product_rowguid
+  columns:
+  - rowguid
+  unique: true
+relationships:
+- id: aw2019.rel.product__product_model
+  to: aw2019.production.product_model
+  columns:
+    ProductModelID: ProductModelID
+  cardinality: many-to-one
+  identifying: false
+- id: aw2019.rel.product__product_subcategory
+  to: aw2019.production.product_subcategory
+  columns:
+    ProductSubcategoryID: ProductSubcategoryID
+  cardinality: many-to-one
+  identifying: false
+- id: aw2019.rel.product__unit_measure__size_unit_measure_code
+  to: aw2019.production.unit_measure
+  columns:
+    SizeUnitMeasureCode: UnitMeasureCode
+  cardinality: many-to-one
+  identifying: false
+- id: aw2019.rel.product__unit_measure__weight_unit_measure_code
+  to: aw2019.production.unit_measure
+  columns:
+    WeightUnitMeasureCode: UnitMeasureCode
+  cardinality: many-to-one
+  identifying: false

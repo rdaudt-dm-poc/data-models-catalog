@@ -1,0 +1,145 @@
+id: aw2019.purchasing.product_vendor
+kind: table
+logical:
+  name: Product Vendor
+description: Cross-reference table mapping vendors with the products they supply.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Purchasing
+  name: ProductVendor
+owner: purchasing-team
+attributes:
+- id: aw2019.purchasing.product_vendor.product_id
+  logical:
+    name: Product Identifier
+  description: Primary key. Foreign key to Product.ProductID.
+  physical:
+    name: ProductID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.product_vendor.business_entity_id
+  logical:
+    name: Business Entity Identifier
+  description: Primary key. Foreign key to Vendor.BusinessEntityID.
+  physical:
+    name: BusinessEntityID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.product_vendor.average_lead_time
+  logical:
+    name: Average Lead Time
+  description: The average span of time (in days) between placing an order with the vendor and receiving
+    the purchased product.
+  physical:
+    name: AverageLeadTime
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.product_vendor.standard_price
+  logical:
+    name: Standard Price
+  description: The vendor's usual selling price.
+  physical:
+    name: StandardPrice
+    type: money
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.product_vendor.last_receipt_cost
+  logical:
+    name: Last Receipt Cost
+  description: The selling price when last purchased.
+  physical:
+    name: LastReceiptCost
+    type: money
+    nullable: true
+  classification: unclassified
+- id: aw2019.purchasing.product_vendor.last_receipt_date
+  logical:
+    name: Last Receipt Date
+  description: Date the product was last received by the vendor.
+  physical:
+    name: LastReceiptDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+- id: aw2019.purchasing.product_vendor.min_order_qty
+  logical:
+    name: Min Order Qty
+  description: The maximum quantity that should be ordered.
+  physical:
+    name: MinOrderQty
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.product_vendor.max_order_qty
+  logical:
+    name: Max Order Qty
+  description: The minimum quantity that should be ordered.
+  physical:
+    name: MaxOrderQty
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.product_vendor.on_order_qty
+  logical:
+    name: On Order Qty
+  description: The quantity currently on order.
+  physical:
+    name: OnOrderQty
+    type: int
+    nullable: true
+  classification: unclassified
+- id: aw2019.purchasing.product_vendor.unit_measure_code
+  logical:
+    name: Unit Measure Code
+  description: The product's unit of measure.
+  physical:
+    name: UnitMeasureCode
+    type: nchar(3)
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.product_vendor.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - ProductID
+  - BusinessEntityID
+  unique: []
+indexes:
+- name: IX_ProductVendor_BusinessEntityID
+  columns:
+  - BusinessEntityID
+  unique: false
+- name: IX_ProductVendor_UnitMeasureCode
+  columns:
+  - UnitMeasureCode
+  unique: false
+relationships:
+- id: aw2019.rel.product_vendor__product
+  to: aw2019.production.product
+  columns:
+    ProductID: ProductID
+  cardinality: many-to-one
+  identifying: true
+- id: aw2019.rel.product_vendor__unit_measure
+  to: aw2019.production.unit_measure
+  columns:
+    UnitMeasureCode: UnitMeasureCode
+  cardinality: many-to-one
+  identifying: false
+- id: aw2019.rel.product_vendor__vendor
+  to: aw2019.purchasing.vendor
+  columns:
+    BusinessEntityID: BusinessEntityID
+  cardinality: many-to-one
+  identifying: true

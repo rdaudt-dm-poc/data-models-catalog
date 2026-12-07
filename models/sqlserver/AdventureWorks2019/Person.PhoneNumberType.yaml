@@ -1,0 +1,45 @@
+id: aw2019.person.phone_number_type
+kind: table
+logical:
+  name: Phone Number Type
+description: Type of phone number of a person.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Person
+  name: PhoneNumberType
+owner: person-team
+attributes:
+- id: aw2019.person.phone_number_type.phone_number_type_id
+  logical:
+    name: Phone Number Type Identifier
+  description: Primary key for telephone number type records.
+  physical:
+    name: PhoneNumberTypeID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.phone_number_type.name
+  logical:
+    name: Name
+  description: Name of the telephone number type
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.phone_number_type.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - PhoneNumberTypeID
+  unique: []
+indexes: []
+relationships: []

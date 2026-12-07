@@ -1,0 +1,62 @@
+id: aw2019.sales.country_region_currency
+kind: table
+logical:
+  name: Country Region Currency
+description: Cross-reference table mapping ISO currency codes to a country or region.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: CountryRegionCurrency
+owner: sales-team
+attributes:
+- id: aw2019.sales.country_region_currency.country_region_code
+  logical:
+    name: Country Region Code
+  description: ISO code for countries and regions. Foreign key to CountryRegion.CountryRegionCode.
+  physical:
+    name: CountryRegionCode
+    type: nvarchar(3)
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.country_region_currency.currency_code
+  logical:
+    name: Currency Code
+  description: ISO standard currency code. Foreign key to Currency.CurrencyCode.
+  physical:
+    name: CurrencyCode
+    type: nchar(3)
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.country_region_currency.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - CountryRegionCode
+  - CurrencyCode
+  unique: []
+indexes:
+- name: IX_CountryRegionCurrency_CurrencyCode
+  columns:
+  - CurrencyCode
+  unique: false
+relationships:
+- id: aw2019.rel.country_region_currency__country_region
+  to: aw2019.person.country_region
+  columns:
+    CountryRegionCode: CountryRegionCode
+  cardinality: many-to-one
+  identifying: true
+- id: aw2019.rel.country_region_currency__currency
+  to: aw2019.sales.currency
+  columns:
+    CurrencyCode: CurrencyCode
+  cardinality: many-to-one
+  identifying: true

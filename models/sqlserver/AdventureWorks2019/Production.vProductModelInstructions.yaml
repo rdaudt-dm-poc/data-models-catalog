@@ -1,0 +1,140 @@
+id: aw2019.production.v_product_model_instructions
+kind: view
+logical:
+  name: Product Model Instructions
+description: Displays the content from each element in the xml column Instructions for each product in
+  the Production.ProductModel table that has manufacturing instructions.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: vProductModelInstructions
+owner: production-team
+attributes:
+- id: aw2019.production.v_product_model_instructions.product_model_id
+  logical:
+    name: Product Model Identifier
+  description: ''
+  physical:
+    name: ProductModelID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.v_product_model_instructions.name
+  logical:
+    name: Name
+  description: ''
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.v_product_model_instructions.instructions
+  logical:
+    name: Instructions
+  description: ''
+  physical:
+    name: Instructions
+    type: nvarchar(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_instructions.location_id
+  logical:
+    name: Location Identifier
+  description: ''
+  physical:
+    name: LocationID
+    type: int
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_instructions.setup_hours
+  logical:
+    name: Setup Hours
+  description: ''
+  physical:
+    name: SetupHours
+    type: decimal(9,4)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_instructions.machine_hours
+  logical:
+    name: Machine Hours
+  description: ''
+  physical:
+    name: MachineHours
+    type: decimal(9,4)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_instructions.labor_hours
+  logical:
+    name: Labor Hours
+  description: ''
+  physical:
+    name: LaborHours
+    type: decimal(9,4)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_instructions.lot_size
+  logical:
+    name: Lot Size
+  description: ''
+  physical:
+    name: LotSize
+    type: int
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_instructions.step
+  logical:
+    name: Step
+  description: ''
+  physical:
+    name: Step
+    type: nvarchar(1024)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.v_product_model_instructions.rowguid
+  logical:
+    name: Rowguid
+  description: ''
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.v_product_model_instructions.modified_date
+  logical:
+    name: Modified Date
+  description: ''
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []
+depends_on:
+- aw2019.production.product_model
+sql: |
+  CREATE VIEW [Production].[vProductModelInstructions]
+  AS
+  SELECT
+      [ProductModelID]
+      ,[Name]
+      ,[Instructions].value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelManuInstructions";
+          (/root/text())[1]', 'nvarchar(max)') AS [Instructions]
+      ,[MfgInstructions].ref.value('@LocationID[1]', 'int') AS [LocationID]
+      ,[MfgInstructions].ref.value('@SetupHours[1]', 'decimal(9, 4)') AS [SetupHours]
+      ,[MfgInstructions].ref.value('@MachineHours[1]', 'decimal(9, 4)') AS [MachineHours]
+      ,[MfgInstructions].ref.value('@LaborHours[1]', 'decimal(9, 4)') AS [LaborHours]
+      ,[MfgInstructions].ref.value('@LotSize[1]', 'int') AS [LotSize]
+      ,[Steps].ref.value('string(.)[1]', 'nvarchar(1024)') AS [Step]
+      ,[rowguid]
+      ,[ModifiedDate]
+  FROM [Production].[ProductModel]
+  CROSS APPLY [Instructions].nodes(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelManuInstructions";
+      /root/Location') MfgInstructions(ref)
+  CROSS APPLY [MfgInstructions].ref.nodes('declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelManuInstructions";
+      step') Steps(ref);

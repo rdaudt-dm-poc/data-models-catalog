@@ -1,0 +1,67 @@
+id: aw2019.production.product_product_photo
+kind: table
+logical:
+  name: Product Product Photo
+description: Cross-reference table mapping products and product photos.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: ProductProductPhoto
+owner: production-team
+attributes:
+- id: aw2019.production.product_product_photo.product_id
+  logical:
+    name: Product Identifier
+  description: Product identification number. Foreign key to Product.ProductID.
+  physical:
+    name: ProductID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_product_photo.product_photo_id
+  logical:
+    name: Product Photo Identifier
+  description: Product photo identification number. Foreign key to ProductPhoto.ProductPhotoID.
+  physical:
+    name: ProductPhotoID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_product_photo.primary
+  logical:
+    name: Primary
+  description: 0 = Photo is not the principal image. 1 = Photo is the principal image.
+  physical:
+    name: Primary
+    type: bit
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_product_photo.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - ProductID
+  - ProductPhotoID
+  unique: []
+indexes: []
+relationships:
+- id: aw2019.rel.product_product_photo__product
+  to: aw2019.production.product
+  columns:
+    ProductID: ProductID
+  cardinality: many-to-one
+  identifying: true
+- id: aw2019.rel.product_product_photo__product_photo
+  to: aw2019.production.product_photo
+  columns:
+    ProductPhotoID: ProductPhotoID
+  cardinality: many-to-one
+  identifying: true

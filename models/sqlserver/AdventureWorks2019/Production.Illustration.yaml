@@ -1,0 +1,45 @@
+id: aw2019.production.illustration
+kind: table
+logical:
+  name: Illustration
+description: Bicycle assembly diagrams.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: Illustration
+owner: production-team
+attributes:
+- id: aw2019.production.illustration.illustration_id
+  logical:
+    name: Illustration Identifier
+  description: Primary key for Illustration records.
+  physical:
+    name: IllustrationID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.illustration.diagram
+  logical:
+    name: Diagram
+  description: Illustrations used in manufacturing instructions. Stored as XML.
+  physical:
+    name: Diagram
+    type: xml
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.illustration.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - IllustrationID
+  unique: []
+indexes: []
+relationships: []

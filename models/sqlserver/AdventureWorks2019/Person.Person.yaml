@@ -1,0 +1,157 @@
+id: aw2019.person.person
+kind: table
+logical:
+  name: Person
+description: 'Human beings involved with AdventureWorks: employees, customer contacts, and vendor contacts.'
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Person
+  name: Person
+owner: person-team
+attributes:
+- id: aw2019.person.person.business_entity_id
+  logical:
+    name: Business Entity Identifier
+  description: Primary key for Person records.
+  physical:
+    name: BusinessEntityID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.person.person_type
+  logical:
+    name: Person Type
+  description: 'Primary type of person: SC = Store Contact, IN = Individual (retail) customer, SP = Sales
+    person, EM = Employee (non-sales), VC = Vendor contact, GC = General contact'
+  physical:
+    name: PersonType
+    type: nchar(2)
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.person.name_style
+  logical:
+    name: Name Style
+  description: 0 = The data in FirstName and LastName are stored in western style (first name, last name)
+    order.  1 = Eastern style (last name, first name) order.
+  physical:
+    name: NameStyle
+    type: bit
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.person.title
+  logical:
+    name: Title
+  description: A courtesy title. For example, Mr. or Ms.
+  physical:
+    name: Title
+    type: nvarchar(8)
+    nullable: true
+  classification: unclassified
+- id: aw2019.person.person.first_name
+  logical:
+    name: First Name
+  description: First name of the person.
+  physical:
+    name: FirstName
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.person.middle_name
+  logical:
+    name: Middle Name
+  description: Middle name or middle initial of the person.
+  physical:
+    name: MiddleName
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: aw2019.person.person.last_name
+  logical:
+    name: Last Name
+  description: Last name of the person.
+  physical:
+    name: LastName
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.person.suffix
+  logical:
+    name: Suffix
+  description: Surname suffix. For example, Sr. or Jr.
+  physical:
+    name: Suffix
+    type: nvarchar(10)
+    nullable: true
+  classification: unclassified
+- id: aw2019.person.person.email_promotion
+  logical:
+    name: Email Promotion
+  description: 0 = Contact does not wish to receive e-mail promotions, 1 = Contact does wish to receive
+    e-mail promotions from AdventureWorks, 2 = Contact does wish to receive e-mail promotions from AdventureWorks
+    and selected partners.
+  physical:
+    name: EmailPromotion
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.person.additional_contact_info
+  logical:
+    name: Additional Contact Info
+  description: Additional contact information about the person stored in xml format.
+  physical:
+    name: AdditionalContactInfo
+    type: xml
+    nullable: true
+  classification: unclassified
+- id: aw2019.person.person.demographics
+  logical:
+    name: Demographics
+  description: Personal information such as hobbies, and income collected from online shoppers. Used for
+    sales analysis.
+  physical:
+    name: Demographics
+    type: xml
+    nullable: true
+  classification: unclassified
+- id: aw2019.person.person.rowguid
+  logical:
+    name: Rowguid
+  description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
+    sample.
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.person.person.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - BusinessEntityID
+  unique: []
+indexes:
+- name: AK_Person_rowguid
+  columns:
+  - rowguid
+  unique: true
+- name: IX_Person_LastName_FirstName_MiddleName
+  columns:
+  - LastName
+  - FirstName
+  - MiddleName
+  unique: false
+relationships:
+- id: aw2019.rel.person__business_entity
+  to: aw2019.person.business_entity
+  columns:
+    BusinessEntityID: BusinessEntityID
+  cardinality: one-to-one
+  identifying: true

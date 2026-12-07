@@ -1,0 +1,134 @@
+id: aw2019.purchasing.purchase_order_detail
+kind: table
+logical:
+  name: Purchase Order Detail
+description: Individual products associated with a specific purchase order. See PurchaseOrderHeader.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Purchasing
+  name: PurchaseOrderDetail
+owner: purchasing-team
+attributes:
+- id: aw2019.purchasing.purchase_order_detail.purchase_order_id
+  logical:
+    name: Purchase Order Identifier
+  description: Primary key. Foreign key to PurchaseOrderHeader.PurchaseOrderID.
+  physical:
+    name: PurchaseOrderID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.purchase_order_detail.purchase_order_detail_id
+  logical:
+    name: Purchase Order Detail Identifier
+  description: Primary key. One line number per purchased product.
+  physical:
+    name: PurchaseOrderDetailID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.purchase_order_detail.due_date
+  logical:
+    name: Due Date
+  description: Date the product is expected to be received.
+  physical:
+    name: DueDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.purchase_order_detail.order_qty
+  logical:
+    name: Order Qty
+  description: Quantity ordered.
+  physical:
+    name: OrderQty
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.purchase_order_detail.product_id
+  logical:
+    name: Product Identifier
+  description: Product identification number. Foreign key to Product.ProductID.
+  physical:
+    name: ProductID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.purchase_order_detail.unit_price
+  logical:
+    name: Unit Price
+  description: Vendor's selling price of a single product.
+  physical:
+    name: UnitPrice
+    type: money
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.purchase_order_detail.line_total
+  logical:
+    name: Line Total
+  description: Per product subtotal. Computed as OrderQty * UnitPrice.
+  physical:
+    name: LineTotal
+    type: money
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.purchase_order_detail.received_qty
+  logical:
+    name: Received Qty
+  description: Quantity actually received from the vendor.
+  physical:
+    name: ReceivedQty
+    type: decimal(8,2)
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.purchase_order_detail.rejected_qty
+  logical:
+    name: Rejected Qty
+  description: Quantity rejected during inspection.
+  physical:
+    name: RejectedQty
+    type: decimal(8,2)
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.purchase_order_detail.stocked_qty
+  logical:
+    name: Stocked Qty
+  description: Quantity accepted into inventory. Computed as ReceivedQty - RejectedQty.
+  physical:
+    name: StockedQty
+    type: decimal(9,2)
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.purchase_order_detail.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - PurchaseOrderID
+  - PurchaseOrderDetailID
+  unique: []
+indexes:
+- name: IX_PurchaseOrderDetail_ProductID
+  columns:
+  - ProductID
+  unique: false
+relationships:
+- id: aw2019.rel.purchase_order_detail__product
+  to: aw2019.production.product
+  columns:
+    ProductID: ProductID
+  cardinality: many-to-one
+  identifying: false
+- id: aw2019.rel.purchase_order_detail__purchase_order_header
+  to: aw2019.purchasing.purchase_order_header
+  columns:
+    PurchaseOrderID: PurchaseOrderID
+  cardinality: many-to-one
+  identifying: true
