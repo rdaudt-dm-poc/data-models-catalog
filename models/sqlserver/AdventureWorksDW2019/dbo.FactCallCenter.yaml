@@ -1,0 +1,152 @@
+id: awdw2019.dbo.fact_call_center
+kind: table
+logical:
+  name: Fact Call Center
+description: ''
+physical:
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: FactCallCenter
+owner: dw-team
+attributes:
+- id: awdw2019.dbo.fact_call_center.fact_call_center_id
+  logical:
+    name: Fact Call Center Identifier
+  description: ''
+  physical:
+    name: FactCallCenterID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_call_center.date_key
+  logical:
+    name: Date Key
+  description: ''
+  physical:
+    name: DateKey
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_call_center.wage_type
+  logical:
+    name: Wage Type
+  description: ''
+  physical:
+    name: WageType
+    type: nvarchar(15)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_call_center.shift
+  logical:
+    name: Shift
+  description: ''
+  physical:
+    name: Shift
+    type: nvarchar(20)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_call_center.level_one_operators
+  logical:
+    name: Level One Operators
+  description: ''
+  physical:
+    name: LevelOneOperators
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_call_center.level_two_operators
+  logical:
+    name: Level Two Operators
+  description: ''
+  physical:
+    name: LevelTwoOperators
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_call_center.total_operators
+  logical:
+    name: Total Operators
+  description: ''
+  physical:
+    name: TotalOperators
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_call_center.calls
+  logical:
+    name: Calls
+  description: ''
+  physical:
+    name: Calls
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_call_center.automatic_responses
+  logical:
+    name: Automatic Responses
+  description: ''
+  physical:
+    name: AutomaticResponses
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_call_center.orders
+  logical:
+    name: Orders
+  description: ''
+  physical:
+    name: Orders
+    type: int
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_call_center.issues_raised
+  logical:
+    name: Issues Raised
+  description: ''
+  physical:
+    name: IssuesRaised
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_call_center.average_time_per_issue
+  logical:
+    name: Average Time Per Issue
+  description: ''
+  physical:
+    name: AverageTimePerIssue
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_call_center.service_grade
+  logical:
+    name: Service Grade
+  description: ''
+  physical:
+    name: ServiceGrade
+    type: float
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.fact_call_center.date
+  logical:
+    name: Date
+  description: ''
+  physical:
+    name: Date
+    type: datetime
+    nullable: true
+  classification: unclassified
+keys:
+  primary:
+  - FactCallCenterID
+  unique:
+  - - DateKey
+    - Shift
+indexes: []
+relationships:
+- id: awdw2019.rel.fact_call_center__dim_date
+  to: awdw2019.dbo.dim_date
+  columns:
+    DateKey: DateKey
+  cardinality: many-to-one
+  identifying: false

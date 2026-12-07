@@ -1,0 +1,161 @@
+id: aw2019.purchasing.v_vendor_with_contacts
+kind: view
+logical:
+  name: Vendor With Contacts
+description: Vendor (company) names  and the names of vendor employees to contact.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Purchasing
+  name: vVendorWithContacts
+owner: purchasing-team
+attributes:
+- id: aw2019.purchasing.v_vendor_with_contacts.business_entity_id
+  logical:
+    name: Business Entity Identifier
+  description: ''
+  physical:
+    name: BusinessEntityID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.v_vendor_with_contacts.name
+  logical:
+    name: Name
+  description: ''
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.v_vendor_with_contacts.contact_type
+  logical:
+    name: Contact Type
+  description: ''
+  physical:
+    name: ContactType
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.v_vendor_with_contacts.title
+  logical:
+    name: Title
+  description: ''
+  physical:
+    name: Title
+    type: nvarchar(8)
+    nullable: true
+  classification: unclassified
+- id: aw2019.purchasing.v_vendor_with_contacts.first_name
+  logical:
+    name: First Name
+  description: ''
+  physical:
+    name: FirstName
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.v_vendor_with_contacts.middle_name
+  logical:
+    name: Middle Name
+  description: ''
+  physical:
+    name: MiddleName
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: aw2019.purchasing.v_vendor_with_contacts.last_name
+  logical:
+    name: Last Name
+  description: ''
+  physical:
+    name: LastName
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.purchasing.v_vendor_with_contacts.suffix
+  logical:
+    name: Suffix
+  description: ''
+  physical:
+    name: Suffix
+    type: nvarchar(10)
+    nullable: true
+  classification: unclassified
+- id: aw2019.purchasing.v_vendor_with_contacts.phone_number
+  logical:
+    name: Phone Number
+  description: ''
+  physical:
+    name: PhoneNumber
+    type: nvarchar(25)
+    nullable: true
+  classification: unclassified
+- id: aw2019.purchasing.v_vendor_with_contacts.phone_number_type
+  logical:
+    name: Phone Number Type
+  description: ''
+  physical:
+    name: PhoneNumberType
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: aw2019.purchasing.v_vendor_with_contacts.email_address
+  logical:
+    name: Email Address
+  description: ''
+  physical:
+    name: EmailAddress
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: aw2019.purchasing.v_vendor_with_contacts.email_promotion
+  logical:
+    name: Email Promotion
+  description: ''
+  physical:
+    name: EmailPromotion
+    type: int
+    nullable: false
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []
+depends_on:
+- aw2019.person.business_entity_contact
+- aw2019.person.contact_type
+- aw2019.person.email_address
+- aw2019.person.person
+- aw2019.person.person_phone
+- aw2019.person.phone_number_type
+- aw2019.purchasing.vendor
+sql: |
+  CREATE VIEW [Purchasing].[vVendorWithContacts] AS
+  SELECT
+      v.[BusinessEntityID]
+      ,v.[Name]
+      ,ct.[Name] AS [ContactType]
+      ,p.[Title]
+      ,p.[FirstName]
+      ,p.[MiddleName]
+      ,p.[LastName]
+      ,p.[Suffix]
+      ,pp.[PhoneNumber]
+      ,pnt.[Name] AS [PhoneNumberType]
+      ,ea.[EmailAddress]
+      ,p.[EmailPromotion]
+  FROM [Purchasing].[Vendor] v
+      INNER JOIN [Person].[BusinessEntityContact] bec
+      ON bec.[BusinessEntityID] = v.[BusinessEntityID]
+      INNER JOIN [Person].ContactType ct
+      ON ct.[ContactTypeID] = bec.[ContactTypeID]
+      INNER JOIN [Person].[Person] p
+      ON p.[BusinessEntityID] = bec.[PersonID]
+      LEFT OUTER JOIN [Person].[EmailAddress] ea
+      ON ea.[BusinessEntityID] = p.[BusinessEntityID]
+      LEFT OUTER JOIN [Person].[PersonPhone] pp
+      ON pp.[BusinessEntityID] = p.[BusinessEntityID]
+      LEFT OUTER JOIN [Person].[PhoneNumberType] pnt
+      ON pnt.[PhoneNumberTypeID] = pp.[PhoneNumberTypeID];

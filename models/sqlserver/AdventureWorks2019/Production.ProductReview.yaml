@@ -1,0 +1,101 @@
+id: aw2019.production.product_review
+kind: table
+logical:
+  name: Product Review
+description: Customer reviews of products they have purchased.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: ProductReview
+owner: production-team
+attributes:
+- id: aw2019.production.product_review.product_review_id
+  logical:
+    name: Product Review Identifier
+  description: Primary key for ProductReview records.
+  physical:
+    name: ProductReviewID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_review.product_id
+  logical:
+    name: Product Identifier
+  description: Product identification number. Foreign key to Product.ProductID.
+  physical:
+    name: ProductID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_review.reviewer_name
+  logical:
+    name: Reviewer Name
+  description: Name of the reviewer.
+  physical:
+    name: ReviewerName
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_review.review_date
+  logical:
+    name: Review Date
+  description: Date review was submitted.
+  physical:
+    name: ReviewDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_review.email_address
+  logical:
+    name: Email Address
+  description: Reviewer's e-mail address.
+  physical:
+    name: EmailAddress
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_review.rating
+  logical:
+    name: Rating
+  description: Product rating given by the reviewer. Scale is 1 to 5 with 5 as the highest rating.
+  physical:
+    name: Rating
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_review.comments
+  logical:
+    name: Comments
+  description: Reviewer's comments
+  physical:
+    name: Comments
+    type: nvarchar(3850)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product_review.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - ProductReviewID
+  unique: []
+indexes:
+- name: IX_ProductReview_ProductID_Name
+  columns:
+  - ProductID
+  - ReviewerName
+  unique: false
+relationships:
+- id: aw2019.rel.product_review__product
+  to: aw2019.production.product
+  columns:
+    ProductID: ProductID
+  cardinality: many-to-one
+  identifying: false

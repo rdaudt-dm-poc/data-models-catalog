@@ -1,0 +1,67 @@
+id: aw2019.production.location
+kind: table
+logical:
+  name: Location
+description: Product inventory and manufacturing locations.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: Location
+owner: production-team
+attributes:
+- id: aw2019.production.location.location_id
+  logical:
+    name: Location Identifier
+  description: Primary key for Location records.
+  physical:
+    name: LocationID
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.location.name
+  logical:
+    name: Name
+  description: Location description.
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.location.cost_rate
+  logical:
+    name: Cost Rate
+  description: Standard hourly cost of the manufacturing location.
+  physical:
+    name: CostRate
+    type: smallmoney
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.location.availability
+  logical:
+    name: Availability
+  description: Work capacity (in hours) of the manufacturing location.
+  physical:
+    name: Availability
+    type: decimal(8,2)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.location.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - LocationID
+  unique: []
+indexes:
+- name: AK_Location_Name
+  columns:
+  - Name
+  unique: true
+relationships: []

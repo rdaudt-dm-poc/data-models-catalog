@@ -1,0 +1,75 @@
+id: aw2019.sales.sales_person_quota_history
+kind: table
+logical:
+  name: Sales Person Quota History
+description: Sales performance tracking.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: SalesPersonQuotaHistory
+owner: sales-team
+attributes:
+- id: aw2019.sales.sales_person_quota_history.business_entity_id
+  logical:
+    name: Business Entity Identifier
+  description: Sales person identification number. Foreign key to SalesPerson.BusinessEntityID.
+  physical:
+    name: BusinessEntityID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_person_quota_history.quota_date
+  logical:
+    name: Quota Date
+  description: Sales quota date.
+  physical:
+    name: QuotaDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_person_quota_history.sales_quota
+  logical:
+    name: Sales Quota
+  description: Sales quota amount.
+  physical:
+    name: SalesQuota
+    type: money
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_person_quota_history.rowguid
+  logical:
+    name: Rowguid
+  description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
+    sample.
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_person_quota_history.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - BusinessEntityID
+  - QuotaDate
+  unique: []
+indexes:
+- name: AK_SalesPersonQuotaHistory_rowguid
+  columns:
+  - rowguid
+  unique: true
+relationships:
+- id: aw2019.rel.sales_person_quota_history__sales_person
+  to: aw2019.sales.sales_person
+  columns:
+    BusinessEntityID: BusinessEntityID
+  cardinality: many-to-one
+  identifying: true

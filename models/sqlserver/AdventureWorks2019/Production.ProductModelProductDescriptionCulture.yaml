@@ -1,0 +1,75 @@
+id: aw2019.production.product_model_product_description_culture
+kind: table
+logical:
+  name: Product Model Product Description Culture
+description: Cross-reference table mapping product descriptions and the language the description is written
+  in.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: ProductModelProductDescriptionCulture
+owner: production-team
+attributes:
+- id: aw2019.production.product_model_product_description_culture.product_model_id
+  logical:
+    name: Product Model Identifier
+  description: Primary key. Foreign key to ProductModel.ProductModelID.
+  physical:
+    name: ProductModelID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_model_product_description_culture.product_description_id
+  logical:
+    name: Product Description Identifier
+  description: Primary key. Foreign key to ProductDescription.ProductDescriptionID.
+  physical:
+    name: ProductDescriptionID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_model_product_description_culture.culture_id
+  logical:
+    name: Culture Identifier
+  description: Culture identification number. Foreign key to Culture.CultureID.
+  physical:
+    name: CultureID
+    type: nchar(6)
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_model_product_description_culture.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - ProductModelID
+  - ProductDescriptionID
+  - CultureID
+  unique: []
+indexes: []
+relationships:
+- id: aw2019.rel.product_model_product_description_culture__culture
+  to: aw2019.production.culture
+  columns:
+    CultureID: CultureID
+  cardinality: many-to-one
+  identifying: true
+- id: aw2019.rel.product_model_product_description_culture__product_description
+  to: aw2019.production.product_description
+  columns:
+    ProductDescriptionID: ProductDescriptionID
+  cardinality: many-to-one
+  identifying: true
+- id: aw2019.rel.product_model_product_description_culture__product_model
+  to: aw2019.production.product_model
+  columns:
+    ProductModelID: ProductModelID
+  cardinality: many-to-one
+  identifying: true

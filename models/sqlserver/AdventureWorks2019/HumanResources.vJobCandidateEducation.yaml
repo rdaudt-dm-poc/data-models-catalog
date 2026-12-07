@@ -1,0 +1,170 @@
+id: aw2019.human_resources.v_job_candidate_education
+kind: view
+logical:
+  name: Job Candidate Education
+description: Displays the content from each education related element in the xml column Resume in the
+  HumanResources.JobCandidate table. The content has been localized into French, Simplified Chinese and
+  Thai. Some data may not display correctly unless supplemental language support is installed.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: HumanResources
+  name: vJobCandidateEducation
+owner: humanresources-team
+attributes:
+- id: aw2019.human_resources.v_job_candidate_education.job_candidate_id
+  logical:
+    name: Job Candidate Identifier
+  description: ''
+  physical:
+    name: JobCandidateID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_education.edu_level
+  logical:
+    name: Edu Level
+  description: ''
+  physical:
+    name: Edu.Level
+    type: nvarchar(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_education.edu_start_date
+  logical:
+    name: Edu Start Date
+  description: ''
+  physical:
+    name: Edu.StartDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_education.edu_end_date
+  logical:
+    name: Edu End Date
+  description: ''
+  physical:
+    name: Edu.EndDate
+    type: datetime
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_education.edu_degree
+  logical:
+    name: Edu Degree
+  description: ''
+  physical:
+    name: Edu.Degree
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_education.edu_major
+  logical:
+    name: Edu Major
+  description: ''
+  physical:
+    name: Edu.Major
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_education.edu_minor
+  logical:
+    name: Edu Minor
+  description: ''
+  physical:
+    name: Edu.Minor
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_education.edu_gpa
+  logical:
+    name: Edu GPA
+  description: ''
+  physical:
+    name: Edu.GPA
+    type: nvarchar(5)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_education.edu_gpa_scale
+  logical:
+    name: Edu GPA Scale
+  description: ''
+  physical:
+    name: Edu.GPAScale
+    type: nvarchar(5)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_education.edu_school
+  logical:
+    name: Edu School
+  description: ''
+  physical:
+    name: Edu.School
+    type: nvarchar(100)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_education.edu_loc_country_region
+  logical:
+    name: Edu Loc Country Region
+  description: ''
+  physical:
+    name: Edu.Loc.CountryRegion
+    type: nvarchar(100)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_education.edu_loc_state
+  logical:
+    name: Edu Loc State
+  description: ''
+  physical:
+    name: Edu.Loc.State
+    type: nvarchar(100)
+    nullable: true
+  classification: unclassified
+- id: aw2019.human_resources.v_job_candidate_education.edu_loc_city
+  logical:
+    name: Edu Loc City
+  description: ''
+  physical:
+    name: Edu.Loc.City
+    type: nvarchar(100)
+    nullable: true
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []
+depends_on:
+- aw2019.human_resources.job_candidate
+sql: |
+  CREATE VIEW [HumanResources].[vJobCandidateEducation]
+  AS
+  SELECT
+      jc.[JobCandidateID]
+      ,[Education].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Edu.Level)[1]', 'nvarchar(max)') AS [Edu.Level]
+      ,CONVERT(datetime, REPLACE([Education].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Edu.StartDate)[1]', 'nvarchar(20)') ,'Z', ''), 101) AS [Edu.StartDate]
+      ,CONVERT(datetime, REPLACE([Education].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Edu.EndDate)[1]', 'nvarchar(20)') ,'Z', ''), 101) AS [Edu.EndDate]
+      ,[Education].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Edu.Degree)[1]', 'nvarchar(50)') AS [Edu.Degree]
+      ,[Education].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Edu.Major)[1]', 'nvarchar(50)') AS [Edu.Major]
+      ,[Education].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Edu.Minor)[1]', 'nvarchar(50)') AS [Edu.Minor]
+      ,[Education].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Edu.GPA)[1]', 'nvarchar(5)') AS [Edu.GPA]
+      ,[Education].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Edu.GPAScale)[1]', 'nvarchar(5)') AS [Edu.GPAScale]
+      ,[Education].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Edu.School)[1]', 'nvarchar(100)') AS [Edu.School]
+      ,[Education].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Edu.Location/Location/Loc.CountryRegion)[1]', 'nvarchar(100)') AS [Edu.Loc.CountryRegion]
+      ,[Education].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Edu.Location/Location/Loc.State)[1]', 'nvarchar(100)') AS [Edu.Loc.State]
+      ,[Education].ref.value(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+          (Edu.Location/Location/Loc.City)[1]', 'nvarchar(100)') AS [Edu.Loc.City]
+  FROM [HumanResources].[JobCandidate] jc
+  CROSS APPLY jc.[Resume].nodes(N'declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/Resume";
+      /Resume/Education') AS [Education](ref);

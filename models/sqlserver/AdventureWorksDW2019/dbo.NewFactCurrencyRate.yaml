@@ -1,0 +1,71 @@
+id: awdw2019.dbo.new_fact_currency_rate
+kind: table
+logical:
+  name: New Fact Currency Rate
+description: ''
+physical:
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: NewFactCurrencyRate
+owner: dw-team
+attributes:
+- id: awdw2019.dbo.new_fact_currency_rate.average_rate
+  logical:
+    name: Average Rate
+  description: ''
+  physical:
+    name: AverageRate
+    type: real
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.new_fact_currency_rate.currency_id
+  logical:
+    name: Currency Identifier
+  description: ''
+  physical:
+    name: CurrencyID
+    type: nvarchar(3)
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.new_fact_currency_rate.currency_date
+  logical:
+    name: Currency Date
+  description: ''
+  physical:
+    name: CurrencyDate
+    type: date
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.new_fact_currency_rate.end_of_day_rate
+  logical:
+    name: End Of Day Rate
+  description: ''
+  physical:
+    name: EndOfDayRate
+    type: real
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.new_fact_currency_rate.currency_key
+  logical:
+    name: Currency Key
+  description: ''
+  physical:
+    name: CurrencyKey
+    type: int
+    nullable: true
+  classification: unclassified
+- id: awdw2019.dbo.new_fact_currency_rate.date_key
+  logical:
+    name: Date Key
+  description: ''
+  physical:
+    name: DateKey
+    type: int
+    nullable: true
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []

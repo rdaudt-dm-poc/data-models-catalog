@@ -1,0 +1,72 @@
+id: aw2019.production.product_photo
+kind: table
+logical:
+  name: Product Photo
+description: Product images.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Production
+  name: ProductPhoto
+owner: production-team
+attributes:
+- id: aw2019.production.product_photo.product_photo_id
+  logical:
+    name: Product Photo Identifier
+  description: Primary key for ProductPhoto records.
+  physical:
+    name: ProductPhotoID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.production.product_photo.thumb_nail_photo
+  logical:
+    name: Thumb Nail Photo
+  description: Small image of the product.
+  physical:
+    name: ThumbNailPhoto
+    type: varbinary(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product_photo.thumbnail_photo_file_name
+  logical:
+    name: Thumbnail Photo File Name
+  description: Small image file name.
+  physical:
+    name: ThumbnailPhotoFileName
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product_photo.large_photo
+  logical:
+    name: Large Photo
+  description: Large image of the product.
+  physical:
+    name: LargePhoto
+    type: varbinary(max)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product_photo.large_photo_file_name
+  logical:
+    name: Large Photo File Name
+  description: Large image file name.
+  physical:
+    name: LargePhotoFileName
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+- id: aw2019.production.product_photo.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - ProductPhotoID
+  unique: []
+indexes: []
+relationships: []

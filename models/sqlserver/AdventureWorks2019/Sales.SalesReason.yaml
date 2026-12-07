@@ -1,0 +1,54 @@
+id: aw2019.sales.sales_reason
+kind: table
+logical:
+  name: Sales Reason
+description: Lookup table of customer purchase reasons.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: SalesReason
+owner: sales-team
+attributes:
+- id: aw2019.sales.sales_reason.sales_reason_id
+  logical:
+    name: Sales Reason Identifier
+  description: Primary key for SalesReason records.
+  physical:
+    name: SalesReasonID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_reason.name
+  logical:
+    name: Name
+  description: Sales reason description.
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_reason.reason_type
+  logical:
+    name: Reason Type
+  description: Category the sales reason belongs to.
+  physical:
+    name: ReasonType
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_reason.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - SalesReasonID
+  unique: []
+indexes: []
+relationships: []

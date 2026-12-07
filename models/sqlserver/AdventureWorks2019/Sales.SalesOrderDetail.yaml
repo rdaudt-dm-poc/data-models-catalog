@@ -1,0 +1,140 @@
+id: aw2019.sales.sales_order_detail
+kind: table
+logical:
+  name: Sales Order Line
+description: Individual products associated with a specific sales order. See SalesOrderHeader.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: SalesOrderDetail
+owner: sales-team
+attributes:
+- id: aw2019.sales.sales_order_detail.sales_order_id
+  logical:
+    name: Sales Order Identifier
+  description: Primary key. Foreign key to SalesOrderHeader.SalesOrderID.
+  physical:
+    name: SalesOrderID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_order_detail.sales_order_detail_id
+  logical:
+    name: Sales Order Detail Identifier
+  description: Primary key. One incremental unique number per product sold.
+  physical:
+    name: SalesOrderDetailID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_order_detail.carrier_tracking_number
+  logical:
+    name: Carrier Tracking Number
+  description: Shipment tracking number supplied by the shipper.
+  physical:
+    name: CarrierTrackingNumber
+    type: nvarchar(25)
+    nullable: true
+  classification: unclassified
+- id: aw2019.sales.sales_order_detail.order_qty
+  logical:
+    name: Order Qty
+  description: Quantity ordered per product.
+  physical:
+    name: OrderQty
+    type: smallint
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_order_detail.product_id
+  logical:
+    name: Product Identifier
+  description: Product sold to customer. Foreign key to Product.ProductID.
+  physical:
+    name: ProductID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_order_detail.special_offer_id
+  logical:
+    name: Special Offer Identifier
+  description: Promotional code. Foreign key to SpecialOffer.SpecialOfferID.
+  physical:
+    name: SpecialOfferID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_order_detail.unit_price
+  logical:
+    name: Unit Price
+  description: Selling price of a single product.
+  physical:
+    name: UnitPrice
+    type: money
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_order_detail.unit_price_discount
+  logical:
+    name: Unit Price Discount
+  description: Discount amount.
+  physical:
+    name: UnitPriceDiscount
+    type: money
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_order_detail.line_total
+  logical:
+    name: Line Total
+  description: Per product subtotal. Computed as UnitPrice * (1 - UnitPriceDiscount) * OrderQty.
+  physical:
+    name: LineTotal
+    type: numeric(38,6)
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_order_detail.rowguid
+  logical:
+    name: Rowguid
+  description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
+    sample.
+  physical:
+    name: rowguid
+    type: uniqueidentifier
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.sales_order_detail.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - SalesOrderID
+  - SalesOrderDetailID
+  unique: []
+indexes:
+- name: AK_SalesOrderDetail_rowguid
+  columns:
+  - rowguid
+  unique: true
+- name: IX_SalesOrderDetail_ProductID
+  columns:
+  - ProductID
+  unique: false
+relationships:
+- id: aw2019.rel.sales_order_detail__sales_order_header
+  to: aw2019.sales.sales_order_header
+  columns:
+    SalesOrderID: SalesOrderID
+  cardinality: many-to-one
+  identifying: true
+- id: aw2019.rel.sales_order_detail__special_offer_product
+  to: aw2019.sales.special_offer_product
+  columns:
+    SpecialOfferID: SpecialOfferID
+    ProductID: ProductID
+  cardinality: many-to-one
+  identifying: false

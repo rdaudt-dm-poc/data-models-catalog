@@ -1,0 +1,52 @@
+id: awdw2019.dbo.v_assoc_seq_line_items
+kind: view
+logical:
+  name: Assoc Seq Line Items
+description: ''
+physical:
+  service: local-sqlserver
+  database: AdventureWorksDW2019
+  schema: dbo
+  name: vAssocSeqLineItems
+owner: dw-team
+attributes:
+- id: awdw2019.dbo.v_assoc_seq_line_items.order_number
+  logical:
+    name: Order Number
+  description: ''
+  physical:
+    name: OrderNumber
+    type: nvarchar(20)
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_assoc_seq_line_items.line_number
+  logical:
+    name: Line Number
+  description: ''
+  physical:
+    name: LineNumber
+    type: tinyint
+    nullable: false
+  classification: unclassified
+- id: awdw2019.dbo.v_assoc_seq_line_items.model
+  logical:
+    name: Model
+  description: ''
+  physical:
+    name: Model
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
+keys:
+  primary: []
+  unique: []
+indexes: []
+relationships: []
+depends_on:
+- awdw2019.dbo.v_dm_prep
+sql: |
+  CREATE VIEW [dbo].[vAssocSeqLineItems]
+  AS
+  SELECT     OrderNumber, LineNumber, Model
+  FROM         dbo.vDMPrep
+  WHERE     (FiscalYear = '2013')

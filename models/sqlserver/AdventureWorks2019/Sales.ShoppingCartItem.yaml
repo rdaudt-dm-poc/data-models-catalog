@@ -1,0 +1,83 @@
+id: aw2019.sales.shopping_cart_item
+kind: table
+logical:
+  name: Shopping Cart Item
+description: Contains online customer orders until the order is submitted or cancelled.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: ShoppingCartItem
+owner: sales-team
+attributes:
+- id: aw2019.sales.shopping_cart_item.shopping_cart_item_id
+  logical:
+    name: Shopping Cart Item Identifier
+  description: Primary key for ShoppingCartItem records.
+  physical:
+    name: ShoppingCartItemID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.shopping_cart_item.shopping_cart_id
+  logical:
+    name: Shopping Cart Identifier
+  description: Shopping cart identification number.
+  physical:
+    name: ShoppingCartID
+    type: nvarchar(50)
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.shopping_cart_item.quantity
+  logical:
+    name: Quantity
+  description: Product quantity ordered.
+  physical:
+    name: Quantity
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.shopping_cart_item.product_id
+  logical:
+    name: Product Identifier
+  description: Product ordered. Foreign key to Product.ProductID.
+  physical:
+    name: ProductID
+    type: int
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.shopping_cart_item.date_created
+  logical:
+    name: Date Created
+  description: Date the time the record was created.
+  physical:
+    name: DateCreated
+    type: datetime
+    nullable: false
+  classification: unclassified
+- id: aw2019.sales.shopping_cart_item.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+  classification: unclassified
+keys:
+  primary:
+  - ShoppingCartItemID
+  unique: []
+indexes:
+- name: IX_ShoppingCartItem_ShoppingCartID_ProductID
+  columns:
+  - ShoppingCartID
+  - ProductID
+  unique: false
+relationships:
+- id: aw2019.rel.shopping_cart_item__product
+  to: aw2019.production.product
+  columns:
+    ProductID: ProductID
+  cardinality: many-to-one
+  identifying: false
