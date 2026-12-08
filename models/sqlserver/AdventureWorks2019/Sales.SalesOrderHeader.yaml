@@ -227,6 +227,16 @@ attributes:
     type: nvarchar(128)
     nullable: true
   classification: unclassified
+- id: aw2019.sales.sales_order_header.promotion_code
+  logical:
+    name: Promotion Code
+  description: Promotion code the customer entered when placing the order, exactly as entered. Empty
+    when no code was entered. Not checked against Sales.SpecialOffer.
+  physical:
+    name: PromotionCode
+    type: nvarchar(50)
+    nullable: true
+  classification: unclassified
 - id: aw2019.sales.sales_order_header.rowguid
   logical:
     name: Rowguid
