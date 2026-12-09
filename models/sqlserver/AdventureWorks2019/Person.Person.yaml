@@ -59,10 +59,10 @@ attributes:
   classification: unclassified
 - id: aw2019.person.person.middle_name
   logical:
-    name: Middle Name
-  description: Middle name or middle initial of the person.
+    name: Middle Initial
+  description: Middle initial of the person.
   physical:
-    name: MiddleName
+    name: MiddleInitial
     type: nvarchar(50)
     nullable: true
   classification: unclassified
@@ -142,11 +142,11 @@ indexes:
   columns:
   - rowguid
   unique: true
-- name: IX_Person_LastName_FirstName_MiddleName
+- name: IX_Person_LastName_FirstName_MiddleInitial
   columns:
   - LastName
   - FirstName
-  - MiddleName
+  - MiddleInitial
   unique: false
 relationships:
 - id: aw2019.rel.person__business_entity
