@@ -1,4 +1,4 @@
-id: aw2019.person.email_address
+id: sqlserver.aw2019.person.email_address
 kind: table
 logical:
   name: Email Address
@@ -10,7 +10,7 @@ physical:
   name: EmailAddress
 owner: person-team
 attributes:
-- id: aw2019.person.email_address.business_entity_id
+- id: sqlserver.aw2019.person.email_address.business_entity_id
   logical:
     name: Business Entity Identifier
   description: Primary key. Person associated with this email address.  Foreign key to Person.BusinessEntityID
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.email_address.email_address_id
+- id: sqlserver.aw2019.person.email_address.email_address_id
   logical:
     name: Email Address Identifier
   description: Primary key. ID of this email address.
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.email_address.email_address
+- id: sqlserver.aw2019.person.email_address.email_address
   logical:
     name: Email Address
   description: E-mail address for the person.
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.person.email_address.rowguid
+- id: sqlserver.aw2019.person.email_address.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -47,7 +47,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.person.email_address.modified_date
+- id: sqlserver.aw2019.person.email_address.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -67,8 +67,8 @@ indexes:
   - EmailAddress
   unique: false
 relationships:
-- id: aw2019.rel.email_address__person
-  to: aw2019.person.person
+- id: sqlserver.aw2019.rel.email_address__person
+  to: sqlserver.aw2019.person.person
   columns:
     BusinessEntityID: BusinessEntityID
   cardinality: many-to-one

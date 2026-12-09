@@ -1,4 +1,4 @@
-id: awdw2019.dbo.dim_customer
+id: sqlserver.awdw2019.dbo.dim_customer
 kind: table
 logical:
   name: Customer Dimension
@@ -10,7 +10,7 @@ physical:
   name: DimCustomer
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.dim_customer.customer_key
+- id: sqlserver.awdw2019.dbo.dim_customer.customer_key
   logical:
     name: Customer Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.geography_key
+- id: sqlserver.awdw2019.dbo.dim_customer.geography_key
   logical:
     name: Geography Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.customer_alternate_key
+- id: sqlserver.awdw2019.dbo.dim_customer.customer_alternate_key
   logical:
     name: Customer Alternate Key
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(15)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.title
+- id: sqlserver.awdw2019.dbo.dim_customer.title
   logical:
     name: Title
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(8)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.first_name
+- id: sqlserver.awdw2019.dbo.dim_customer.first_name
   logical:
     name: First Name
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.middle_name
+- id: sqlserver.awdw2019.dbo.dim_customer.middle_name
   logical:
     name: Middle Name
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.last_name
+- id: sqlserver.awdw2019.dbo.dim_customer.last_name
   logical:
     name: Last Name
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.name_style
+- id: sqlserver.awdw2019.dbo.dim_customer.name_style
   logical:
     name: Name Style
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: bit
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.birth_date
+- id: sqlserver.awdw2019.dbo.dim_customer.birth_date
   logical:
     name: Birth Date
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: date
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.marital_status
+- id: sqlserver.awdw2019.dbo.dim_customer.marital_status
   logical:
     name: Marital Status
   description: ''
@@ -100,7 +100,7 @@ attributes:
     type: nchar(1)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.suffix
+- id: sqlserver.awdw2019.dbo.dim_customer.suffix
   logical:
     name: Suffix
   description: ''
@@ -109,7 +109,7 @@ attributes:
     type: nvarchar(10)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.gender
+- id: sqlserver.awdw2019.dbo.dim_customer.gender
   logical:
     name: Gender
   description: ''
@@ -118,7 +118,7 @@ attributes:
     type: nvarchar(1)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.email_address
+- id: sqlserver.awdw2019.dbo.dim_customer.email_address
   logical:
     name: Email Address
   description: ''
@@ -127,7 +127,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.yearly_income
+- id: sqlserver.awdw2019.dbo.dim_customer.yearly_income
   logical:
     name: Yearly Income
   description: ''
@@ -136,7 +136,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.total_children
+- id: sqlserver.awdw2019.dbo.dim_customer.total_children
   logical:
     name: Total Children
   description: ''
@@ -145,7 +145,7 @@ attributes:
     type: tinyint
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.number_children_at_home
+- id: sqlserver.awdw2019.dbo.dim_customer.number_children_at_home
   logical:
     name: Number Children At Home
   description: ''
@@ -154,7 +154,7 @@ attributes:
     type: tinyint
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.english_education
+- id: sqlserver.awdw2019.dbo.dim_customer.english_education
   logical:
     name: English Education
   description: ''
@@ -163,7 +163,7 @@ attributes:
     type: nvarchar(40)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.spanish_education
+- id: sqlserver.awdw2019.dbo.dim_customer.spanish_education
   logical:
     name: Spanish Education
   description: ''
@@ -172,7 +172,7 @@ attributes:
     type: nvarchar(40)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.french_education
+- id: sqlserver.awdw2019.dbo.dim_customer.french_education
   logical:
     name: French Education
   description: ''
@@ -181,7 +181,7 @@ attributes:
     type: nvarchar(40)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.english_occupation
+- id: sqlserver.awdw2019.dbo.dim_customer.english_occupation
   logical:
     name: English Occupation
   description: ''
@@ -190,7 +190,7 @@ attributes:
     type: nvarchar(100)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.spanish_occupation
+- id: sqlserver.awdw2019.dbo.dim_customer.spanish_occupation
   logical:
     name: Spanish Occupation
   description: ''
@@ -199,7 +199,7 @@ attributes:
     type: nvarchar(100)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.french_occupation
+- id: sqlserver.awdw2019.dbo.dim_customer.french_occupation
   logical:
     name: French Occupation
   description: ''
@@ -208,7 +208,7 @@ attributes:
     type: nvarchar(100)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.house_owner_flag
+- id: sqlserver.awdw2019.dbo.dim_customer.house_owner_flag
   logical:
     name: House Owner Flag
   description: ''
@@ -217,7 +217,7 @@ attributes:
     type: nchar(1)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.number_cars_owned
+- id: sqlserver.awdw2019.dbo.dim_customer.number_cars_owned
   logical:
     name: Number Cars Owned
   description: ''
@@ -226,7 +226,7 @@ attributes:
     type: tinyint
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.address_line1
+- id: sqlserver.awdw2019.dbo.dim_customer.address_line1
   logical:
     name: Address Line1
   description: ''
@@ -235,7 +235,7 @@ attributes:
     type: nvarchar(120)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.address_line2
+- id: sqlserver.awdw2019.dbo.dim_customer.address_line2
   logical:
     name: Address Line2
   description: ''
@@ -244,7 +244,7 @@ attributes:
     type: nvarchar(120)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.phone
+- id: sqlserver.awdw2019.dbo.dim_customer.phone
   logical:
     name: Phone
   description: ''
@@ -253,7 +253,7 @@ attributes:
     type: nvarchar(20)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.date_first_purchase
+- id: sqlserver.awdw2019.dbo.dim_customer.date_first_purchase
   logical:
     name: Date First Purchase
   description: ''
@@ -262,7 +262,7 @@ attributes:
     type: date
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.commute_distance
+- id: sqlserver.awdw2019.dbo.dim_customer.commute_distance
   logical:
     name: Commute Distance
   description: ''
@@ -271,7 +271,7 @@ attributes:
     type: nvarchar(15)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.number_t_vs_at_home
+- id: sqlserver.awdw2019.dbo.dim_customer.number_t_vs_at_home
   logical:
     name: Number T Vs At Home
   description: ''
@@ -280,7 +280,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.number_rooms_at_home
+- id: sqlserver.awdw2019.dbo.dim_customer.number_rooms_at_home
   logical:
     name: Number Rooms At Home
   description: ''
@@ -289,7 +289,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_customer.number_of_whatever
+- id: sqlserver.awdw2019.dbo.dim_customer.number_of_whatever
   logical:
     name: Number Of Whatever
   description: ''
@@ -308,8 +308,8 @@ indexes:
   - CustomerAlternateKey
   unique: true
 relationships:
-- id: awdw2019.rel.dim_customer__dim_geography
-  to: awdw2019.dbo.dim_geography
+- id: sqlserver.awdw2019.rel.dim_customer__dim_geography
+  to: sqlserver.awdw2019.dbo.dim_geography
   columns:
     GeographyKey: GeographyKey
   cardinality: many-to-one

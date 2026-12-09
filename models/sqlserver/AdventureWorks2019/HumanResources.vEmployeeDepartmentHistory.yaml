@@ -1,4 +1,4 @@
-id: aw2019.human_resources.v_employee_department_history
+id: sqlserver.aw2019.human_resources.v_employee_department_history
 kind: view
 logical:
   name: Employee Department History
@@ -10,7 +10,7 @@ physical:
   name: vEmployeeDepartmentHistory
 owner: humanresources-team
 attributes:
-- id: aw2019.human_resources.v_employee_department_history.business_entity_id
+- id: sqlserver.aw2019.human_resources.v_employee_department_history.business_entity_id
   logical:
     name: Business Entity Identifier
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department_history.title
+- id: sqlserver.aw2019.human_resources.v_employee_department_history.title
   logical:
     name: Title
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(8)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department_history.first_name
+- id: sqlserver.aw2019.human_resources.v_employee_department_history.first_name
   logical:
     name: First Name
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department_history.middle_name
+- id: sqlserver.aw2019.human_resources.v_employee_department_history.middle_name
   logical:
     name: Middle Name
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department_history.last_name
+- id: sqlserver.aw2019.human_resources.v_employee_department_history.last_name
   logical:
     name: Last Name
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department_history.suffix
+- id: sqlserver.aw2019.human_resources.v_employee_department_history.suffix
   logical:
     name: Suffix
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(10)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department_history.shift
+- id: sqlserver.aw2019.human_resources.v_employee_department_history.shift
   logical:
     name: Shift
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department_history.department
+- id: sqlserver.aw2019.human_resources.v_employee_department_history.department
   logical:
     name: Department
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department_history.group_name
+- id: sqlserver.aw2019.human_resources.v_employee_department_history.group_name
   logical:
     name: Group Name
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department_history.start_date
+- id: sqlserver.aw2019.human_resources.v_employee_department_history.start_date
   logical:
     name: Start Date
   description: ''
@@ -100,7 +100,7 @@ attributes:
     type: date
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department_history.end_date
+- id: sqlserver.aw2019.human_resources.v_employee_department_history.end_date
   logical:
     name: End Date
   description: ''
@@ -115,11 +115,11 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- aw2019.human_resources.department
-- aw2019.human_resources.employee
-- aw2019.human_resources.employee_department_history
-- aw2019.human_resources.shift
-- aw2019.person.person
+- sqlserver.aw2019.human_resources.department
+- sqlserver.aw2019.human_resources.employee
+- sqlserver.aw2019.human_resources.employee_department_history
+- sqlserver.aw2019.human_resources.shift
+- sqlserver.aw2019.person.person
 sql: |
   CREATE VIEW [HumanResources].[vEmployeeDepartmentHistory]
   AS

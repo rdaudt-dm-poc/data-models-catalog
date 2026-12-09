@@ -1,4 +1,4 @@
-id: aw2019.person.person_phone
+id: sqlserver.aw2019.person.person_phone
 kind: table
 logical:
   name: Person Phone
@@ -10,7 +10,7 @@ physical:
   name: PersonPhone
 owner: person-team
 attributes:
-- id: aw2019.person.person_phone.business_entity_id
+- id: sqlserver.aw2019.person.person_phone.business_entity_id
   logical:
     name: Business Entity Identifier
   description: Business entity identification number. Foreign key to Person.BusinessEntityID.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.person_phone.phone_number
+- id: sqlserver.aw2019.person.person_phone.phone_number
   logical:
     name: Phone Number
   description: Telephone number identification number.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(25)
     nullable: false
   classification: unclassified
-- id: aw2019.person.person_phone.phone_number_type_id
+- id: sqlserver.aw2019.person.person_phone.phone_number_type_id
   logical:
     name: Phone Number Type Identifier
   description: Kind of phone number. Foreign key to PhoneNumberType.PhoneNumberTypeID.
@@ -37,7 +37,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.person_phone.modified_date
+- id: sqlserver.aw2019.person.person_phone.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -58,14 +58,14 @@ indexes:
   - PhoneNumber
   unique: false
 relationships:
-- id: aw2019.rel.person_phone__person
-  to: aw2019.person.person
+- id: sqlserver.aw2019.rel.person_phone__person
+  to: sqlserver.aw2019.person.person
   columns:
     BusinessEntityID: BusinessEntityID
   cardinality: many-to-one
   identifying: true
-- id: aw2019.rel.person_phone__phone_number_type
-  to: aw2019.person.phone_number_type
+- id: sqlserver.aw2019.rel.person_phone__phone_number_type
+  to: sqlserver.aw2019.person.phone_number_type
   columns:
     PhoneNumberTypeID: PhoneNumberTypeID
   cardinality: many-to-one

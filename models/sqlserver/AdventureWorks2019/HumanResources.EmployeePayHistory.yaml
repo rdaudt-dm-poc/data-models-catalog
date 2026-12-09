@@ -1,4 +1,4 @@
-id: aw2019.human_resources.employee_pay_history
+id: sqlserver.aw2019.human_resources.employee_pay_history
 kind: table
 logical:
   name: Employee Pay History
@@ -10,7 +10,7 @@ physical:
   name: EmployeePayHistory
 owner: humanresources-team
 attributes:
-- id: aw2019.human_resources.employee_pay_history.business_entity_id
+- id: sqlserver.aw2019.human_resources.employee_pay_history.business_entity_id
   logical:
     name: Business Entity Identifier
   description: Employee identification number. Foreign key to Employee.BusinessEntityID.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.employee_pay_history.rate_change_date
+- id: sqlserver.aw2019.human_resources.employee_pay_history.rate_change_date
   logical:
     name: Rate Change Date
   description: Date the change in pay is effective
@@ -28,7 +28,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.employee_pay_history.rate
+- id: sqlserver.aw2019.human_resources.employee_pay_history.rate
   logical:
     name: Rate
   description: Salary hourly rate.
@@ -37,7 +37,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.employee_pay_history.pay_frequency
+- id: sqlserver.aw2019.human_resources.employee_pay_history.pay_frequency
   logical:
     name: Pay Frequency
   description: 1 = Salary received monthly, 2 = Salary received biweekly
@@ -46,7 +46,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.employee_pay_history.modified_date
+- id: sqlserver.aw2019.human_resources.employee_pay_history.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -62,8 +62,8 @@ keys:
   unique: []
 indexes: []
 relationships:
-- id: aw2019.rel.employee_pay_history__employee
-  to: aw2019.human_resources.employee
+- id: sqlserver.aw2019.rel.employee_pay_history__employee
+  to: sqlserver.aw2019.human_resources.employee
   columns:
     BusinessEntityID: BusinessEntityID
   cardinality: many-to-one

@@ -1,4 +1,4 @@
-id: aw2019.sales.sales_order_detail
+id: sqlserver.aw2019.sales.sales_order_detail
 kind: table
 logical:
   name: Sales Order Line
@@ -10,7 +10,7 @@ physical:
   name: SalesOrderDetail
 owner: sales-team
 attributes:
-- id: aw2019.sales.sales_order_detail.sales_order_id
+- id: sqlserver.aw2019.sales.sales_order_detail.sales_order_id
   logical:
     name: Sales Order Identifier
   description: Primary key. Foreign key to SalesOrderHeader.SalesOrderID.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_detail.sales_order_detail_id
+- id: sqlserver.aw2019.sales.sales_order_detail.sales_order_detail_id
   logical:
     name: Sales Order Detail Identifier
   description: Primary key. One incremental unique number per product sold.
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_detail.carrier_tracking_number
+- id: sqlserver.aw2019.sales.sales_order_detail.carrier_tracking_number
   logical:
     name: Carrier Tracking Number
   description: Shipment tracking number supplied by the shipper.
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(25)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.sales_order_detail.order_qty
+- id: sqlserver.aw2019.sales.sales_order_detail.order_qty
   logical:
     name: Order Qty
   description: Quantity ordered per product.
@@ -46,7 +46,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_detail.product_id
+- id: sqlserver.aw2019.sales.sales_order_detail.product_id
   logical:
     name: Product Identifier
   description: Product sold to customer. Foreign key to Product.ProductID.
@@ -55,7 +55,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_detail.special_offer_id
+- id: sqlserver.aw2019.sales.sales_order_detail.special_offer_id
   logical:
     name: Special Offer Identifier
   description: Promotional code. Foreign key to SpecialOffer.SpecialOfferID.
@@ -64,7 +64,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_detail.unit_price
+- id: sqlserver.aw2019.sales.sales_order_detail.unit_price
   logical:
     name: Unit Price
   description: Selling price of a single product.
@@ -73,7 +73,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_detail.unit_price_discount
+- id: sqlserver.aw2019.sales.sales_order_detail.unit_price_discount
   logical:
     name: Unit Price Discount
   description: Discount amount.
@@ -82,7 +82,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_detail.line_total
+- id: sqlserver.aw2019.sales.sales_order_detail.line_total
   logical:
     name: Line Total
   description: Per product subtotal. Computed as UnitPrice * (1 - UnitPriceDiscount) * OrderQty.
@@ -91,7 +91,7 @@ attributes:
     type: numeric(38,6)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_detail.rowguid
+- id: sqlserver.aw2019.sales.sales_order_detail.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -101,7 +101,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_detail.modified_date
+- id: sqlserver.aw2019.sales.sales_order_detail.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -125,14 +125,14 @@ indexes:
   - ProductID
   unique: false
 relationships:
-- id: aw2019.rel.sales_order_detail__sales_order_header
-  to: aw2019.sales.sales_order_header
+- id: sqlserver.aw2019.rel.sales_order_detail__sales_order_header
+  to: sqlserver.aw2019.sales.sales_order_header
   columns:
     SalesOrderID: SalesOrderID
   cardinality: many-to-one
   identifying: true
-- id: aw2019.rel.sales_order_detail__special_offer_product
-  to: aw2019.sales.special_offer_product
+- id: sqlserver.aw2019.rel.sales_order_detail__special_offer_product
+  to: sqlserver.aw2019.sales.special_offer_product
   columns:
     SpecialOfferID: SpecialOfferID
     ProductID: ProductID

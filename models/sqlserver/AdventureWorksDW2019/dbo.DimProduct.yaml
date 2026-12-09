@@ -1,4 +1,4 @@
-id: awdw2019.dbo.dim_product
+id: sqlserver.awdw2019.dbo.dim_product
 kind: table
 logical:
   name: Dim Product
@@ -10,7 +10,7 @@ physical:
   name: DimProduct
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.dim_product.product_key
+- id: sqlserver.awdw2019.dbo.dim_product.product_key
   logical:
     name: Product Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_product.product_alternate_key
+- id: sqlserver.awdw2019.dbo.dim_product.product_alternate_key
   logical:
     name: Product Alternate Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(25)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.product_subcategory_key
+- id: sqlserver.awdw2019.dbo.dim_product.product_subcategory_key
   logical:
     name: Product Subcategory Key
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.weight_unit_measure_code
+- id: sqlserver.awdw2019.dbo.dim_product.weight_unit_measure_code
   logical:
     name: Weight Unit Measure Code
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nchar(3)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.size_unit_measure_code
+- id: sqlserver.awdw2019.dbo.dim_product.size_unit_measure_code
   logical:
     name: Size Unit Measure Code
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nchar(3)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.english_product_name
+- id: sqlserver.awdw2019.dbo.dim_product.english_product_name
   logical:
     name: English Product Name
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_product.spanish_product_name
+- id: sqlserver.awdw2019.dbo.dim_product.spanish_product_name
   logical:
     name: Spanish Product Name
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_product.french_product_name
+- id: sqlserver.awdw2019.dbo.dim_product.french_product_name
   logical:
     name: French Product Name
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_product.standard_cost
+- id: sqlserver.awdw2019.dbo.dim_product.standard_cost
   logical:
     name: Standard Cost
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.finished_goods_flag
+- id: sqlserver.awdw2019.dbo.dim_product.finished_goods_flag
   logical:
     name: Finished Goods Flag
   description: ''
@@ -100,7 +100,7 @@ attributes:
     type: bit
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_product.color
+- id: sqlserver.awdw2019.dbo.dim_product.color
   logical:
     name: Color
   description: ''
@@ -109,7 +109,7 @@ attributes:
     type: nvarchar(15)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_product.safety_stock_level
+- id: sqlserver.awdw2019.dbo.dim_product.safety_stock_level
   logical:
     name: Safety Stock Level
   description: ''
@@ -118,7 +118,7 @@ attributes:
     type: smallint
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.reorder_point
+- id: sqlserver.awdw2019.dbo.dim_product.reorder_point
   logical:
     name: Reorder Point
   description: ''
@@ -127,7 +127,7 @@ attributes:
     type: smallint
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.list_price
+- id: sqlserver.awdw2019.dbo.dim_product.list_price
   logical:
     name: List Price
   description: ''
@@ -136,7 +136,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.size
+- id: sqlserver.awdw2019.dbo.dim_product.size
   logical:
     name: Size
   description: ''
@@ -145,7 +145,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.size_range
+- id: sqlserver.awdw2019.dbo.dim_product.size_range
   logical:
     name: Size Range
   description: ''
@@ -154,7 +154,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.weight
+- id: sqlserver.awdw2019.dbo.dim_product.weight
   logical:
     name: Weight
   description: ''
@@ -163,7 +163,7 @@ attributes:
     type: float
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.days_to_manufacture
+- id: sqlserver.awdw2019.dbo.dim_product.days_to_manufacture
   logical:
     name: Days To Manufacture
   description: ''
@@ -172,7 +172,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.product_line
+- id: sqlserver.awdw2019.dbo.dim_product.product_line
   logical:
     name: Product Line
   description: ''
@@ -181,7 +181,7 @@ attributes:
     type: nchar(2)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.dealer_price
+- id: sqlserver.awdw2019.dbo.dim_product.dealer_price
   logical:
     name: Dealer Price
   description: ''
@@ -190,7 +190,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.class
+- id: sqlserver.awdw2019.dbo.dim_product.class
   logical:
     name: Class
   description: ''
@@ -199,7 +199,7 @@ attributes:
     type: nchar(2)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.style
+- id: sqlserver.awdw2019.dbo.dim_product.style
   logical:
     name: Style
   description: ''
@@ -208,7 +208,7 @@ attributes:
     type: nchar(2)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.model_name
+- id: sqlserver.awdw2019.dbo.dim_product.model_name
   logical:
     name: Model Name
   description: ''
@@ -217,7 +217,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.large_photo
+- id: sqlserver.awdw2019.dbo.dim_product.large_photo
   logical:
     name: Large Photo
   description: ''
@@ -226,7 +226,7 @@ attributes:
     type: varbinary(max)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.english_description
+- id: sqlserver.awdw2019.dbo.dim_product.english_description
   logical:
     name: English Description
   description: ''
@@ -235,7 +235,7 @@ attributes:
     type: nvarchar(400)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.french_description
+- id: sqlserver.awdw2019.dbo.dim_product.french_description
   logical:
     name: French Description
   description: ''
@@ -244,7 +244,7 @@ attributes:
     type: nvarchar(400)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.chinese_description
+- id: sqlserver.awdw2019.dbo.dim_product.chinese_description
   logical:
     name: Chinese Description
   description: ''
@@ -253,7 +253,7 @@ attributes:
     type: nvarchar(400)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.arabic_description
+- id: sqlserver.awdw2019.dbo.dim_product.arabic_description
   logical:
     name: Arabic Description
   description: ''
@@ -262,7 +262,7 @@ attributes:
     type: nvarchar(400)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.hebrew_description
+- id: sqlserver.awdw2019.dbo.dim_product.hebrew_description
   logical:
     name: Hebrew Description
   description: ''
@@ -271,7 +271,7 @@ attributes:
     type: nvarchar(400)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.thai_description
+- id: sqlserver.awdw2019.dbo.dim_product.thai_description
   logical:
     name: Thai Description
   description: ''
@@ -280,7 +280,7 @@ attributes:
     type: nvarchar(400)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.german_description
+- id: sqlserver.awdw2019.dbo.dim_product.german_description
   logical:
     name: German Description
   description: ''
@@ -289,7 +289,7 @@ attributes:
     type: nvarchar(400)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.japanese_description
+- id: sqlserver.awdw2019.dbo.dim_product.japanese_description
   logical:
     name: Japanese Description
   description: ''
@@ -298,7 +298,7 @@ attributes:
     type: nvarchar(400)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.turkish_description
+- id: sqlserver.awdw2019.dbo.dim_product.turkish_description
   logical:
     name: Turkish Description
   description: ''
@@ -307,7 +307,7 @@ attributes:
     type: nvarchar(400)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.start_date
+- id: sqlserver.awdw2019.dbo.dim_product.start_date
   logical:
     name: Start Date
   description: ''
@@ -316,7 +316,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.end_date
+- id: sqlserver.awdw2019.dbo.dim_product.end_date
   logical:
     name: End Date
   description: ''
@@ -325,7 +325,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product.status
+- id: sqlserver.awdw2019.dbo.dim_product.status
   logical:
     name: Status
   description: ''
@@ -342,8 +342,8 @@ keys:
     - StartDate
 indexes: []
 relationships:
-- id: awdw2019.rel.dim_product__dim_product_subcategory
-  to: awdw2019.dbo.dim_product_subcategory
+- id: sqlserver.awdw2019.rel.dim_product__dim_product_subcategory
+  to: sqlserver.awdw2019.dbo.dim_product_subcategory
   columns:
     ProductSubcategoryKey: ProductSubcategoryKey
   cardinality: many-to-one

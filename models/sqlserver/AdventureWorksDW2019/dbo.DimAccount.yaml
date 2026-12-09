@@ -1,4 +1,4 @@
-id: awdw2019.dbo.dim_account
+id: sqlserver.awdw2019.dbo.dim_account
 kind: table
 logical:
   name: Dim Account
@@ -10,7 +10,7 @@ physical:
   name: DimAccount
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.dim_account.account_key
+- id: sqlserver.awdw2019.dbo.dim_account.account_key
   logical:
     name: Account Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_account.parent_account_key
+- id: sqlserver.awdw2019.dbo.dim_account.parent_account_key
   logical:
     name: Parent Account Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_account.account_code_alternate_key
+- id: sqlserver.awdw2019.dbo.dim_account.account_code_alternate_key
   logical:
     name: Account Code Alternate Key
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_account.parent_account_code_alternate_key
+- id: sqlserver.awdw2019.dbo.dim_account.parent_account_code_alternate_key
   logical:
     name: Parent Account Code Alternate Key
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_account.account_description
+- id: sqlserver.awdw2019.dbo.dim_account.account_description
   logical:
     name: Account Description
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_account.account_type
+- id: sqlserver.awdw2019.dbo.dim_account.account_type
   logical:
     name: Account Type
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_account.operator
+- id: sqlserver.awdw2019.dbo.dim_account.operator
   logical:
     name: Operator
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_account.custom_members
+- id: sqlserver.awdw2019.dbo.dim_account.custom_members
   logical:
     name: Custom Members
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: nvarchar(300)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_account.value_type
+- id: sqlserver.awdw2019.dbo.dim_account.value_type
   logical:
     name: Value Type
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_account.custom_member_options
+- id: sqlserver.awdw2019.dbo.dim_account.custom_member_options
   logical:
     name: Custom Member Options
   description: ''
@@ -106,8 +106,8 @@ keys:
   unique: []
 indexes: []
 relationships:
-- id: awdw2019.rel.dim_account__dim_account
-  to: awdw2019.dbo.dim_account
+- id: sqlserver.awdw2019.rel.dim_account__dim_account
+  to: sqlserver.awdw2019.dbo.dim_account
   columns:
     ParentAccountKey: AccountKey
   cardinality: many-to-one

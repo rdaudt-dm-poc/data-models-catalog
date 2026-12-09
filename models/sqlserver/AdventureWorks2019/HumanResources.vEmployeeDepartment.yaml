@@ -1,4 +1,4 @@
-id: aw2019.human_resources.v_employee_department
+id: sqlserver.aw2019.human_resources.v_employee_department
 kind: view
 logical:
   name: Employee Department
@@ -10,7 +10,7 @@ physical:
   name: vEmployeeDepartment
 owner: humanresources-team
 attributes:
-- id: aw2019.human_resources.v_employee_department.business_entity_id
+- id: sqlserver.aw2019.human_resources.v_employee_department.business_entity_id
   logical:
     name: Business Entity Identifier
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department.title
+- id: sqlserver.aw2019.human_resources.v_employee_department.title
   logical:
     name: Title
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(8)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department.first_name
+- id: sqlserver.aw2019.human_resources.v_employee_department.first_name
   logical:
     name: First Name
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department.middle_name
+- id: sqlserver.aw2019.human_resources.v_employee_department.middle_name
   logical:
     name: Middle Name
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department.last_name
+- id: sqlserver.aw2019.human_resources.v_employee_department.last_name
   logical:
     name: Last Name
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department.suffix
+- id: sqlserver.aw2019.human_resources.v_employee_department.suffix
   logical:
     name: Suffix
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(10)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department.job_title
+- id: sqlserver.aw2019.human_resources.v_employee_department.job_title
   logical:
     name: Job Title
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department.department
+- id: sqlserver.aw2019.human_resources.v_employee_department.department
   logical:
     name: Department
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department.group_name
+- id: sqlserver.aw2019.human_resources.v_employee_department.group_name
   logical:
     name: Group Name
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee_department.start_date
+- id: sqlserver.aw2019.human_resources.v_employee_department.start_date
   logical:
     name: Start Date
   description: ''
@@ -106,10 +106,10 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- aw2019.human_resources.department
-- aw2019.human_resources.employee
-- aw2019.human_resources.employee_department_history
-- aw2019.person.person
+- sqlserver.aw2019.human_resources.department
+- sqlserver.aw2019.human_resources.employee
+- sqlserver.aw2019.human_resources.employee_department_history
+- sqlserver.aw2019.person.person
 sql: |
   CREATE VIEW [HumanResources].[vEmployeeDepartment]
   AS

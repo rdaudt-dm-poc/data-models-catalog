@@ -1,4 +1,4 @@
-id: aw2019.sales.sales_reason
+id: sqlserver.aw2019.sales.sales_reason
 kind: table
 logical:
   name: Sales Reason
@@ -10,7 +10,7 @@ physical:
   name: SalesReason
 owner: sales-team
 attributes:
-- id: aw2019.sales.sales_reason.sales_reason_id
+- id: sqlserver.aw2019.sales.sales_reason.sales_reason_id
   logical:
     name: Sales Reason Identifier
   description: Primary key for SalesReason records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_reason.name
+- id: sqlserver.aw2019.sales.sales_reason.name
   logical:
     name: Name
   description: Sales reason description.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_reason.reason_type
+- id: sqlserver.aw2019.sales.sales_reason.reason_type
   logical:
     name: Reason Type
   description: Category the sales reason belongs to.
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_reason.modified_date
+- id: sqlserver.aw2019.sales.sales_reason.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

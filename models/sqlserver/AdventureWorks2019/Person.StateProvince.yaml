@@ -1,4 +1,4 @@
-id: aw2019.person.state_province
+id: sqlserver.aw2019.person.state_province
 kind: table
 logical:
   name: State Province
@@ -10,7 +10,7 @@ physical:
   name: StateProvince
 owner: person-team
 attributes:
-- id: aw2019.person.state_province.state_province_id
+- id: sqlserver.aw2019.person.state_province.state_province_id
   logical:
     name: State Province Identifier
   description: Primary key for StateProvince records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.state_province.state_province_code
+- id: sqlserver.aw2019.person.state_province.state_province_code
   logical:
     name: State Province Code
   description: ISO standard state or province code.
@@ -28,7 +28,7 @@ attributes:
     type: nchar(3)
     nullable: false
   classification: unclassified
-- id: aw2019.person.state_province.country_region_code
+- id: sqlserver.aw2019.person.state_province.country_region_code
   logical:
     name: Country Region Code
   description: ISO standard country or region code. Foreign key to CountryRegion.CountryRegionCode.
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(3)
     nullable: false
   classification: unclassified
-- id: aw2019.person.state_province.is_only_state_province_flag
+- id: sqlserver.aw2019.person.state_province.is_only_state_province_flag
   logical:
     name: Is Only State Province Flag
   description: 0 = StateProvinceCode exists. 1 = StateProvinceCode unavailable, using CountryRegionCode.
@@ -46,7 +46,7 @@ attributes:
     type: bit
     nullable: false
   classification: unclassified
-- id: aw2019.person.state_province.name
+- id: sqlserver.aw2019.person.state_province.name
   logical:
     name: Name
   description: State or province description.
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.person.state_province.territory_id
+- id: sqlserver.aw2019.person.state_province.territory_id
   logical:
     name: Territory Identifier
   description: ID of the territory in which the state or province is located. Foreign key to SalesTerritory.SalesTerritoryID.
@@ -64,7 +64,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.state_province.rowguid
+- id: sqlserver.aw2019.person.state_province.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -74,7 +74,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.person.state_province.modified_date
+- id: sqlserver.aw2019.person.state_province.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -102,14 +102,14 @@ indexes:
   - CountryRegionCode
   unique: true
 relationships:
-- id: aw2019.rel.state_province__country_region
-  to: aw2019.person.country_region
+- id: sqlserver.aw2019.rel.state_province__country_region
+  to: sqlserver.aw2019.person.country_region
   columns:
     CountryRegionCode: CountryRegionCode
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.state_province__sales_territory
-  to: aw2019.sales.sales_territory
+- id: sqlserver.aw2019.rel.state_province__sales_territory
+  to: sqlserver.aw2019.sales.sales_territory
   columns:
     TerritoryID: TerritoryID
   cardinality: many-to-one

@@ -1,4 +1,4 @@
-id: awdw2019.dbo.dim_sales_reason
+id: sqlserver.awdw2019.dbo.dim_sales_reason
 kind: table
 logical:
   name: Dim Sales Reason
@@ -10,7 +10,7 @@ physical:
   name: DimSalesReason
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.dim_sales_reason.sales_reason_key
+- id: sqlserver.awdw2019.dbo.dim_sales_reason.sales_reason_key
   logical:
     name: Sales Reason Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_sales_reason.sales_reason_alternate_key
+- id: sqlserver.awdw2019.dbo.dim_sales_reason.sales_reason_alternate_key
   logical:
     name: Sales Reason Alternate Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_sales_reason.sales_reason_name
+- id: sqlserver.awdw2019.dbo.dim_sales_reason.sales_reason_name
   logical:
     name: Sales Reason Name
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_sales_reason.sales_reason_reason_type
+- id: sqlserver.awdw2019.dbo.dim_sales_reason.sales_reason_reason_type
   logical:
     name: Sales Reason Reason Type
   description: ''

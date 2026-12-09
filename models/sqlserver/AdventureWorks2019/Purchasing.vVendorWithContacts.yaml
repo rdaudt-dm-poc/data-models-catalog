@@ -1,4 +1,4 @@
-id: aw2019.purchasing.v_vendor_with_contacts
+id: sqlserver.aw2019.purchasing.v_vendor_with_contacts
 kind: view
 logical:
   name: Vendor With Contacts
@@ -10,7 +10,7 @@ physical:
   name: vVendorWithContacts
 owner: purchasing-team
 attributes:
-- id: aw2019.purchasing.v_vendor_with_contacts.business_entity_id
+- id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.business_entity_id
   logical:
     name: Business Entity Identifier
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.purchasing.v_vendor_with_contacts.name
+- id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.name
   logical:
     name: Name
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.purchasing.v_vendor_with_contacts.contact_type
+- id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.contact_type
   logical:
     name: Contact Type
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.purchasing.v_vendor_with_contacts.title
+- id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.title
   logical:
     name: Title
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(8)
     nullable: true
   classification: unclassified
-- id: aw2019.purchasing.v_vendor_with_contacts.first_name
+- id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.first_name
   logical:
     name: First Name
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.purchasing.v_vendor_with_contacts.middle_name
+- id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.middle_name
   logical:
     name: Middle Name
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.purchasing.v_vendor_with_contacts.last_name
+- id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.last_name
   logical:
     name: Last Name
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.purchasing.v_vendor_with_contacts.suffix
+- id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.suffix
   logical:
     name: Suffix
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: nvarchar(10)
     nullable: true
   classification: unclassified
-- id: aw2019.purchasing.v_vendor_with_contacts.phone_number
+- id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.phone_number
   logical:
     name: Phone Number
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: nvarchar(25)
     nullable: true
   classification: unclassified
-- id: aw2019.purchasing.v_vendor_with_contacts.phone_number_type
+- id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.phone_number_type
   logical:
     name: Phone Number Type
   description: ''
@@ -100,7 +100,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.purchasing.v_vendor_with_contacts.email_address
+- id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.email_address
   logical:
     name: Email Address
   description: ''
@@ -109,7 +109,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.purchasing.v_vendor_with_contacts.email_promotion
+- id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.email_promotion
   logical:
     name: Email Promotion
   description: ''
@@ -124,13 +124,13 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- aw2019.person.business_entity_contact
-- aw2019.person.contact_type
-- aw2019.person.email_address
-- aw2019.person.person
-- aw2019.person.person_phone
-- aw2019.person.phone_number_type
-- aw2019.purchasing.vendor
+- sqlserver.aw2019.person.business_entity_contact
+- sqlserver.aw2019.person.contact_type
+- sqlserver.aw2019.person.email_address
+- sqlserver.aw2019.person.person
+- sqlserver.aw2019.person.person_phone
+- sqlserver.aw2019.person.phone_number_type
+- sqlserver.aw2019.purchasing.vendor
 sql: |
   CREATE VIEW [Purchasing].[vVendorWithContacts] AS
   SELECT

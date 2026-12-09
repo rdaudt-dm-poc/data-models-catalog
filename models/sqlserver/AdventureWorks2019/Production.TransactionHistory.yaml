@@ -1,4 +1,4 @@
-id: aw2019.production.transaction_history
+id: sqlserver.aw2019.production.transaction_history
 kind: table
 logical:
   name: Transaction History
@@ -10,7 +10,7 @@ physical:
   name: TransactionHistory
 owner: production-team
 attributes:
-- id: aw2019.production.transaction_history.transaction_id
+- id: sqlserver.aw2019.production.transaction_history.transaction_id
   logical:
     name: Transaction Identifier
   description: Primary key for TransactionHistory records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.transaction_history.product_id
+- id: sqlserver.aw2019.production.transaction_history.product_id
   logical:
     name: Product Identifier
   description: Product identification number. Foreign key to Product.ProductID.
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.transaction_history.reference_order_id
+- id: sqlserver.aw2019.production.transaction_history.reference_order_id
   logical:
     name: Reference Order Identifier
   description: Purchase order, sales order, or work order identification number.
@@ -37,7 +37,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.transaction_history.reference_order_line_id
+- id: sqlserver.aw2019.production.transaction_history.reference_order_line_id
   logical:
     name: Reference Order Line Identifier
   description: Line number associated with the purchase order, sales order, or work order.
@@ -46,7 +46,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.transaction_history.transaction_date
+- id: sqlserver.aw2019.production.transaction_history.transaction_date
   logical:
     name: Transaction Date
   description: Date and time of the transaction.
@@ -55,7 +55,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.production.transaction_history.transaction_type
+- id: sqlserver.aw2019.production.transaction_history.transaction_type
   logical:
     name: Transaction Type
   description: W = WorkOrder, S = SalesOrder, P = PurchaseOrder
@@ -64,7 +64,7 @@ attributes:
     type: nchar(1)
     nullable: false
   classification: unclassified
-- id: aw2019.production.transaction_history.quantity
+- id: sqlserver.aw2019.production.transaction_history.quantity
   logical:
     name: Quantity
   description: Product quantity.
@@ -73,7 +73,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.transaction_history.actual_cost
+- id: sqlserver.aw2019.production.transaction_history.actual_cost
   logical:
     name: Actual Cost
   description: Product cost.
@@ -82,7 +82,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.production.transaction_history.modified_date
+- id: sqlserver.aw2019.production.transaction_history.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -106,8 +106,8 @@ indexes:
   - ReferenceOrderLineID
   unique: false
 relationships:
-- id: aw2019.rel.transaction_history__product
-  to: aw2019.production.product
+- id: sqlserver.aw2019.rel.transaction_history__product
+  to: sqlserver.aw2019.production.product
   columns:
     ProductID: ProductID
   cardinality: many-to-one

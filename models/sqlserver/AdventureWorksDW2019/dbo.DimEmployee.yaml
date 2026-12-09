@@ -1,4 +1,4 @@
-id: awdw2019.dbo.dim_employee
+id: sqlserver.awdw2019.dbo.dim_employee
 kind: table
 logical:
   name: Dim Employee
@@ -10,7 +10,7 @@ physical:
   name: DimEmployee
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.dim_employee.employee_key
+- id: sqlserver.awdw2019.dbo.dim_employee.employee_key
   logical:
     name: Employee Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.parent_employee_key
+- id: sqlserver.awdw2019.dbo.dim_employee.parent_employee_key
   logical:
     name: Parent Employee Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.employee_national_id_alternate_key
+- id: sqlserver.awdw2019.dbo.dim_employee.employee_national_id_alternate_key
   logical:
     name: Employee National Identifier Alternate Key
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(15)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.parent_employee_national_id_alternate_key
+- id: sqlserver.awdw2019.dbo.dim_employee.parent_employee_national_id_alternate_key
   logical:
     name: Parent Employee National Identifier Alternate Key
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(15)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.sales_territory_key
+- id: sqlserver.awdw2019.dbo.dim_employee.sales_territory_key
   logical:
     name: Sales Territory Key
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.first_name
+- id: sqlserver.awdw2019.dbo.dim_employee.first_name
   logical:
     name: First Name
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.last_name
+- id: sqlserver.awdw2019.dbo.dim_employee.last_name
   logical:
     name: Last Name
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.middle_name
+- id: sqlserver.awdw2019.dbo.dim_employee.middle_name
   logical:
     name: Middle Name
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.name_style
+- id: sqlserver.awdw2019.dbo.dim_employee.name_style
   logical:
     name: Name Style
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: bit
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.title
+- id: sqlserver.awdw2019.dbo.dim_employee.title
   logical:
     name: Title
   description: ''
@@ -100,7 +100,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.hire_date
+- id: sqlserver.awdw2019.dbo.dim_employee.hire_date
   logical:
     name: Hire Date
   description: ''
@@ -109,7 +109,7 @@ attributes:
     type: date
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.birth_date
+- id: sqlserver.awdw2019.dbo.dim_employee.birth_date
   logical:
     name: Birth Date
   description: ''
@@ -118,7 +118,7 @@ attributes:
     type: date
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.login_id
+- id: sqlserver.awdw2019.dbo.dim_employee.login_id
   logical:
     name: Login Identifier
   description: ''
@@ -127,7 +127,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.email_address
+- id: sqlserver.awdw2019.dbo.dim_employee.email_address
   logical:
     name: Email Address
   description: ''
@@ -136,7 +136,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.phone
+- id: sqlserver.awdw2019.dbo.dim_employee.phone
   logical:
     name: Phone
   description: ''
@@ -145,7 +145,7 @@ attributes:
     type: nvarchar(25)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.marital_status
+- id: sqlserver.awdw2019.dbo.dim_employee.marital_status
   logical:
     name: Marital Status
   description: ''
@@ -154,7 +154,7 @@ attributes:
     type: nchar(1)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.emergency_contact_name
+- id: sqlserver.awdw2019.dbo.dim_employee.emergency_contact_name
   logical:
     name: Emergency Contact Name
   description: ''
@@ -163,7 +163,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.emergency_contact_phone
+- id: sqlserver.awdw2019.dbo.dim_employee.emergency_contact_phone
   logical:
     name: Emergency Contact Phone
   description: ''
@@ -172,7 +172,7 @@ attributes:
     type: nvarchar(25)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.salaried_flag
+- id: sqlserver.awdw2019.dbo.dim_employee.salaried_flag
   logical:
     name: Salaried Flag
   description: ''
@@ -181,7 +181,7 @@ attributes:
     type: bit
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.gender
+- id: sqlserver.awdw2019.dbo.dim_employee.gender
   logical:
     name: Gender
   description: ''
@@ -190,7 +190,7 @@ attributes:
     type: nchar(1)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.pay_frequency
+- id: sqlserver.awdw2019.dbo.dim_employee.pay_frequency
   logical:
     name: Pay Frequency
   description: ''
@@ -199,7 +199,7 @@ attributes:
     type: tinyint
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.base_rate
+- id: sqlserver.awdw2019.dbo.dim_employee.base_rate
   logical:
     name: Base Rate
   description: ''
@@ -208,7 +208,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.vacation_hours
+- id: sqlserver.awdw2019.dbo.dim_employee.vacation_hours
   logical:
     name: Vacation Hours
   description: ''
@@ -217,7 +217,7 @@ attributes:
     type: smallint
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.sick_leave_hours
+- id: sqlserver.awdw2019.dbo.dim_employee.sick_leave_hours
   logical:
     name: Sick Leave Hours
   description: ''
@@ -226,7 +226,7 @@ attributes:
     type: smallint
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.current_flag
+- id: sqlserver.awdw2019.dbo.dim_employee.current_flag
   logical:
     name: Current Flag
   description: ''
@@ -235,7 +235,7 @@ attributes:
     type: bit
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.sales_person_flag
+- id: sqlserver.awdw2019.dbo.dim_employee.sales_person_flag
   logical:
     name: Sales Person Flag
   description: ''
@@ -244,7 +244,7 @@ attributes:
     type: bit
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.department_name
+- id: sqlserver.awdw2019.dbo.dim_employee.department_name
   logical:
     name: Department Name
   description: ''
@@ -253,7 +253,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.start_date
+- id: sqlserver.awdw2019.dbo.dim_employee.start_date
   logical:
     name: Start Date
   description: ''
@@ -262,7 +262,7 @@ attributes:
     type: date
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.end_date
+- id: sqlserver.awdw2019.dbo.dim_employee.end_date
   logical:
     name: End Date
   description: ''
@@ -271,7 +271,7 @@ attributes:
     type: date
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.status
+- id: sqlserver.awdw2019.dbo.dim_employee.status
   logical:
     name: Status
   description: ''
@@ -280,7 +280,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_employee.employee_photo
+- id: sqlserver.awdw2019.dbo.dim_employee.employee_photo
   logical:
     name: Employee Photo
   description: ''
@@ -295,14 +295,14 @@ keys:
   unique: []
 indexes: []
 relationships:
-- id: awdw2019.rel.dim_employee__dim_employee
-  to: awdw2019.dbo.dim_employee
+- id: sqlserver.awdw2019.rel.dim_employee__dim_employee
+  to: sqlserver.awdw2019.dbo.dim_employee
   columns:
     ParentEmployeeKey: EmployeeKey
   cardinality: many-to-one
   identifying: false
-- id: awdw2019.rel.dim_employee__dim_sales_territory
-  to: awdw2019.dbo.dim_sales_territory
+- id: sqlserver.awdw2019.rel.dim_employee__dim_sales_territory
+  to: sqlserver.awdw2019.dbo.dim_sales_territory
   columns:
     SalesTerritoryKey: SalesTerritoryKey
   cardinality: many-to-one

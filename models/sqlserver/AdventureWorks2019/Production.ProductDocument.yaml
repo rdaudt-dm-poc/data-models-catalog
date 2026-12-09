@@ -1,4 +1,4 @@
-id: aw2019.production.product_document
+id: sqlserver.aw2019.production.product_document
 kind: table
 logical:
   name: Product Document
@@ -10,7 +10,7 @@ physical:
   name: ProductDocument
 owner: production-team
 attributes:
-- id: aw2019.production.product_document.product_id
+- id: sqlserver.aw2019.production.product_document.product_id
   logical:
     name: Product Identifier
   description: Product identification number. Foreign key to Product.ProductID.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_document.document_node
+- id: sqlserver.aw2019.production.product_document.document_node
   logical:
     name: Document Node
   description: Document identification number. Foreign key to Document.DocumentNode.
@@ -28,7 +28,7 @@ attributes:
     type: hierarchyid
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_document.modified_date
+- id: sqlserver.aw2019.production.product_document.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -44,14 +44,14 @@ keys:
   unique: []
 indexes: []
 relationships:
-- id: aw2019.rel.product_document__document
-  to: aw2019.production.document
+- id: sqlserver.aw2019.rel.product_document__document
+  to: sqlserver.aw2019.production.document
   columns:
     DocumentNode: DocumentNode
   cardinality: many-to-one
   identifying: true
-- id: aw2019.rel.product_document__product
-  to: aw2019.production.product
+- id: sqlserver.aw2019.rel.product_document__product
+  to: sqlserver.aw2019.production.product
   columns:
     ProductID: ProductID
   cardinality: many-to-one

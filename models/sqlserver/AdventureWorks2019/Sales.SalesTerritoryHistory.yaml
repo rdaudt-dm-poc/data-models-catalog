@@ -1,4 +1,4 @@
-id: aw2019.sales.sales_territory_history
+id: sqlserver.aw2019.sales.sales_territory_history
 kind: table
 logical:
   name: Sales Territory History
@@ -10,7 +10,7 @@ physical:
   name: SalesTerritoryHistory
 owner: sales-team
 attributes:
-- id: aw2019.sales.sales_territory_history.business_entity_id
+- id: sqlserver.aw2019.sales.sales_territory_history.business_entity_id
   logical:
     name: Business Entity Identifier
   description: Primary key. The sales rep.  Foreign key to SalesPerson.BusinessEntityID.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_territory_history.territory_id
+- id: sqlserver.aw2019.sales.sales_territory_history.territory_id
   logical:
     name: Territory Identifier
   description: Primary key. Territory identification number. Foreign key to SalesTerritory.SalesTerritoryID.
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_territory_history.start_date
+- id: sqlserver.aw2019.sales.sales_territory_history.start_date
   logical:
     name: Start Date
   description: Primary key. Date the sales representive started work in the territory.
@@ -37,7 +37,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_territory_history.end_date
+- id: sqlserver.aw2019.sales.sales_territory_history.end_date
   logical:
     name: End Date
   description: Date the sales representative left work in the territory.
@@ -46,7 +46,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: aw2019.sales.sales_territory_history.rowguid
+- id: sqlserver.aw2019.sales.sales_territory_history.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -56,7 +56,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_territory_history.modified_date
+- id: sqlserver.aw2019.sales.sales_territory_history.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -77,14 +77,14 @@ indexes:
   - rowguid
   unique: true
 relationships:
-- id: aw2019.rel.sales_territory_history__sales_person
-  to: aw2019.sales.sales_person
+- id: sqlserver.aw2019.rel.sales_territory_history__sales_person
+  to: sqlserver.aw2019.sales.sales_person
   columns:
     BusinessEntityID: BusinessEntityID
   cardinality: many-to-one
   identifying: true
-- id: aw2019.rel.sales_territory_history__sales_territory
-  to: aw2019.sales.sales_territory
+- id: sqlserver.aw2019.rel.sales_territory_history__sales_territory
+  to: sqlserver.aw2019.sales.sales_territory
   columns:
     TerritoryID: TerritoryID
   cardinality: many-to-one

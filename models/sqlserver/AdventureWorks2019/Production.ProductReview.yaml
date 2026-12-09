@@ -1,4 +1,4 @@
-id: aw2019.production.product_review
+id: sqlserver.aw2019.production.product_review
 kind: table
 logical:
   name: Product Review
@@ -10,7 +10,7 @@ physical:
   name: ProductReview
 owner: production-team
 attributes:
-- id: aw2019.production.product_review.product_review_id
+- id: sqlserver.aw2019.production.product_review.product_review_id
   logical:
     name: Product Review Identifier
   description: Primary key for ProductReview records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_review.product_id
+- id: sqlserver.aw2019.production.product_review.product_id
   logical:
     name: Product Identifier
   description: Product identification number. Foreign key to Product.ProductID.
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_review.reviewer_name
+- id: sqlserver.aw2019.production.product_review.reviewer_name
   logical:
     name: Reviewer Name
   description: Name of the reviewer.
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_review.review_date
+- id: sqlserver.aw2019.production.product_review.review_date
   logical:
     name: Review Date
   description: Date review was submitted.
@@ -46,7 +46,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_review.email_address
+- id: sqlserver.aw2019.production.product_review.email_address
   logical:
     name: Email Address
   description: Reviewer's e-mail address.
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_review.rating
+- id: sqlserver.aw2019.production.product_review.rating
   logical:
     name: Rating
   description: Product rating given by the reviewer. Scale is 1 to 5 with 5 as the highest rating.
@@ -64,7 +64,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_review.comments
+- id: sqlserver.aw2019.production.product_review.comments
   logical:
     name: Comments
   description: Reviewer's comments
@@ -73,7 +73,7 @@ attributes:
     type: nvarchar(3850)
     nullable: true
   classification: unclassified
-- id: aw2019.production.product_review.modified_date
+- id: sqlserver.aw2019.production.product_review.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -93,8 +93,8 @@ indexes:
   - ReviewerName
   unique: false
 relationships:
-- id: aw2019.rel.product_review__product
-  to: aw2019.production.product
+- id: sqlserver.aw2019.rel.product_review__product
+  to: sqlserver.aw2019.production.product
   columns:
     ProductID: ProductID
   cardinality: many-to-one

@@ -1,4 +1,4 @@
-id: aw2019.production.v_product_model_catalog_description
+id: sqlserver.aw2019.production.v_product_model_catalog_description
 kind: view
 logical:
   name: Product Model Catalog Description
@@ -11,7 +11,7 @@ physical:
   name: vProductModelCatalogDescription
 owner: production-team
 attributes:
-- id: aw2019.production.v_product_model_catalog_description.product_model_id
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.product_model_id
   logical:
     name: Product Model Identifier
   description: ''
@@ -20,7 +20,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.name
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.name
   logical:
     name: Name
   description: ''
@@ -29,7 +29,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.summary
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.summary
   logical:
     name: Summary
   description: ''
@@ -38,7 +38,7 @@ attributes:
     type: nvarchar(max)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.manufacturer
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.manufacturer
   logical:
     name: Manufacturer
   description: ''
@@ -47,7 +47,7 @@ attributes:
     type: nvarchar(max)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.copyright
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.copyright
   logical:
     name: Copyright
   description: ''
@@ -56,7 +56,7 @@ attributes:
     type: nvarchar(30)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.product_url
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.product_url
   logical:
     name: Product URL
   description: ''
@@ -65,7 +65,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.warranty_period
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.warranty_period
   logical:
     name: Warranty Period
   description: ''
@@ -74,7 +74,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.warranty_description
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.warranty_description
   logical:
     name: Warranty Description
   description: ''
@@ -83,7 +83,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.no_of_years
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.no_of_years
   logical:
     name: No Of Years
   description: ''
@@ -92,7 +92,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.maintenance_description
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.maintenance_description
   logical:
     name: Maintenance Description
   description: ''
@@ -101,7 +101,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.wheel
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.wheel
   logical:
     name: Wheel
   description: ''
@@ -110,7 +110,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.saddle
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.saddle
   logical:
     name: Saddle
   description: ''
@@ -119,7 +119,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.pedal
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.pedal
   logical:
     name: Pedal
   description: ''
@@ -128,7 +128,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.bike_frame
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.bike_frame
   logical:
     name: Bike Frame
   description: ''
@@ -137,7 +137,7 @@ attributes:
     type: nvarchar(max)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.crankset
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.crankset
   logical:
     name: Crankset
   description: ''
@@ -146,7 +146,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.picture_angle
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.picture_angle
   logical:
     name: Picture Angle
   description: ''
@@ -155,7 +155,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.picture_size
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.picture_size
   logical:
     name: Picture Size
   description: ''
@@ -164,7 +164,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.product_photo_id
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.product_photo_id
   logical:
     name: Product Photo Identifier
   description: ''
@@ -173,7 +173,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.material
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.material
   logical:
     name: Material
   description: ''
@@ -182,7 +182,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.color
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.color
   logical:
     name: Color
   description: ''
@@ -191,7 +191,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.product_line
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.product_line
   logical:
     name: Product Line
   description: ''
@@ -200,7 +200,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.style
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.style
   logical:
     name: Style
   description: ''
@@ -209,7 +209,7 @@ attributes:
     type: nvarchar(256)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.rider_experience
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.rider_experience
   logical:
     name: Rider Experience
   description: ''
@@ -218,7 +218,7 @@ attributes:
     type: nvarchar(1024)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.rowguid
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.rowguid
   logical:
     name: Rowguid
   description: ''
@@ -227,7 +227,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.production.v_product_model_catalog_description.modified_date
+- id: sqlserver.aw2019.production.v_product_model_catalog_description.modified_date
   logical:
     name: Modified Date
   description: ''
@@ -242,7 +242,7 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- aw2019.production.product_model
+- sqlserver.aw2019.production.product_model
 sql: |
   CREATE VIEW [Production].[vProductModelCatalogDescription]
   AS

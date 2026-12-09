@@ -1,4 +1,4 @@
-id: awdw2019.dbo.fact_additional_international_product_description
+id: sqlserver.awdw2019.dbo.fact_additional_international_product_description
 kind: table
 logical:
   name: Fact Additional International Product Description
@@ -10,7 +10,7 @@ physical:
   name: FactAdditionalInternationalProductDescription
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.fact_additional_international_product_description.product_key
+- id: sqlserver.awdw2019.dbo.fact_additional_international_product_description.product_key
   logical:
     name: Product Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_additional_international_product_description.culture_name
+- id: sqlserver.awdw2019.dbo.fact_additional_international_product_description.culture_name
   logical:
     name: Culture Name
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_additional_international_product_description.product_description
+- id: sqlserver.awdw2019.dbo.fact_additional_international_product_description.product_description
   logical:
     name: Product Description
   description: ''

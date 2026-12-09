@@ -1,4 +1,4 @@
-id: awdw2019.dbo.fact_internet_sales_reason
+id: sqlserver.awdw2019.dbo.fact_internet_sales_reason
 kind: table
 logical:
   name: Fact Internet Sales Reason
@@ -10,7 +10,7 @@ physical:
   name: FactInternetSalesReason
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.fact_internet_sales_reason.sales_order_number
+- id: sqlserver.awdw2019.dbo.fact_internet_sales_reason.sales_order_number
   logical:
     name: Sales Order Number
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: nvarchar(20)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_internet_sales_reason.sales_order_line_number
+- id: sqlserver.awdw2019.dbo.fact_internet_sales_reason.sales_order_line_number
   logical:
     name: Sales Order Line Number
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_internet_sales_reason.sales_reason_key
+- id: sqlserver.awdw2019.dbo.fact_internet_sales_reason.sales_reason_key
   logical:
     name: Sales Reason Key
   description: ''
@@ -45,14 +45,14 @@ keys:
   unique: []
 indexes: []
 relationships:
-- id: awdw2019.rel.fact_internet_sales_reason__dim_sales_reason
-  to: awdw2019.dbo.dim_sales_reason
+- id: sqlserver.awdw2019.rel.fact_internet_sales_reason__dim_sales_reason
+  to: sqlserver.awdw2019.dbo.dim_sales_reason
   columns:
     SalesReasonKey: SalesReasonKey
   cardinality: many-to-one
   identifying: true
-- id: awdw2019.rel.fact_internet_sales_reason__fact_internet_sales
-  to: awdw2019.dbo.fact_internet_sales
+- id: sqlserver.awdw2019.rel.fact_internet_sales_reason__fact_internet_sales
+  to: sqlserver.awdw2019.dbo.fact_internet_sales
   columns:
     SalesOrderNumber: SalesOrderNumber
     SalesOrderLineNumber: SalesOrderLineNumber

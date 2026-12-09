@@ -1,4 +1,4 @@
-id: aw2019.person.business_entity
+id: sqlserver.aw2019.person.business_entity
 kind: table
 logical:
   name: Business Entity
@@ -11,7 +11,7 @@ physical:
   name: BusinessEntity
 owner: person-team
 attributes:
-- id: aw2019.person.business_entity.business_entity_id
+- id: sqlserver.aw2019.person.business_entity.business_entity_id
   logical:
     name: Business Entity Identifier
   description: Primary key for all customers, vendors, and employees.
@@ -20,7 +20,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.business_entity.rowguid
+- id: sqlserver.aw2019.person.business_entity.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -30,7 +30,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.person.business_entity.modified_date
+- id: sqlserver.aw2019.person.business_entity.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

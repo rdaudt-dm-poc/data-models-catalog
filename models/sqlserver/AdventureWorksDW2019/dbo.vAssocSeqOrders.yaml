@@ -1,4 +1,4 @@
-id: awdw2019.dbo.v_assoc_seq_orders
+id: sqlserver.awdw2019.dbo.v_assoc_seq_orders
 kind: view
 logical:
   name: Assoc Seq Orders
@@ -10,7 +10,7 @@ physical:
   name: vAssocSeqOrders
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.v_assoc_seq_orders.order_number
+- id: sqlserver.awdw2019.dbo.v_assoc_seq_orders.order_number
   logical:
     name: Order Number
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: nvarchar(20)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.v_assoc_seq_orders.customer_key
+- id: sqlserver.awdw2019.dbo.v_assoc_seq_orders.customer_key
   logical:
     name: Customer Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.v_assoc_seq_orders.region
+- id: sqlserver.awdw2019.dbo.v_assoc_seq_orders.region
   logical:
     name: Region
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.v_assoc_seq_orders.income_group
+- id: sqlserver.awdw2019.dbo.v_assoc_seq_orders.income_group
   logical:
     name: Income Group
   description: ''
@@ -52,7 +52,7 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- awdw2019.dbo.v_dm_prep
+- sqlserver.awdw2019.dbo.v_dm_prep
 sql: |
   /* vAssocSeqOrders supports assocation and sequence clustering data mmining models.
         - Limits data to FY2004.

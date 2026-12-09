@@ -1,4 +1,4 @@
-id: awdw2019.dbo.dim_promotion
+id: sqlserver.awdw2019.dbo.dim_promotion
 kind: table
 logical:
   name: Dim Promotion
@@ -10,7 +10,7 @@ physical:
   name: DimPromotion
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.dim_promotion.promotion_key
+- id: sqlserver.awdw2019.dbo.dim_promotion.promotion_key
   logical:
     name: Promotion Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_promotion.promotion_alternate_key
+- id: sqlserver.awdw2019.dbo.dim_promotion.promotion_alternate_key
   logical:
     name: Promotion Alternate Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_promotion.english_promotion_name
+- id: sqlserver.awdw2019.dbo.dim_promotion.english_promotion_name
   logical:
     name: English Promotion Name
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(255)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_promotion.spanish_promotion_name
+- id: sqlserver.awdw2019.dbo.dim_promotion.spanish_promotion_name
   logical:
     name: Spanish Promotion Name
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(255)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_promotion.french_promotion_name
+- id: sqlserver.awdw2019.dbo.dim_promotion.french_promotion_name
   logical:
     name: French Promotion Name
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(255)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_promotion.discount_pct
+- id: sqlserver.awdw2019.dbo.dim_promotion.discount_pct
   logical:
     name: Discount Pct
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: float
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_promotion.english_promotion_type
+- id: sqlserver.awdw2019.dbo.dim_promotion.english_promotion_type
   logical:
     name: English Promotion Type
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_promotion.spanish_promotion_type
+- id: sqlserver.awdw2019.dbo.dim_promotion.spanish_promotion_type
   logical:
     name: Spanish Promotion Type
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_promotion.french_promotion_type
+- id: sqlserver.awdw2019.dbo.dim_promotion.french_promotion_type
   logical:
     name: French Promotion Type
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_promotion.english_promotion_category
+- id: sqlserver.awdw2019.dbo.dim_promotion.english_promotion_category
   logical:
     name: English Promotion Category
   description: ''
@@ -100,7 +100,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_promotion.spanish_promotion_category
+- id: sqlserver.awdw2019.dbo.dim_promotion.spanish_promotion_category
   logical:
     name: Spanish Promotion Category
   description: ''
@@ -109,7 +109,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_promotion.french_promotion_category
+- id: sqlserver.awdw2019.dbo.dim_promotion.french_promotion_category
   logical:
     name: French Promotion Category
   description: ''
@@ -118,7 +118,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_promotion.start_date
+- id: sqlserver.awdw2019.dbo.dim_promotion.start_date
   logical:
     name: Start Date
   description: ''
@@ -127,7 +127,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_promotion.end_date
+- id: sqlserver.awdw2019.dbo.dim_promotion.end_date
   logical:
     name: End Date
   description: ''
@@ -136,7 +136,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_promotion.min_qty
+- id: sqlserver.awdw2019.dbo.dim_promotion.min_qty
   logical:
     name: Min Qty
   description: ''
@@ -145,7 +145,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_promotion.max_qty
+- id: sqlserver.awdw2019.dbo.dim_promotion.max_qty
   logical:
     name: Max Qty
   description: ''

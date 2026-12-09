@@ -1,4 +1,4 @@
-id: aw2019.human_resources.employee_department_history
+id: sqlserver.aw2019.human_resources.employee_department_history
 kind: table
 logical:
   name: Employee Department History
@@ -10,7 +10,7 @@ physical:
   name: EmployeeDepartmentHistory
 owner: humanresources-team
 attributes:
-- id: aw2019.human_resources.employee_department_history.business_entity_id
+- id: sqlserver.aw2019.human_resources.employee_department_history.business_entity_id
   logical:
     name: Business Entity Identifier
   description: Employee identification number. Foreign key to Employee.BusinessEntityID.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.employee_department_history.department_id
+- id: sqlserver.aw2019.human_resources.employee_department_history.department_id
   logical:
     name: Department Identifier
   description: Department in which the employee worked including currently. Foreign key to Department.DepartmentID.
@@ -28,7 +28,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.employee_department_history.shift_id
+- id: sqlserver.aw2019.human_resources.employee_department_history.shift_id
   logical:
     name: Shift Identifier
   description: Identifies which 8-hour shift the employee works. Foreign key to Shift.Shift.ID.
@@ -37,7 +37,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.employee_department_history.start_date
+- id: sqlserver.aw2019.human_resources.employee_department_history.start_date
   logical:
     name: Start Date
   description: Date the employee started work in the department.
@@ -46,7 +46,7 @@ attributes:
     type: date
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.employee_department_history.end_date
+- id: sqlserver.aw2019.human_resources.employee_department_history.end_date
   logical:
     name: End Date
   description: Date the employee left the department. NULL = Current department.
@@ -55,7 +55,7 @@ attributes:
     type: date
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.employee_department_history.modified_date
+- id: sqlserver.aw2019.human_resources.employee_department_history.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -81,20 +81,20 @@ indexes:
   - ShiftID
   unique: false
 relationships:
-- id: aw2019.rel.employee_department_history__department
-  to: aw2019.human_resources.department
+- id: sqlserver.aw2019.rel.employee_department_history__department
+  to: sqlserver.aw2019.human_resources.department
   columns:
     DepartmentID: DepartmentID
   cardinality: many-to-one
   identifying: true
-- id: aw2019.rel.employee_department_history__employee
-  to: aw2019.human_resources.employee
+- id: sqlserver.aw2019.rel.employee_department_history__employee
+  to: sqlserver.aw2019.human_resources.employee
   columns:
     BusinessEntityID: BusinessEntityID
   cardinality: many-to-one
   identifying: true
-- id: aw2019.rel.employee_department_history__shift
-  to: aw2019.human_resources.shift
+- id: sqlserver.aw2019.rel.employee_department_history__shift
+  to: sqlserver.aw2019.human_resources.shift
   columns:
     ShiftID: ShiftID
   cardinality: many-to-one

@@ -1,4 +1,4 @@
-id: awdw2019.dbo.v_assoc_seq_line_items
+id: sqlserver.awdw2019.dbo.v_assoc_seq_line_items
 kind: view
 logical:
   name: Assoc Seq Line Items
@@ -10,7 +10,7 @@ physical:
   name: vAssocSeqLineItems
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.v_assoc_seq_line_items.order_number
+- id: sqlserver.awdw2019.dbo.v_assoc_seq_line_items.order_number
   logical:
     name: Order Number
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: nvarchar(20)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.v_assoc_seq_line_items.line_number
+- id: sqlserver.awdw2019.dbo.v_assoc_seq_line_items.line_number
   logical:
     name: Line Number
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.v_assoc_seq_line_items.model
+- id: sqlserver.awdw2019.dbo.v_assoc_seq_line_items.model
   logical:
     name: Model
   description: ''
@@ -43,7 +43,7 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- awdw2019.dbo.v_dm_prep
+- sqlserver.awdw2019.dbo.v_dm_prep
 sql: |
   CREATE VIEW [dbo].[vAssocSeqLineItems]
   AS

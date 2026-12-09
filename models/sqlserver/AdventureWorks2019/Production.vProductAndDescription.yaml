@@ -1,4 +1,4 @@
-id: aw2019.production.v_product_and_description
+id: sqlserver.aw2019.production.v_product_and_description
 kind: view
 logical:
   name: Product And Description
@@ -10,7 +10,7 @@ physical:
   name: vProductAndDescription
 owner: production-team
 attributes:
-- id: aw2019.production.v_product_and_description.product_id
+- id: sqlserver.aw2019.production.v_product_and_description.product_id
   logical:
     name: Product Identifier
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.v_product_and_description.name
+- id: sqlserver.aw2019.production.v_product_and_description.name
   logical:
     name: Name
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.production.v_product_and_description.product_model
+- id: sqlserver.aw2019.production.v_product_and_description.product_model
   logical:
     name: Product Model
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.production.v_product_and_description.culture_id
+- id: sqlserver.aw2019.production.v_product_and_description.culture_id
   logical:
     name: Culture Identifier
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nchar(6)
     nullable: false
   classification: unclassified
-- id: aw2019.production.v_product_and_description.description
+- id: sqlserver.aw2019.production.v_product_and_description.description
   logical:
     name: Description
   description: ''
@@ -61,10 +61,10 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- aw2019.production.product
-- aw2019.production.product_description
-- aw2019.production.product_model
-- aw2019.production.product_model_product_description_culture
+- sqlserver.aw2019.production.product
+- sqlserver.aw2019.production.product_description
+- sqlserver.aw2019.production.product_model
+- sqlserver.aw2019.production.product_model_product_description_culture
 sql: |
   CREATE VIEW [Production].[vProductAndDescription]
   WITH SCHEMABINDING

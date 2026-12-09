@@ -1,4 +1,4 @@
-id: awdw2019.dbo.v_dm_prep
+id: sqlserver.awdw2019.dbo.v_dm_prep
 kind: view
 logical:
   name: DM Prep
@@ -10,7 +10,7 @@ physical:
   name: vDMPrep
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.v_dm_prep.english_product_category_name
+- id: sqlserver.awdw2019.dbo.v_dm_prep.english_product_category_name
   logical:
     name: English Product Category Name
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.v_dm_prep.model
+- id: sqlserver.awdw2019.dbo.v_dm_prep.model
   logical:
     name: Model
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.v_dm_prep.customer_key
+- id: sqlserver.awdw2019.dbo.v_dm_prep.customer_key
   logical:
     name: Customer Key
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.v_dm_prep.region
+- id: sqlserver.awdw2019.dbo.v_dm_prep.region
   logical:
     name: Region
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.v_dm_prep.age
+- id: sqlserver.awdw2019.dbo.v_dm_prep.age
   logical:
     name: Age
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.v_dm_prep.income_group
+- id: sqlserver.awdw2019.dbo.v_dm_prep.income_group
   logical:
     name: Income Group
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: varchar(8)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.v_dm_prep.calendar_year
+- id: sqlserver.awdw2019.dbo.v_dm_prep.calendar_year
   logical:
     name: Calendar Year
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.v_dm_prep.fiscal_year
+- id: sqlserver.awdw2019.dbo.v_dm_prep.fiscal_year
   logical:
     name: Fiscal Year
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.v_dm_prep.month
+- id: sqlserver.awdw2019.dbo.v_dm_prep.month
   logical:
     name: Month
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.v_dm_prep.order_number
+- id: sqlserver.awdw2019.dbo.v_dm_prep.order_number
   logical:
     name: Order Number
   description: ''
@@ -100,7 +100,7 @@ attributes:
     type: nvarchar(20)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.v_dm_prep.line_number
+- id: sqlserver.awdw2019.dbo.v_dm_prep.line_number
   logical:
     name: Line Number
   description: ''
@@ -109,7 +109,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.v_dm_prep.quantity
+- id: sqlserver.awdw2019.dbo.v_dm_prep.quantity
   logical:
     name: Quantity
   description: ''
@@ -118,7 +118,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.v_dm_prep.amount
+- id: sqlserver.awdw2019.dbo.v_dm_prep.amount
   logical:
     name: Amount
   description: ''
@@ -133,14 +133,14 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- awdw2019.dbo.dim_customer
-- awdw2019.dbo.dim_date
-- awdw2019.dbo.dim_geography
-- awdw2019.dbo.dim_product
-- awdw2019.dbo.dim_product_category
-- awdw2019.dbo.dim_product_subcategory
-- awdw2019.dbo.dim_sales_territory
-- awdw2019.dbo.fact_internet_sales
+- sqlserver.awdw2019.dbo.dim_customer
+- sqlserver.awdw2019.dbo.dim_date
+- sqlserver.awdw2019.dbo.dim_geography
+- sqlserver.awdw2019.dbo.dim_product
+- sqlserver.awdw2019.dbo.dim_product_category
+- sqlserver.awdw2019.dbo.dim_product_subcategory
+- sqlserver.awdw2019.dbo.dim_sales_territory
+- sqlserver.awdw2019.dbo.fact_internet_sales
 sql: |
   -- vDMPrep will be used as a data source by the other data mining views.
   -- Uses DW data at customer, product, day, etc. granularity and

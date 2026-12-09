@@ -1,4 +1,4 @@
-id: aw2019.sales.special_offer
+id: sqlserver.aw2019.sales.special_offer
 kind: table
 logical:
   name: Special Offer
@@ -10,7 +10,7 @@ physical:
   name: SpecialOffer
 owner: sales-team
 attributes:
-- id: aw2019.sales.special_offer.special_offer_id
+- id: sqlserver.aw2019.sales.special_offer.special_offer_id
   logical:
     name: Special Offer Identifier
   description: Primary key for SpecialOffer records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.special_offer.description
+- id: sqlserver.aw2019.sales.special_offer.description
   logical:
     name: Description
   description: Discount description.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(255)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.special_offer.discount_pct
+- id: sqlserver.aw2019.sales.special_offer.discount_pct
   logical:
     name: Discount Pct
   description: Discount precentage.
@@ -37,7 +37,7 @@ attributes:
     type: smallmoney
     nullable: false
   classification: unclassified
-- id: aw2019.sales.special_offer.type
+- id: sqlserver.aw2019.sales.special_offer.type
   logical:
     name: Type
   description: Discount type category.
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.special_offer.category
+- id: sqlserver.aw2019.sales.special_offer.category
   logical:
     name: Category
   description: Group the discount applies to such as Reseller or Customer.
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.special_offer.start_date
+- id: sqlserver.aw2019.sales.special_offer.start_date
   logical:
     name: Start Date
   description: Discount start date.
@@ -64,7 +64,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.sales.special_offer.end_date
+- id: sqlserver.aw2019.sales.special_offer.end_date
   logical:
     name: End Date
   description: Discount end date.
@@ -73,7 +73,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.sales.special_offer.min_qty
+- id: sqlserver.aw2019.sales.special_offer.min_qty
   logical:
     name: Min Qty
   description: Minimum discount percent allowed.
@@ -82,7 +82,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.special_offer.max_qty
+- id: sqlserver.aw2019.sales.special_offer.max_qty
   logical:
     name: Max Qty
   description: Maximum discount percent allowed.
@@ -91,7 +91,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.sales.special_offer.rowguid
+- id: sqlserver.aw2019.sales.special_offer.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -101,7 +101,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.sales.special_offer.modified_date
+- id: sqlserver.aw2019.sales.special_offer.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

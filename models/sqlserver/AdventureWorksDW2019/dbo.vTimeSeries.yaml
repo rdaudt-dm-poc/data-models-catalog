@@ -1,4 +1,4 @@
-id: awdw2019.dbo.v_time_series
+id: sqlserver.awdw2019.dbo.v_time_series
 kind: view
 logical:
   name: Time Series
@@ -10,7 +10,7 @@ physical:
   name: vTimeSeries
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.v_time_series.model_region
+- id: sqlserver.awdw2019.dbo.v_time_series.model_region
   logical:
     name: Model Region
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: nvarchar(56)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.v_time_series.time_index
+- id: sqlserver.awdw2019.dbo.v_time_series.time_index
   logical:
     name: Time Index
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.v_time_series.quantity
+- id: sqlserver.awdw2019.dbo.v_time_series.quantity
   logical:
     name: Quantity
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.v_time_series.amount
+- id: sqlserver.awdw2019.dbo.v_time_series.amount
   logical:
     name: Amount
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.v_time_series.calendar_year
+- id: sqlserver.awdw2019.dbo.v_time_series.calendar_year
   logical:
     name: Calendar Year
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.v_time_series.month
+- id: sqlserver.awdw2019.dbo.v_time_series.month
   logical:
     name: Month
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.v_time_series.reporting_date
+- id: sqlserver.awdw2019.dbo.v_time_series.reporting_date
   logical:
     name: Reporting Date
   description: ''
@@ -79,7 +79,7 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- awdw2019.dbo.v_dm_prep
+- sqlserver.awdw2019.dbo.v_dm_prep
 sql: |
   -- vTimeSeries view supports the creation of time series data mining models.
   --      - Replaces earlier bike models with successor models.

@@ -1,4 +1,4 @@
-id: awdw2019.dbo.prospective_buyer
+id: sqlserver.awdw2019.dbo.prospective_buyer
 kind: table
 logical:
   name: Prospective Buyer
@@ -10,7 +10,7 @@ physical:
   name: ProspectiveBuyer
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.prospective_buyer.prospective_buyer_key
+- id: sqlserver.awdw2019.dbo.prospective_buyer.prospective_buyer_key
   logical:
     name: Prospective Buyer Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.prospect_alternate_key
+- id: sqlserver.awdw2019.dbo.prospective_buyer.prospect_alternate_key
   logical:
     name: Prospect Alternate Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(15)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.first_name
+- id: sqlserver.awdw2019.dbo.prospective_buyer.first_name
   logical:
     name: First Name
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.middle_name
+- id: sqlserver.awdw2019.dbo.prospective_buyer.middle_name
   logical:
     name: Middle Name
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.last_name
+- id: sqlserver.awdw2019.dbo.prospective_buyer.last_name
   logical:
     name: Last Name
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.birth_date
+- id: sqlserver.awdw2019.dbo.prospective_buyer.birth_date
   logical:
     name: Birth Date
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.marital_status
+- id: sqlserver.awdw2019.dbo.prospective_buyer.marital_status
   logical:
     name: Marital Status
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: nchar(1)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.gender
+- id: sqlserver.awdw2019.dbo.prospective_buyer.gender
   logical:
     name: Gender
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: nvarchar(1)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.email_address
+- id: sqlserver.awdw2019.dbo.prospective_buyer.email_address
   logical:
     name: Email Address
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.yearly_income
+- id: sqlserver.awdw2019.dbo.prospective_buyer.yearly_income
   logical:
     name: Yearly Income
   description: ''
@@ -100,7 +100,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.total_children
+- id: sqlserver.awdw2019.dbo.prospective_buyer.total_children
   logical:
     name: Total Children
   description: ''
@@ -109,7 +109,7 @@ attributes:
     type: tinyint
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.number_children_at_home
+- id: sqlserver.awdw2019.dbo.prospective_buyer.number_children_at_home
   logical:
     name: Number Children At Home
   description: ''
@@ -118,7 +118,7 @@ attributes:
     type: tinyint
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.education
+- id: sqlserver.awdw2019.dbo.prospective_buyer.education
   logical:
     name: Education
   description: ''
@@ -127,7 +127,7 @@ attributes:
     type: nvarchar(40)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.occupation
+- id: sqlserver.awdw2019.dbo.prospective_buyer.occupation
   logical:
     name: Occupation
   description: ''
@@ -136,7 +136,7 @@ attributes:
     type: nvarchar(100)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.house_owner_flag
+- id: sqlserver.awdw2019.dbo.prospective_buyer.house_owner_flag
   logical:
     name: House Owner Flag
   description: ''
@@ -145,7 +145,7 @@ attributes:
     type: nchar(1)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.number_cars_owned
+- id: sqlserver.awdw2019.dbo.prospective_buyer.number_cars_owned
   logical:
     name: Number Cars Owned
   description: ''
@@ -154,7 +154,7 @@ attributes:
     type: tinyint
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.address_line1
+- id: sqlserver.awdw2019.dbo.prospective_buyer.address_line1
   logical:
     name: Address Line1
   description: ''
@@ -163,7 +163,7 @@ attributes:
     type: nvarchar(120)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.address_line2
+- id: sqlserver.awdw2019.dbo.prospective_buyer.address_line2
   logical:
     name: Address Line2
   description: ''
@@ -172,7 +172,7 @@ attributes:
     type: nvarchar(120)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.city
+- id: sqlserver.awdw2019.dbo.prospective_buyer.city
   logical:
     name: City
   description: ''
@@ -181,7 +181,7 @@ attributes:
     type: nvarchar(30)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.state_province_code
+- id: sqlserver.awdw2019.dbo.prospective_buyer.state_province_code
   logical:
     name: State Province Code
   description: ''
@@ -190,7 +190,7 @@ attributes:
     type: nvarchar(3)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.postal_code
+- id: sqlserver.awdw2019.dbo.prospective_buyer.postal_code
   logical:
     name: Postal Code
   description: ''
@@ -199,7 +199,7 @@ attributes:
     type: nvarchar(15)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.phone
+- id: sqlserver.awdw2019.dbo.prospective_buyer.phone
   logical:
     name: Phone
   description: ''
@@ -208,7 +208,7 @@ attributes:
     type: nvarchar(20)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.salutation
+- id: sqlserver.awdw2019.dbo.prospective_buyer.salutation
   logical:
     name: Salutation
   description: ''
@@ -217,7 +217,7 @@ attributes:
     type: nvarchar(8)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.prospective_buyer.unknown
+- id: sqlserver.awdw2019.dbo.prospective_buyer.unknown
   logical:
     name: Unknown
   description: ''

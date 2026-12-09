@@ -1,4 +1,4 @@
-id: aw2019.sales.country_region_currency
+id: sqlserver.aw2019.sales.country_region_currency
 kind: table
 logical:
   name: Country Region Currency
@@ -10,7 +10,7 @@ physical:
   name: CountryRegionCurrency
 owner: sales-team
 attributes:
-- id: aw2019.sales.country_region_currency.country_region_code
+- id: sqlserver.aw2019.sales.country_region_currency.country_region_code
   logical:
     name: Country Region Code
   description: ISO code for countries and regions. Foreign key to CountryRegion.CountryRegionCode.
@@ -19,7 +19,7 @@ attributes:
     type: nvarchar(3)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.country_region_currency.currency_code
+- id: sqlserver.aw2019.sales.country_region_currency.currency_code
   logical:
     name: Currency Code
   description: ISO standard currency code. Foreign key to Currency.CurrencyCode.
@@ -28,7 +28,7 @@ attributes:
     type: nchar(3)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.country_region_currency.modified_date
+- id: sqlserver.aw2019.sales.country_region_currency.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -48,14 +48,14 @@ indexes:
   - CurrencyCode
   unique: false
 relationships:
-- id: aw2019.rel.country_region_currency__country_region
-  to: aw2019.person.country_region
+- id: sqlserver.aw2019.rel.country_region_currency__country_region
+  to: sqlserver.aw2019.person.country_region
   columns:
     CountryRegionCode: CountryRegionCode
   cardinality: many-to-one
   identifying: true
-- id: aw2019.rel.country_region_currency__currency
-  to: aw2019.sales.currency
+- id: sqlserver.aw2019.rel.country_region_currency__currency
+  to: sqlserver.aw2019.sales.currency
   columns:
     CurrencyCode: CurrencyCode
   cardinality: many-to-one

@@ -1,4 +1,4 @@
-id: aw2019.sales.sales_person_quota_history
+id: sqlserver.aw2019.sales.sales_person_quota_history
 kind: table
 logical:
   name: Sales Person Quota History
@@ -10,7 +10,7 @@ physical:
   name: SalesPersonQuotaHistory
 owner: sales-team
 attributes:
-- id: aw2019.sales.sales_person_quota_history.business_entity_id
+- id: sqlserver.aw2019.sales.sales_person_quota_history.business_entity_id
   logical:
     name: Business Entity Identifier
   description: Sales person identification number. Foreign key to SalesPerson.BusinessEntityID.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_person_quota_history.quota_date
+- id: sqlserver.aw2019.sales.sales_person_quota_history.quota_date
   logical:
     name: Quota Date
   description: Sales quota date.
@@ -28,7 +28,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_person_quota_history.sales_quota
+- id: sqlserver.aw2019.sales.sales_person_quota_history.sales_quota
   logical:
     name: Sales Quota
   description: Sales quota amount.
@@ -37,7 +37,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_person_quota_history.rowguid
+- id: sqlserver.aw2019.sales.sales_person_quota_history.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -47,7 +47,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_person_quota_history.modified_date
+- id: sqlserver.aw2019.sales.sales_person_quota_history.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -67,8 +67,8 @@ indexes:
   - rowguid
   unique: true
 relationships:
-- id: aw2019.rel.sales_person_quota_history__sales_person
-  to: aw2019.sales.sales_person
+- id: sqlserver.aw2019.rel.sales_person_quota_history__sales_person
+  to: sqlserver.aw2019.sales.sales_person
   columns:
     BusinessEntityID: BusinessEntityID
   cardinality: many-to-one

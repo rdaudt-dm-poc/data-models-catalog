@@ -1,4 +1,4 @@
-id: aw2019.production.product_photo
+id: sqlserver.aw2019.production.product_photo
 kind: table
 logical:
   name: Product Photo
@@ -10,7 +10,7 @@ physical:
   name: ProductPhoto
 owner: production-team
 attributes:
-- id: aw2019.production.product_photo.product_photo_id
+- id: sqlserver.aw2019.production.product_photo.product_photo_id
   logical:
     name: Product Photo Identifier
   description: Primary key for ProductPhoto records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_photo.thumb_nail_photo
+- id: sqlserver.aw2019.production.product_photo.thumb_nail_photo
   logical:
     name: Thumb Nail Photo
   description: Small image of the product.
@@ -28,7 +28,7 @@ attributes:
     type: varbinary(max)
     nullable: true
   classification: unclassified
-- id: aw2019.production.product_photo.thumbnail_photo_file_name
+- id: sqlserver.aw2019.production.product_photo.thumbnail_photo_file_name
   logical:
     name: Thumbnail Photo File Name
   description: Small image file name.
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.production.product_photo.large_photo
+- id: sqlserver.aw2019.production.product_photo.large_photo
   logical:
     name: Large Photo
   description: Large image of the product.
@@ -46,7 +46,7 @@ attributes:
     type: varbinary(max)
     nullable: true
   classification: unclassified
-- id: aw2019.production.product_photo.large_photo_file_name
+- id: sqlserver.aw2019.production.product_photo.large_photo_file_name
   logical:
     name: Large Photo File Name
   description: Large image file name.
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.production.product_photo.modified_date
+- id: sqlserver.aw2019.production.product_photo.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

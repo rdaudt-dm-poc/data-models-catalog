@@ -1,4 +1,4 @@
-id: aw2019.sales.sales_tax_rate
+id: sqlserver.aw2019.sales.sales_tax_rate
 kind: table
 logical:
   name: Sales Tax Rate
@@ -10,7 +10,7 @@ physical:
   name: SalesTaxRate
 owner: sales-team
 attributes:
-- id: aw2019.sales.sales_tax_rate.sales_tax_rate_id
+- id: sqlserver.aw2019.sales.sales_tax_rate.sales_tax_rate_id
   logical:
     name: Sales Tax Rate Identifier
   description: Primary key for SalesTaxRate records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_tax_rate.state_province_id
+- id: sqlserver.aw2019.sales.sales_tax_rate.state_province_id
   logical:
     name: State Province Identifier
   description: State, province, or country/region the sales tax applies to.
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_tax_rate.tax_type
+- id: sqlserver.aw2019.sales.sales_tax_rate.tax_type
   logical:
     name: Tax Type
   description: 1 = Tax applied to retail transactions, 2 = Tax applied to wholesale transactions, 3 =
@@ -38,7 +38,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_tax_rate.tax_rate
+- id: sqlserver.aw2019.sales.sales_tax_rate.tax_rate
   logical:
     name: Tax Rate
   description: Tax rate amount.
@@ -47,7 +47,7 @@ attributes:
     type: smallmoney
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_tax_rate.name
+- id: sqlserver.aw2019.sales.sales_tax_rate.name
   logical:
     name: Name
   description: Tax rate description.
@@ -56,7 +56,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_tax_rate.rowguid
+- id: sqlserver.aw2019.sales.sales_tax_rate.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -66,7 +66,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_tax_rate.modified_date
+- id: sqlserver.aw2019.sales.sales_tax_rate.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -90,8 +90,8 @@ indexes:
   - TaxType
   unique: true
 relationships:
-- id: aw2019.rel.sales_tax_rate__state_province
-  to: aw2019.person.state_province
+- id: sqlserver.aw2019.rel.sales_tax_rate__state_province
+  to: sqlserver.aw2019.person.state_province
   columns:
     StateProvinceID: StateProvinceID
   cardinality: many-to-one

@@ -1,4 +1,4 @@
-id: awdw2019.dbo.fact_product_inventory
+id: sqlserver.awdw2019.dbo.fact_product_inventory
 kind: table
 logical:
   name: Fact Product Inventory
@@ -10,7 +10,7 @@ physical:
   name: FactProductInventory
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.fact_product_inventory.product_key
+- id: sqlserver.awdw2019.dbo.fact_product_inventory.product_key
   logical:
     name: Product Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_product_inventory.date_key
+- id: sqlserver.awdw2019.dbo.fact_product_inventory.date_key
   logical:
     name: Date Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_product_inventory.movement_date
+- id: sqlserver.awdw2019.dbo.fact_product_inventory.movement_date
   logical:
     name: Movement Date
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: date
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_product_inventory.unit_cost
+- id: sqlserver.awdw2019.dbo.fact_product_inventory.unit_cost
   logical:
     name: Unit Cost
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_product_inventory.units_in
+- id: sqlserver.awdw2019.dbo.fact_product_inventory.units_in
   logical:
     name: Units In
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_product_inventory.units_out
+- id: sqlserver.awdw2019.dbo.fact_product_inventory.units_out
   logical:
     name: Units Out
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_product_inventory.units_balance
+- id: sqlserver.awdw2019.dbo.fact_product_inventory.units_balance
   logical:
     name: Units Balance
   description: ''
@@ -80,14 +80,14 @@ keys:
   unique: []
 indexes: []
 relationships:
-- id: awdw2019.rel.fact_product_inventory__dim_date
-  to: awdw2019.dbo.dim_date
+- id: sqlserver.awdw2019.rel.fact_product_inventory__dim_date
+  to: sqlserver.awdw2019.dbo.dim_date
   columns:
     DateKey: DateKey
   cardinality: many-to-one
   identifying: true
-- id: awdw2019.rel.fact_product_inventory__dim_product
-  to: awdw2019.dbo.dim_product
+- id: sqlserver.awdw2019.rel.fact_product_inventory__dim_product
+  to: sqlserver.awdw2019.dbo.dim_product
   columns:
     ProductKey: ProductKey
   cardinality: many-to-one

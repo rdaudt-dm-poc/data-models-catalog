@@ -1,4 +1,4 @@
-id: aw2019.sales.sales_territory
+id: sqlserver.aw2019.sales.sales_territory
 kind: table
 logical:
   name: Sales Territory
@@ -10,7 +10,7 @@ physical:
   name: SalesTerritory
 owner: sales-team
 attributes:
-- id: aw2019.sales.sales_territory.territory_id
+- id: sqlserver.aw2019.sales.sales_territory.territory_id
   logical:
     name: Territory Identifier
   description: Primary key for SalesTerritory records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_territory.name
+- id: sqlserver.aw2019.sales.sales_territory.name
   logical:
     name: Name
   description: Sales territory description
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_territory.country_region_code
+- id: sqlserver.aw2019.sales.sales_territory.country_region_code
   logical:
     name: Country Region Code
   description: ISO standard country or region code. Foreign key to CountryRegion.CountryRegionCode.
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(3)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_territory.group
+- id: sqlserver.aw2019.sales.sales_territory.group
   logical:
     name: Group
   description: Geographic area to which the sales territory belong.
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_territory.sales_ytd
+- id: sqlserver.aw2019.sales.sales_territory.sales_ytd
   logical:
     name: Sales YTD
   description: Sales in the territory year to date.
@@ -55,7 +55,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_territory.sales_last_year
+- id: sqlserver.aw2019.sales.sales_territory.sales_last_year
   logical:
     name: Sales Last Year
   description: Sales in the territory the previous year.
@@ -64,7 +64,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_territory.cost_ytd
+- id: sqlserver.aw2019.sales.sales_territory.cost_ytd
   logical:
     name: Cost YTD
   description: Business costs in the territory year to date.
@@ -73,7 +73,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_territory.cost_last_year
+- id: sqlserver.aw2019.sales.sales_territory.cost_last_year
   logical:
     name: Cost Last Year
   description: Business costs in the territory the previous year.
@@ -82,7 +82,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_territory.rowguid
+- id: sqlserver.aw2019.sales.sales_territory.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -92,7 +92,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_territory.modified_date
+- id: sqlserver.aw2019.sales.sales_territory.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -115,8 +115,8 @@ indexes:
   - rowguid
   unique: true
 relationships:
-- id: aw2019.rel.sales_territory__country_region
-  to: aw2019.person.country_region
+- id: sqlserver.aw2019.rel.sales_territory__country_region
+  to: sqlserver.aw2019.person.country_region
   columns:
     CountryRegionCode: CountryRegionCode
   cardinality: many-to-one

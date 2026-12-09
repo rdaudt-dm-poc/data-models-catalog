@@ -1,4 +1,4 @@
-id: aw2019.sales.sales_order_header
+id: sqlserver.aw2019.sales.sales_order_header
 kind: table
 logical:
   name: Sales Order
@@ -10,7 +10,7 @@ physical:
   name: SalesOrderHeader
 owner: sales-team
 attributes:
-- id: aw2019.sales.sales_order_header.sales_order_id
+- id: sqlserver.aw2019.sales.sales_order_header.sales_order_id
   logical:
     name: Sales Order Identifier
   description: Primary key.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header.revision_number
+- id: sqlserver.aw2019.sales.sales_order_header.revision_number
   logical:
     name: Revision Number
   description: Incremental number to track changes to the sales order over time.
@@ -28,7 +28,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header.order_date
+- id: sqlserver.aw2019.sales.sales_order_header.order_date
   logical:
     name: Order Date
   description: Dates the sales order was created.
@@ -37,7 +37,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header.due_date
+- id: sqlserver.aw2019.sales.sales_order_header.due_date
   logical:
     name: Due Date
   description: Date the order is due to the customer.
@@ -46,7 +46,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header.ship_date
+- id: sqlserver.aw2019.sales.sales_order_header.ship_date
   logical:
     name: Ship Date
   description: Date the order was shipped to the customer.
@@ -55,7 +55,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: aw2019.sales.sales_order_header.status
+- id: sqlserver.aw2019.sales.sales_order_header.status
   logical:
     name: Status
   description: Order current status. 1 = In process; 2 = Approved; 3 = Backordered; 4 = Rejected; 5 =
@@ -65,7 +65,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header.online_order_flag
+- id: sqlserver.aw2019.sales.sales_order_header.online_order_flag
   logical:
     name: Online Order Flag
   description: 0 = Order placed by sales person. 1 = Order placed online by customer.
@@ -74,7 +74,7 @@ attributes:
     type: bit
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header.sales_order_number
+- id: sqlserver.aw2019.sales.sales_order_header.sales_order_number
   logical:
     name: Sales Order Number
   description: Unique sales order identification number.
@@ -83,7 +83,7 @@ attributes:
     type: nvarchar(25)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header.purchase_order_number
+- id: sqlserver.aw2019.sales.sales_order_header.purchase_order_number
   logical:
     name: Purchase Order Number
   description: Customer purchase order number reference.
@@ -92,7 +92,7 @@ attributes:
     type: nvarchar(25)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.sales_order_header.account_number
+- id: sqlserver.aw2019.sales.sales_order_header.account_number
   logical:
     name: Account Number
   description: Financial accounting number reference.
@@ -101,7 +101,7 @@ attributes:
     type: nvarchar(15)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.sales_order_header.customer_id
+- id: sqlserver.aw2019.sales.sales_order_header.customer_id
   logical:
     name: Customer Identifier
   description: Customer identification number. Foreign key to Customer.BusinessEntityID.
@@ -110,7 +110,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header.sales_person_id
+- id: sqlserver.aw2019.sales.sales_order_header.sales_person_id
   logical:
     name: Sales Person Identifier
   description: Sales person who created the sales order. Foreign key to SalesPerson.BusinessEntityID.
@@ -119,7 +119,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.sales.sales_order_header.territory_id
+- id: sqlserver.aw2019.sales.sales_order_header.territory_id
   logical:
     name: Territory Identifier
   description: Territory in which the sale was made. Foreign key to SalesTerritory.SalesTerritoryID.
@@ -128,7 +128,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.sales.sales_order_header.bill_to_address_id
+- id: sqlserver.aw2019.sales.sales_order_header.bill_to_address_id
   logical:
     name: Bill To Address Identifier
   description: Customer billing address. Foreign key to Address.AddressID.
@@ -137,7 +137,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header.ship_to_address_id
+- id: sqlserver.aw2019.sales.sales_order_header.ship_to_address_id
   logical:
     name: Ship To Address Identifier
   description: Customer shipping address. Foreign key to Address.AddressID.
@@ -146,7 +146,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header.ship_method_id
+- id: sqlserver.aw2019.sales.sales_order_header.ship_method_id
   logical:
     name: Ship Method Identifier
   description: Shipping method. Foreign key to ShipMethod.ShipMethodID.
@@ -155,7 +155,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header.credit_card_id
+- id: sqlserver.aw2019.sales.sales_order_header.credit_card_id
   logical:
     name: Credit Card Identifier
   description: Credit card identification number. Foreign key to CreditCard.CreditCardID.
@@ -164,7 +164,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.sales.sales_order_header.credit_card_approval_code
+- id: sqlserver.aw2019.sales.sales_order_header.credit_card_approval_code
   logical:
     name: Credit Card Approval Code
   description: Approval code provided by the credit card company.
@@ -173,7 +173,7 @@ attributes:
     type: varchar(15)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.sales_order_header.currency_rate_id
+- id: sqlserver.aw2019.sales.sales_order_header.currency_rate_id
   logical:
     name: Currency Rate Identifier
   description: Currency exchange rate used. Foreign key to CurrencyRate.CurrencyRateID.
@@ -182,7 +182,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.sales.sales_order_header.sub_total
+- id: sqlserver.aw2019.sales.sales_order_header.sub_total
   logical:
     name: Sub Total
   description: Sales subtotal. Computed as SUM(SalesOrderDetail.LineTotal)for the appropriate SalesOrderID.
@@ -191,7 +191,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header.tax_amt
+- id: sqlserver.aw2019.sales.sales_order_header.tax_amt
   logical:
     name: Tax Amt
   description: Tax amount.
@@ -200,7 +200,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header.freight
+- id: sqlserver.aw2019.sales.sales_order_header.freight
   logical:
     name: Freight
   description: Shipping cost.
@@ -209,7 +209,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header.total_due
+- id: sqlserver.aw2019.sales.sales_order_header.total_due
   logical:
     name: Total Due
   description: Total due from customer. Computed as Subtotal + TaxAmt + Freight.
@@ -218,7 +218,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header.comment
+- id: sqlserver.aw2019.sales.sales_order_header.comment
   logical:
     name: Comment
   description: Sales representative comments.
@@ -227,7 +227,7 @@ attributes:
     type: nvarchar(128)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.sales_order_header.promotion_code
+- id: sqlserver.aw2019.sales.sales_order_header.promotion_code
   logical:
     name: Promotion Code
   description: Promotion code the customer entered when placing the order, exactly as entered. Empty
@@ -237,7 +237,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.sales_order_header.rowguid
+- id: sqlserver.aw2019.sales.sales_order_header.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -247,7 +247,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header.modified_date
+- id: sqlserver.aw2019.sales.sales_order_header.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -278,50 +278,50 @@ indexes:
   - SalesPersonID
   unique: false
 relationships:
-- id: aw2019.rel.sales_order_header__address__bill_to_address_id
-  to: aw2019.person.address
+- id: sqlserver.aw2019.rel.sales_order_header__address__bill_to_address_id
+  to: sqlserver.aw2019.person.address
   columns:
     BillToAddressID: AddressID
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.sales_order_header__address__ship_to_address_id
-  to: aw2019.person.address
+- id: sqlserver.aw2019.rel.sales_order_header__address__ship_to_address_id
+  to: sqlserver.aw2019.person.address
   columns:
     ShipToAddressID: AddressID
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.sales_order_header__credit_card
-  to: aw2019.sales.credit_card
+- id: sqlserver.aw2019.rel.sales_order_header__credit_card
+  to: sqlserver.aw2019.sales.credit_card
   columns:
     CreditCardID: CreditCardID
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.sales_order_header__currency_rate
-  to: aw2019.sales.currency_rate
+- id: sqlserver.aw2019.rel.sales_order_header__currency_rate
+  to: sqlserver.aw2019.sales.currency_rate
   columns:
     CurrencyRateID: CurrencyRateID
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.sales_order_header__customer
-  to: aw2019.sales.customer
+- id: sqlserver.aw2019.rel.sales_order_header__customer
+  to: sqlserver.aw2019.sales.customer
   columns:
     CustomerID: CustomerID
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.sales_order_header__sales_person
-  to: aw2019.sales.sales_person
+- id: sqlserver.aw2019.rel.sales_order_header__sales_person
+  to: sqlserver.aw2019.sales.sales_person
   columns:
     SalesPersonID: BusinessEntityID
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.sales_order_header__sales_territory
-  to: aw2019.sales.sales_territory
+- id: sqlserver.aw2019.rel.sales_order_header__sales_territory
+  to: sqlserver.aw2019.sales.sales_territory
   columns:
     TerritoryID: TerritoryID
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.sales_order_header__ship_method
-  to: aw2019.purchasing.ship_method
+- id: sqlserver.aw2019.rel.sales_order_header__ship_method
+  to: sqlserver.aw2019.purchasing.ship_method
   columns:
     ShipMethodID: ShipMethodID
   cardinality: many-to-one

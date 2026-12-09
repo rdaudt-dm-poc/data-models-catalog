@@ -1,4 +1,4 @@
-id: awdw2019.dbo.fact_call_center
+id: sqlserver.awdw2019.dbo.fact_call_center
 kind: table
 logical:
   name: Fact Call Center
@@ -10,7 +10,7 @@ physical:
   name: FactCallCenter
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.fact_call_center.fact_call_center_id
+- id: sqlserver.awdw2019.dbo.fact_call_center.fact_call_center_id
   logical:
     name: Fact Call Center Identifier
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_call_center.date_key
+- id: sqlserver.awdw2019.dbo.fact_call_center.date_key
   logical:
     name: Date Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_call_center.wage_type
+- id: sqlserver.awdw2019.dbo.fact_call_center.wage_type
   logical:
     name: Wage Type
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(15)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_call_center.shift
+- id: sqlserver.awdw2019.dbo.fact_call_center.shift
   logical:
     name: Shift
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(20)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_call_center.level_one_operators
+- id: sqlserver.awdw2019.dbo.fact_call_center.level_one_operators
   logical:
     name: Level One Operators
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_call_center.level_two_operators
+- id: sqlserver.awdw2019.dbo.fact_call_center.level_two_operators
   logical:
     name: Level Two Operators
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_call_center.total_operators
+- id: sqlserver.awdw2019.dbo.fact_call_center.total_operators
   logical:
     name: Total Operators
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_call_center.calls
+- id: sqlserver.awdw2019.dbo.fact_call_center.calls
   logical:
     name: Calls
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_call_center.automatic_responses
+- id: sqlserver.awdw2019.dbo.fact_call_center.automatic_responses
   logical:
     name: Automatic Responses
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_call_center.orders
+- id: sqlserver.awdw2019.dbo.fact_call_center.orders
   logical:
     name: Orders
   description: ''
@@ -100,7 +100,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_call_center.issues_raised
+- id: sqlserver.awdw2019.dbo.fact_call_center.issues_raised
   logical:
     name: Issues Raised
   description: ''
@@ -109,7 +109,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_call_center.average_time_per_issue
+- id: sqlserver.awdw2019.dbo.fact_call_center.average_time_per_issue
   logical:
     name: Average Time Per Issue
   description: ''
@@ -118,7 +118,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_call_center.service_grade
+- id: sqlserver.awdw2019.dbo.fact_call_center.service_grade
   logical:
     name: Service Grade
   description: ''
@@ -127,7 +127,7 @@ attributes:
     type: float
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_call_center.date
+- id: sqlserver.awdw2019.dbo.fact_call_center.date
   logical:
     name: Date
   description: ''
@@ -144,8 +144,8 @@ keys:
     - Shift
 indexes: []
 relationships:
-- id: awdw2019.rel.fact_call_center__dim_date
-  to: awdw2019.dbo.dim_date
+- id: sqlserver.awdw2019.rel.fact_call_center__dim_date
+  to: sqlserver.awdw2019.dbo.dim_date
   columns:
     DateKey: DateKey
   cardinality: many-to-one

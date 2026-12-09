@@ -1,4 +1,4 @@
-id: aw2019.production.location
+id: sqlserver.aw2019.production.location
 kind: table
 logical:
   name: Location
@@ -10,7 +10,7 @@ physical:
   name: Location
 owner: production-team
 attributes:
-- id: aw2019.production.location.location_id
+- id: sqlserver.aw2019.production.location.location_id
   logical:
     name: Location Identifier
   description: Primary key for Location records.
@@ -19,7 +19,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: aw2019.production.location.name
+- id: sqlserver.aw2019.production.location.name
   logical:
     name: Name
   description: Location description.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.production.location.cost_rate
+- id: sqlserver.aw2019.production.location.cost_rate
   logical:
     name: Cost Rate
   description: Standard hourly cost of the manufacturing location.
@@ -37,7 +37,7 @@ attributes:
     type: smallmoney
     nullable: false
   classification: unclassified
-- id: aw2019.production.location.availability
+- id: sqlserver.aw2019.production.location.availability
   logical:
     name: Availability
   description: Work capacity (in hours) of the manufacturing location.
@@ -46,7 +46,7 @@ attributes:
     type: decimal(8,2)
     nullable: false
   classification: unclassified
-- id: aw2019.production.location.modified_date
+- id: sqlserver.aw2019.production.location.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

@@ -1,4 +1,4 @@
-id: awdw2019.dbo.fact_sales_quota
+id: sqlserver.awdw2019.dbo.fact_sales_quota
 kind: table
 logical:
   name: Fact Sales Quota
@@ -10,7 +10,7 @@ physical:
   name: FactSalesQuota
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.fact_sales_quota.sales_quota_key
+- id: sqlserver.awdw2019.dbo.fact_sales_quota.sales_quota_key
   logical:
     name: Sales Quota Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_sales_quota.employee_key
+- id: sqlserver.awdw2019.dbo.fact_sales_quota.employee_key
   logical:
     name: Employee Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_sales_quota.date_key
+- id: sqlserver.awdw2019.dbo.fact_sales_quota.date_key
   logical:
     name: Date Key
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_sales_quota.calendar_year
+- id: sqlserver.awdw2019.dbo.fact_sales_quota.calendar_year
   logical:
     name: Calendar Year
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_sales_quota.calendar_quarter
+- id: sqlserver.awdw2019.dbo.fact_sales_quota.calendar_quarter
   logical:
     name: Calendar Quarter
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_sales_quota.sales_amount_quota
+- id: sqlserver.awdw2019.dbo.fact_sales_quota.sales_amount_quota
   logical:
     name: Sales Amount Quota
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_sales_quota.date
+- id: sqlserver.awdw2019.dbo.fact_sales_quota.date
   logical:
     name: Date
   description: ''
@@ -79,14 +79,14 @@ keys:
   unique: []
 indexes: []
 relationships:
-- id: awdw2019.rel.fact_sales_quota__dim_date
-  to: awdw2019.dbo.dim_date
+- id: sqlserver.awdw2019.rel.fact_sales_quota__dim_date
+  to: sqlserver.awdw2019.dbo.dim_date
   columns:
     DateKey: DateKey
   cardinality: many-to-one
   identifying: false
-- id: awdw2019.rel.fact_sales_quota__dim_employee
-  to: awdw2019.dbo.dim_employee
+- id: sqlserver.awdw2019.rel.fact_sales_quota__dim_employee
+  to: sqlserver.awdw2019.dbo.dim_employee
   columns:
     EmployeeKey: EmployeeKey
   cardinality: many-to-one

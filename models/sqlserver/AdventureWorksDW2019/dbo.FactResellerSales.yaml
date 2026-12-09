@@ -1,4 +1,4 @@
-id: awdw2019.dbo.fact_reseller_sales
+id: sqlserver.awdw2019.dbo.fact_reseller_sales
 kind: table
 logical:
   name: Fact Reseller Sales
@@ -10,7 +10,7 @@ physical:
   name: FactResellerSales
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.fact_reseller_sales.product_key
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.product_key
   logical:
     name: Product Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.order_date_key
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.order_date_key
   logical:
     name: Order Date Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.due_date_key
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.due_date_key
   logical:
     name: Due Date Key
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.ship_date_key
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.ship_date_key
   logical:
     name: Ship Date Key
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.reseller_key
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.reseller_key
   logical:
     name: Reseller Key
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.employee_key
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.employee_key
   logical:
     name: Employee Key
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.promotion_key
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.promotion_key
   logical:
     name: Promotion Key
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.currency_key
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.currency_key
   logical:
     name: Currency Key
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.sales_territory_key
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.sales_territory_key
   logical:
     name: Sales Territory Key
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.sales_order_number
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.sales_order_number
   logical:
     name: Sales Order Number
   description: ''
@@ -100,7 +100,7 @@ attributes:
     type: nvarchar(20)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.sales_order_line_number
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.sales_order_line_number
   logical:
     name: Sales Order Line Number
   description: ''
@@ -109,7 +109,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.revision_number
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.revision_number
   logical:
     name: Revision Number
   description: ''
@@ -118,7 +118,7 @@ attributes:
     type: tinyint
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.order_quantity
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.order_quantity
   logical:
     name: Order Quantity
   description: ''
@@ -127,7 +127,7 @@ attributes:
     type: smallint
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.unit_price
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.unit_price
   logical:
     name: Unit Price
   description: ''
@@ -136,7 +136,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.extended_amount
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.extended_amount
   logical:
     name: Extended Amount
   description: ''
@@ -145,7 +145,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.unit_price_discount_pct
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.unit_price_discount_pct
   logical:
     name: Unit Price Discount Pct
   description: ''
@@ -154,7 +154,7 @@ attributes:
     type: float
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.discount_amount
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.discount_amount
   logical:
     name: Discount Amount
   description: ''
@@ -163,7 +163,7 @@ attributes:
     type: float
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.product_standard_cost
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.product_standard_cost
   logical:
     name: Product Standard Cost
   description: ''
@@ -172,7 +172,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.total_product_cost
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.total_product_cost
   logical:
     name: Total Product Cost
   description: ''
@@ -181,7 +181,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.sales_amount
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.sales_amount
   logical:
     name: Sales Amount
   description: ''
@@ -190,7 +190,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.tax_amt
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.tax_amt
   logical:
     name: Tax Amt
   description: ''
@@ -199,7 +199,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.freight
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.freight
   logical:
     name: Freight
   description: ''
@@ -208,7 +208,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.carrier_tracking_number
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.carrier_tracking_number
   logical:
     name: Carrier Tracking Number
   description: ''
@@ -217,7 +217,7 @@ attributes:
     type: nvarchar(25)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.customer_po_number
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.customer_po_number
   logical:
     name: Customer PO Number
   description: ''
@@ -226,7 +226,7 @@ attributes:
     type: nvarchar(25)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.order_date
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.order_date
   logical:
     name: Order Date
   description: ''
@@ -235,7 +235,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.due_date
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.due_date
   logical:
     name: Due Date
   description: ''
@@ -244,7 +244,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.fact_reseller_sales.ship_date
+- id: sqlserver.awdw2019.dbo.fact_reseller_sales.ship_date
   logical:
     name: Ship Date
   description: ''
@@ -260,56 +260,56 @@ keys:
   unique: []
 indexes: []
 relationships:
-- id: awdw2019.rel.fact_reseller_sales__dim_currency
-  to: awdw2019.dbo.dim_currency
+- id: sqlserver.awdw2019.rel.fact_reseller_sales__dim_currency
+  to: sqlserver.awdw2019.dbo.dim_currency
   columns:
     CurrencyKey: CurrencyKey
   cardinality: many-to-one
   identifying: false
-- id: awdw2019.rel.fact_reseller_sales__dim_date__due_date_key
-  to: awdw2019.dbo.dim_date
+- id: sqlserver.awdw2019.rel.fact_reseller_sales__dim_date__due_date_key
+  to: sqlserver.awdw2019.dbo.dim_date
   columns:
     DueDateKey: DateKey
   cardinality: many-to-one
   identifying: false
-- id: awdw2019.rel.fact_reseller_sales__dim_date__order_date_key
-  to: awdw2019.dbo.dim_date
+- id: sqlserver.awdw2019.rel.fact_reseller_sales__dim_date__order_date_key
+  to: sqlserver.awdw2019.dbo.dim_date
   columns:
     OrderDateKey: DateKey
   cardinality: many-to-one
   identifying: false
-- id: awdw2019.rel.fact_reseller_sales__dim_date__ship_date_key
-  to: awdw2019.dbo.dim_date
+- id: sqlserver.awdw2019.rel.fact_reseller_sales__dim_date__ship_date_key
+  to: sqlserver.awdw2019.dbo.dim_date
   columns:
     ShipDateKey: DateKey
   cardinality: many-to-one
   identifying: false
-- id: awdw2019.rel.fact_reseller_sales__dim_employee
-  to: awdw2019.dbo.dim_employee
+- id: sqlserver.awdw2019.rel.fact_reseller_sales__dim_employee
+  to: sqlserver.awdw2019.dbo.dim_employee
   columns:
     EmployeeKey: EmployeeKey
   cardinality: many-to-one
   identifying: false
-- id: awdw2019.rel.fact_reseller_sales__dim_product
-  to: awdw2019.dbo.dim_product
+- id: sqlserver.awdw2019.rel.fact_reseller_sales__dim_product
+  to: sqlserver.awdw2019.dbo.dim_product
   columns:
     ProductKey: ProductKey
   cardinality: many-to-one
   identifying: false
-- id: awdw2019.rel.fact_reseller_sales__dim_promotion
-  to: awdw2019.dbo.dim_promotion
+- id: sqlserver.awdw2019.rel.fact_reseller_sales__dim_promotion
+  to: sqlserver.awdw2019.dbo.dim_promotion
   columns:
     PromotionKey: PromotionKey
   cardinality: many-to-one
   identifying: false
-- id: awdw2019.rel.fact_reseller_sales__dim_reseller
-  to: awdw2019.dbo.dim_reseller
+- id: sqlserver.awdw2019.rel.fact_reseller_sales__dim_reseller
+  to: sqlserver.awdw2019.dbo.dim_reseller
   columns:
     ResellerKey: ResellerKey
   cardinality: many-to-one
   identifying: false
-- id: awdw2019.rel.fact_reseller_sales__dim_sales_territory
-  to: awdw2019.dbo.dim_sales_territory
+- id: sqlserver.awdw2019.rel.fact_reseller_sales__dim_sales_territory
+  to: sqlserver.awdw2019.dbo.dim_sales_territory
   columns:
     SalesTerritoryKey: SalesTerritoryKey
   cardinality: many-to-one

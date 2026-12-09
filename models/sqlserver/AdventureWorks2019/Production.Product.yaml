@@ -1,4 +1,4 @@
-id: aw2019.production.product
+id: sqlserver.aw2019.production.product
 kind: table
 logical:
   name: Product
@@ -10,7 +10,7 @@ physical:
   name: Product
 owner: production-team
 attributes:
-- id: aw2019.production.product.product_id
+- id: sqlserver.aw2019.production.product.product_id
   logical:
     name: Product Identifier
   description: Primary key for Product records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product.name
+- id: sqlserver.aw2019.production.product.name
   logical:
     name: Name
   description: Name of the product.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.production.product.product_number
+- id: sqlserver.aw2019.production.product.product_number
   logical:
     name: Product Number
   description: Unique product identification number.
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(25)
     nullable: false
   classification: unclassified
-- id: aw2019.production.product.make_flag
+- id: sqlserver.aw2019.production.product.make_flag
   logical:
     name: Make Flag
   description: 0 = Product is purchased, 1 = Product is manufactured in-house.
@@ -46,7 +46,7 @@ attributes:
     type: bit
     nullable: false
   classification: unclassified
-- id: aw2019.production.product.finished_goods_flag
+- id: sqlserver.aw2019.production.product.finished_goods_flag
   logical:
     name: Finished Goods Flag
   description: 0 = Product is not a salable item. 1 = Product is salable.
@@ -55,7 +55,7 @@ attributes:
     type: bit
     nullable: false
   classification: unclassified
-- id: aw2019.production.product.color
+- id: sqlserver.aw2019.production.product.color
   logical:
     name: Color
   description: Product color.
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(15)
     nullable: true
   classification: unclassified
-- id: aw2019.production.product.safety_stock_level
+- id: sqlserver.aw2019.production.product.safety_stock_level
   logical:
     name: Safety Stock Level
   description: Minimum inventory quantity.
@@ -73,7 +73,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: aw2019.production.product.reorder_point
+- id: sqlserver.aw2019.production.product.reorder_point
   logical:
     name: Reorder Point
   description: Inventory level that triggers a purchase order or work order.
@@ -82,7 +82,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: aw2019.production.product.standard_cost
+- id: sqlserver.aw2019.production.product.standard_cost
   logical:
     name: Standard Cost
   description: Standard cost of the product.
@@ -91,7 +91,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.production.product.list_price
+- id: sqlserver.aw2019.production.product.list_price
   logical:
     name: List Price
   description: Selling price.
@@ -100,7 +100,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.production.product.size
+- id: sqlserver.aw2019.production.product.size
   logical:
     name: Size
   description: Product size.
@@ -109,7 +109,7 @@ attributes:
     type: nvarchar(5)
     nullable: true
   classification: unclassified
-- id: aw2019.production.product.size_unit_measure_code
+- id: sqlserver.aw2019.production.product.size_unit_measure_code
   logical:
     name: Size Unit Measure Code
   description: Unit of measure for Size column.
@@ -118,7 +118,7 @@ attributes:
     type: nchar(3)
     nullable: true
   classification: unclassified
-- id: aw2019.production.product.weight_unit_measure_code
+- id: sqlserver.aw2019.production.product.weight_unit_measure_code
   logical:
     name: Weight Unit Measure Code
   description: Unit of measure for Weight column.
@@ -127,7 +127,7 @@ attributes:
     type: nchar(3)
     nullable: true
   classification: unclassified
-- id: aw2019.production.product.weight
+- id: sqlserver.aw2019.production.product.weight
   logical:
     name: Weight
   description: Product weight.
@@ -136,7 +136,7 @@ attributes:
     type: decimal(8,2)
     nullable: true
   classification: unclassified
-- id: aw2019.production.product.days_to_manufacture
+- id: sqlserver.aw2019.production.product.days_to_manufacture
   logical:
     name: Days To Manufacture
   description: Number of days required to manufacture the product.
@@ -145,7 +145,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product.product_line
+- id: sqlserver.aw2019.production.product.product_line
   logical:
     name: Product Line
   description: R = Road, M = Mountain, T = Touring, S = Standard
@@ -154,7 +154,7 @@ attributes:
     type: nchar(2)
     nullable: true
   classification: unclassified
-- id: aw2019.production.product.class
+- id: sqlserver.aw2019.production.product.class
   logical:
     name: Class
   description: H = High, M = Medium, L = Low
@@ -163,7 +163,7 @@ attributes:
     type: nchar(2)
     nullable: true
   classification: unclassified
-- id: aw2019.production.product.style
+- id: sqlserver.aw2019.production.product.style
   logical:
     name: Style
   description: W = Womens, M = Mens, U = Universal
@@ -172,7 +172,7 @@ attributes:
     type: nchar(2)
     nullable: true
   classification: unclassified
-- id: aw2019.production.product.product_subcategory_id
+- id: sqlserver.aw2019.production.product.product_subcategory_id
   logical:
     name: Product Subcategory Identifier
   description: Product is a member of this product subcategory. Foreign key to ProductSubCategory.ProductSubCategoryID.
@@ -181,7 +181,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.production.product.product_model_id
+- id: sqlserver.aw2019.production.product.product_model_id
   logical:
     name: Product Model Identifier
   description: Product is a member of this product model. Foreign key to ProductModel.ProductModelID.
@@ -190,7 +190,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.production.product.sell_start_date
+- id: sqlserver.aw2019.production.product.sell_start_date
   logical:
     name: Sell Start Date
   description: Date the product was available for sale.
@@ -199,7 +199,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.production.product.sell_end_date
+- id: sqlserver.aw2019.production.product.sell_end_date
   logical:
     name: Sell End Date
   description: Date the product was no longer available for sale.
@@ -208,7 +208,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: aw2019.production.product.discontinued_date
+- id: sqlserver.aw2019.production.product.discontinued_date
   logical:
     name: Discontinued Date
   description: Date the product was discontinued.
@@ -217,7 +217,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: aw2019.production.product.rowguid
+- id: sqlserver.aw2019.production.product.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -227,7 +227,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.production.product.modified_date
+- id: sqlserver.aw2019.production.product.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -254,26 +254,26 @@ indexes:
   - rowguid
   unique: true
 relationships:
-- id: aw2019.rel.product__product_model
-  to: aw2019.production.product_model
+- id: sqlserver.aw2019.rel.product__product_model
+  to: sqlserver.aw2019.production.product_model
   columns:
     ProductModelID: ProductModelID
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.product__product_subcategory
-  to: aw2019.production.product_subcategory
+- id: sqlserver.aw2019.rel.product__product_subcategory
+  to: sqlserver.aw2019.production.product_subcategory
   columns:
     ProductSubcategoryID: ProductSubcategoryID
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.product__unit_measure__size_unit_measure_code
-  to: aw2019.production.unit_measure
+- id: sqlserver.aw2019.rel.product__unit_measure__size_unit_measure_code
+  to: sqlserver.aw2019.production.unit_measure
   columns:
     SizeUnitMeasureCode: UnitMeasureCode
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.product__unit_measure__weight_unit_measure_code
-  to: aw2019.production.unit_measure
+- id: sqlserver.aw2019.rel.product__unit_measure__weight_unit_measure_code
+  to: sqlserver.aw2019.production.unit_measure
   columns:
     WeightUnitMeasureCode: UnitMeasureCode
   cardinality: many-to-one

@@ -1,4 +1,4 @@
-id: awdw2019.dbo.dim_date
+id: sqlserver.awdw2019.dbo.dim_date
 kind: table
 logical:
   name: Dim Date
@@ -10,7 +10,7 @@ physical:
   name: DimDate
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.dim_date.date_key
+- id: sqlserver.awdw2019.dbo.dim_date.date_key
   logical:
     name: Date Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.full_date_alternate_key
+- id: sqlserver.awdw2019.dbo.dim_date.full_date_alternate_key
   logical:
     name: Full Date Alternate Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: date
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.day_number_of_week
+- id: sqlserver.awdw2019.dbo.dim_date.day_number_of_week
   logical:
     name: Day Number Of Week
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.english_day_name_of_week
+- id: sqlserver.awdw2019.dbo.dim_date.english_day_name_of_week
   logical:
     name: English Day Name Of Week
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(10)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.spanish_day_name_of_week
+- id: sqlserver.awdw2019.dbo.dim_date.spanish_day_name_of_week
   logical:
     name: Spanish Day Name Of Week
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(10)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.french_day_name_of_week
+- id: sqlserver.awdw2019.dbo.dim_date.french_day_name_of_week
   logical:
     name: French Day Name Of Week
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(10)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.day_number_of_month
+- id: sqlserver.awdw2019.dbo.dim_date.day_number_of_month
   logical:
     name: Day Number Of Month
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.day_number_of_year
+- id: sqlserver.awdw2019.dbo.dim_date.day_number_of_year
   logical:
     name: Day Number Of Year
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.week_number_of_year
+- id: sqlserver.awdw2019.dbo.dim_date.week_number_of_year
   logical:
     name: Week Number Of Year
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.english_month_name
+- id: sqlserver.awdw2019.dbo.dim_date.english_month_name
   logical:
     name: English Month Name
   description: ''
@@ -100,7 +100,7 @@ attributes:
     type: nvarchar(10)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.spanish_month_name
+- id: sqlserver.awdw2019.dbo.dim_date.spanish_month_name
   logical:
     name: Spanish Month Name
   description: ''
@@ -109,7 +109,7 @@ attributes:
     type: nvarchar(10)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.french_month_name
+- id: sqlserver.awdw2019.dbo.dim_date.french_month_name
   logical:
     name: French Month Name
   description: ''
@@ -118,7 +118,7 @@ attributes:
     type: nvarchar(10)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.month_number_of_year
+- id: sqlserver.awdw2019.dbo.dim_date.month_number_of_year
   logical:
     name: Month Number Of Year
   description: ''
@@ -127,7 +127,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.calendar_quarter
+- id: sqlserver.awdw2019.dbo.dim_date.calendar_quarter
   logical:
     name: Calendar Quarter
   description: ''
@@ -136,7 +136,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.calendar_year
+- id: sqlserver.awdw2019.dbo.dim_date.calendar_year
   logical:
     name: Calendar Year
   description: ''
@@ -145,7 +145,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.calendar_semester
+- id: sqlserver.awdw2019.dbo.dim_date.calendar_semester
   logical:
     name: Calendar Semester
   description: ''
@@ -154,7 +154,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.fiscal_quarter
+- id: sqlserver.awdw2019.dbo.dim_date.fiscal_quarter
   logical:
     name: Fiscal Quarter
   description: ''
@@ -163,7 +163,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.fiscal_year
+- id: sqlserver.awdw2019.dbo.dim_date.fiscal_year
   logical:
     name: Fiscal Year
   description: ''
@@ -172,7 +172,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_date.fiscal_semester
+- id: sqlserver.awdw2019.dbo.dim_date.fiscal_semester
   logical:
     name: Fiscal Semester
   description: ''

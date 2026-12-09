@@ -1,4 +1,4 @@
-id: aw2019.sales.special_offer_product
+id: sqlserver.aw2019.sales.special_offer_product
 kind: table
 logical:
   name: Special Offer Product
@@ -10,7 +10,7 @@ physical:
   name: SpecialOfferProduct
 owner: sales-team
 attributes:
-- id: aw2019.sales.special_offer_product.special_offer_id
+- id: sqlserver.aw2019.sales.special_offer_product.special_offer_id
   logical:
     name: Special Offer Identifier
   description: Primary key for SpecialOfferProduct records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.special_offer_product.product_id
+- id: sqlserver.aw2019.sales.special_offer_product.product_id
   logical:
     name: Product Identifier
   description: Product identification number. Foreign key to Product.ProductID.
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.special_offer_product.rowguid
+- id: sqlserver.aw2019.sales.special_offer_product.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -38,7 +38,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.sales.special_offer_product.modified_date
+- id: sqlserver.aw2019.sales.special_offer_product.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -62,14 +62,14 @@ indexes:
   - ProductID
   unique: false
 relationships:
-- id: aw2019.rel.special_offer_product__product
-  to: aw2019.production.product
+- id: sqlserver.aw2019.rel.special_offer_product__product
+  to: sqlserver.aw2019.production.product
   columns:
     ProductID: ProductID
   cardinality: many-to-one
   identifying: true
-- id: aw2019.rel.special_offer_product__special_offer
-  to: aw2019.sales.special_offer
+- id: sqlserver.aw2019.rel.special_offer_product__special_offer
+  to: sqlserver.aw2019.sales.special_offer
   columns:
     SpecialOfferID: SpecialOfferID
   cardinality: many-to-one

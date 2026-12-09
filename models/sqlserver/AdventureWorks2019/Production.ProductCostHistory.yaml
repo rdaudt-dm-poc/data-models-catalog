@@ -1,4 +1,4 @@
-id: aw2019.production.product_cost_history
+id: sqlserver.aw2019.production.product_cost_history
 kind: table
 logical:
   name: Product Cost History
@@ -10,7 +10,7 @@ physical:
   name: ProductCostHistory
 owner: production-team
 attributes:
-- id: aw2019.production.product_cost_history.product_id
+- id: sqlserver.aw2019.production.product_cost_history.product_id
   logical:
     name: Product Identifier
   description: Product identification number. Foreign key to Product.ProductID
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_cost_history.start_date
+- id: sqlserver.aw2019.production.product_cost_history.start_date
   logical:
     name: Start Date
   description: Product cost start date.
@@ -28,7 +28,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_cost_history.end_date
+- id: sqlserver.aw2019.production.product_cost_history.end_date
   logical:
     name: End Date
   description: Product cost end date.
@@ -37,7 +37,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: aw2019.production.product_cost_history.standard_cost
+- id: sqlserver.aw2019.production.product_cost_history.standard_cost
   logical:
     name: Standard Cost
   description: Standard cost of the product.
@@ -46,7 +46,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_cost_history.modified_date
+- id: sqlserver.aw2019.production.product_cost_history.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -62,8 +62,8 @@ keys:
   unique: []
 indexes: []
 relationships:
-- id: aw2019.rel.product_cost_history__product
-  to: aw2019.production.product
+- id: sqlserver.aw2019.rel.product_cost_history__product
+  to: sqlserver.aw2019.production.product
   columns:
     ProductID: ProductID
   cardinality: many-to-one

@@ -1,4 +1,4 @@
-id: awdw2019.dbo.fact_currency_rate
+id: sqlserver.awdw2019.dbo.fact_currency_rate
 kind: table
 logical:
   name: Fact Currency Rate
@@ -10,7 +10,7 @@ physical:
   name: FactCurrencyRate
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.fact_currency_rate.currency_key
+- id: sqlserver.awdw2019.dbo.fact_currency_rate.currency_key
   logical:
     name: Currency Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_currency_rate.date_key
+- id: sqlserver.awdw2019.dbo.fact_currency_rate.date_key
   logical:
     name: Date Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_currency_rate.average_rate
+- id: sqlserver.awdw2019.dbo.fact_currency_rate.average_rate
   logical:
     name: Average Rate
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: float
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_currency_rate.end_of_day_rate
+- id: sqlserver.awdw2019.dbo.fact_currency_rate.end_of_day_rate
   logical:
     name: End Of Day Rate
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: float
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_currency_rate.date
+- id: sqlserver.awdw2019.dbo.fact_currency_rate.date
   logical:
     name: Date
   description: ''
@@ -62,14 +62,14 @@ keys:
   unique: []
 indexes: []
 relationships:
-- id: awdw2019.rel.fact_currency_rate__dim_currency
-  to: awdw2019.dbo.dim_currency
+- id: sqlserver.awdw2019.rel.fact_currency_rate__dim_currency
+  to: sqlserver.awdw2019.dbo.dim_currency
   columns:
     CurrencyKey: CurrencyKey
   cardinality: many-to-one
   identifying: true
-- id: awdw2019.rel.fact_currency_rate__dim_date
-  to: awdw2019.dbo.dim_date
+- id: sqlserver.awdw2019.rel.fact_currency_rate__dim_date
+  to: sqlserver.awdw2019.dbo.dim_date
   columns:
     DateKey: DateKey
   cardinality: many-to-one

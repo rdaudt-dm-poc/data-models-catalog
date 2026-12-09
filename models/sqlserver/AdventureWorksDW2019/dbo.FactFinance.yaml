@@ -1,4 +1,4 @@
-id: awdw2019.dbo.fact_finance
+id: sqlserver.awdw2019.dbo.fact_finance
 kind: table
 logical:
   name: Fact Finance
@@ -10,7 +10,7 @@ physical:
   name: FactFinance
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.fact_finance.finance_key
+- id: sqlserver.awdw2019.dbo.fact_finance.finance_key
   logical:
     name: Finance Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_finance.date_key
+- id: sqlserver.awdw2019.dbo.fact_finance.date_key
   logical:
     name: Date Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_finance.organization_key
+- id: sqlserver.awdw2019.dbo.fact_finance.organization_key
   logical:
     name: Organization Key
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_finance.department_group_key
+- id: sqlserver.awdw2019.dbo.fact_finance.department_group_key
   logical:
     name: Department Group Key
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_finance.scenario_key
+- id: sqlserver.awdw2019.dbo.fact_finance.scenario_key
   logical:
     name: Scenario Key
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_finance.account_key
+- id: sqlserver.awdw2019.dbo.fact_finance.account_key
   logical:
     name: Account Key
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_finance.amount
+- id: sqlserver.awdw2019.dbo.fact_finance.amount
   logical:
     name: Amount
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: float
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.fact_finance.date
+- id: sqlserver.awdw2019.dbo.fact_finance.date
   logical:
     name: Date
   description: ''
@@ -87,32 +87,32 @@ keys:
   unique: []
 indexes: []
 relationships:
-- id: awdw2019.rel.fact_finance__dim_account
-  to: awdw2019.dbo.dim_account
+- id: sqlserver.awdw2019.rel.fact_finance__dim_account
+  to: sqlserver.awdw2019.dbo.dim_account
   columns:
     AccountKey: AccountKey
   cardinality: many-to-one
   identifying: false
-- id: awdw2019.rel.fact_finance__dim_date
-  to: awdw2019.dbo.dim_date
+- id: sqlserver.awdw2019.rel.fact_finance__dim_date
+  to: sqlserver.awdw2019.dbo.dim_date
   columns:
     DateKey: DateKey
   cardinality: many-to-one
   identifying: false
-- id: awdw2019.rel.fact_finance__dim_department_group
-  to: awdw2019.dbo.dim_department_group
+- id: sqlserver.awdw2019.rel.fact_finance__dim_department_group
+  to: sqlserver.awdw2019.dbo.dim_department_group
   columns:
     DepartmentGroupKey: DepartmentGroupKey
   cardinality: many-to-one
   identifying: false
-- id: awdw2019.rel.fact_finance__dim_organization
-  to: awdw2019.dbo.dim_organization
+- id: sqlserver.awdw2019.rel.fact_finance__dim_organization
+  to: sqlserver.awdw2019.dbo.dim_organization
   columns:
     OrganizationKey: OrganizationKey
   cardinality: many-to-one
   identifying: false
-- id: awdw2019.rel.fact_finance__dim_scenario
-  to: awdw2019.dbo.dim_scenario
+- id: sqlserver.awdw2019.rel.fact_finance__dim_scenario
+  to: sqlserver.awdw2019.dbo.dim_scenario
   columns:
     ScenarioKey: ScenarioKey
   cardinality: many-to-one
