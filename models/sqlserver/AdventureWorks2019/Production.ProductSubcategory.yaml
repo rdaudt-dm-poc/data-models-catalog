@@ -1,4 +1,4 @@
-id: aw2019.production.product_subcategory
+id: sqlserver.aw2019.production.product_subcategory
 kind: table
 logical:
   name: Product Subcategory
@@ -10,7 +10,7 @@ physical:
   name: ProductSubcategory
 owner: production-team
 attributes:
-- id: aw2019.production.product_subcategory.product_subcategory_id
+- id: sqlserver.aw2019.production.product_subcategory.product_subcategory_id
   logical:
     name: Product Subcategory Identifier
   description: Primary key for ProductSubcategory records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_subcategory.product_category_id
+- id: sqlserver.aw2019.production.product_subcategory.product_category_id
   logical:
     name: Product Category Identifier
   description: Product category identification number. Foreign key to ProductCategory.ProductCategoryID.
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_subcategory.name
+- id: sqlserver.aw2019.production.product_subcategory.name
   logical:
     name: Name
   description: Subcategory description.
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_subcategory.rowguid
+- id: sqlserver.aw2019.production.product_subcategory.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -47,7 +47,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_subcategory.modified_date
+- id: sqlserver.aw2019.production.product_subcategory.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -70,8 +70,8 @@ indexes:
   - rowguid
   unique: true
 relationships:
-- id: aw2019.rel.product_subcategory__product_category
-  to: aw2019.production.product_category
+- id: sqlserver.aw2019.rel.product_subcategory__product_category
+  to: sqlserver.aw2019.production.product_category
   columns:
     ProductCategoryID: ProductCategoryID
   cardinality: many-to-one

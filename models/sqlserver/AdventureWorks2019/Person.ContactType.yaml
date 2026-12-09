@@ -1,4 +1,4 @@
-id: aw2019.person.contact_type
+id: sqlserver.aw2019.person.contact_type
 kind: table
 logical:
   name: Contact Type
@@ -10,7 +10,7 @@ physical:
   name: ContactType
 owner: person-team
 attributes:
-- id: aw2019.person.contact_type.contact_type_id
+- id: sqlserver.aw2019.person.contact_type.contact_type_id
   logical:
     name: Contact Type Identifier
   description: Primary key for ContactType records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.contact_type.name
+- id: sqlserver.aw2019.person.contact_type.name
   logical:
     name: Name
   description: Contact type description.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.person.contact_type.modified_date
+- id: sqlserver.aw2019.person.contact_type.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

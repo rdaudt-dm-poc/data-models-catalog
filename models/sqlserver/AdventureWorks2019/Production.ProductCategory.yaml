@@ -1,4 +1,4 @@
-id: aw2019.production.product_category
+id: sqlserver.aw2019.production.product_category
 kind: table
 logical:
   name: Product Category
@@ -10,7 +10,7 @@ physical:
   name: ProductCategory
 owner: production-team
 attributes:
-- id: aw2019.production.product_category.product_category_id
+- id: sqlserver.aw2019.production.product_category.product_category_id
   logical:
     name: Product Category Identifier
   description: Primary key for ProductCategory records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_category.name
+- id: sqlserver.aw2019.production.product_category.name
   logical:
     name: Name
   description: Category description.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_category.rowguid
+- id: sqlserver.aw2019.production.product_category.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -38,7 +38,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_category.modified_date
+- id: sqlserver.aw2019.production.product_category.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

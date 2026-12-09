@@ -1,4 +1,4 @@
-id: aw2019.production.product_description
+id: sqlserver.aw2019.production.product_description
 kind: table
 logical:
   name: Product Description
@@ -10,7 +10,7 @@ physical:
   name: ProductDescription
 owner: production-team
 attributes:
-- id: aw2019.production.product_description.product_description_id
+- id: sqlserver.aw2019.production.product_description.product_description_id
   logical:
     name: Product Description Identifier
   description: Primary key for ProductDescription records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_description.description
+- id: sqlserver.aw2019.production.product_description.description
   logical:
     name: Description
   description: Description of the product.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(400)
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_description.rowguid
+- id: sqlserver.aw2019.production.product_description.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -38,7 +38,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_description.modified_date
+- id: sqlserver.aw2019.production.product_description.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

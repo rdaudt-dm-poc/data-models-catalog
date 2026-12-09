@@ -1,4 +1,4 @@
-id: aw2019.sales.v_sales_person_sales_by_fiscal_years
+id: sqlserver.aw2019.sales.v_sales_person_sales_by_fiscal_years
 kind: view
 logical:
   name: Sales Person Sales By Fiscal Years
@@ -10,7 +10,7 @@ physical:
   name: vSalesPersonSalesByFiscalYears
 owner: sales-team
 attributes:
-- id: aw2019.sales.v_sales_person_sales_by_fiscal_years.sales_person_id
+- id: sqlserver.aw2019.sales.v_sales_person_sales_by_fiscal_years.sales_person_id
   logical:
     name: Sales Person Identifier
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_sales_person_sales_by_fiscal_years.full_name
+- id: sqlserver.aw2019.sales.v_sales_person_sales_by_fiscal_years.full_name
   logical:
     name: Full Name
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(152)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_sales_person_sales_by_fiscal_years.job_title
+- id: sqlserver.aw2019.sales.v_sales_person_sales_by_fiscal_years.job_title
   logical:
     name: Job Title
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_sales_person_sales_by_fiscal_years.sales_territory
+- id: sqlserver.aw2019.sales.v_sales_person_sales_by_fiscal_years.sales_territory
   logical:
     name: Sales Territory
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_sales_person_sales_by_fiscal_years.2002
+- id: sqlserver.aw2019.sales.v_sales_person_sales_by_fiscal_years.2002
   logical:
     name: '2002'
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_sales_person_sales_by_fiscal_years.2003
+- id: sqlserver.aw2019.sales.v_sales_person_sales_by_fiscal_years.2003
   logical:
     name: '2003'
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_sales_person_sales_by_fiscal_years.2004
+- id: sqlserver.aw2019.sales.v_sales_person_sales_by_fiscal_years.2004
   logical:
     name: '2004'
   description: ''
@@ -79,11 +79,11 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- aw2019.human_resources.employee
-- aw2019.person.person
-- aw2019.sales.sales_order_header
-- aw2019.sales.sales_person
-- aw2019.sales.sales_territory
+- sqlserver.aw2019.human_resources.employee
+- sqlserver.aw2019.person.person
+- sqlserver.aw2019.sales.sales_order_header
+- sqlserver.aw2019.sales.sales_person
+- sqlserver.aw2019.sales.sales_territory
 sql: |
   CREATE VIEW [Sales].[vSalesPersonSalesByFiscalYears]
   AS

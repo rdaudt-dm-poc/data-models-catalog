@@ -1,4 +1,4 @@
-id: aw2019.sales.v_sales_person
+id: sqlserver.aw2019.sales.v_sales_person
 kind: view
 logical:
   name: Sales Person
@@ -10,7 +10,7 @@ physical:
   name: vSalesPerson
 owner: sales-team
 attributes:
-- id: aw2019.sales.v_sales_person.business_entity_id
+- id: sqlserver.aw2019.sales.v_sales_person.business_entity_id
   logical:
     name: Business Entity Identifier
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_sales_person.title
+- id: sqlserver.aw2019.sales.v_sales_person.title
   logical:
     name: Title
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(8)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_sales_person.first_name
+- id: sqlserver.aw2019.sales.v_sales_person.first_name
   logical:
     name: First Name
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_sales_person.middle_name
+- id: sqlserver.aw2019.sales.v_sales_person.middle_name
   logical:
     name: Middle Name
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_sales_person.last_name
+- id: sqlserver.aw2019.sales.v_sales_person.last_name
   logical:
     name: Last Name
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_sales_person.suffix
+- id: sqlserver.aw2019.sales.v_sales_person.suffix
   logical:
     name: Suffix
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(10)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_sales_person.job_title
+- id: sqlserver.aw2019.sales.v_sales_person.job_title
   logical:
     name: Job Title
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_sales_person.phone_number
+- id: sqlserver.aw2019.sales.v_sales_person.phone_number
   logical:
     name: Phone Number
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: nvarchar(25)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_sales_person.phone_number_type
+- id: sqlserver.aw2019.sales.v_sales_person.phone_number_type
   logical:
     name: Phone Number Type
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_sales_person.email_address
+- id: sqlserver.aw2019.sales.v_sales_person.email_address
   logical:
     name: Email Address
   description: ''
@@ -100,7 +100,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_sales_person.email_promotion
+- id: sqlserver.aw2019.sales.v_sales_person.email_promotion
   logical:
     name: Email Promotion
   description: ''
@@ -109,7 +109,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_sales_person.address_line1
+- id: sqlserver.aw2019.sales.v_sales_person.address_line1
   logical:
     name: Address Line1
   description: ''
@@ -118,7 +118,7 @@ attributes:
     type: nvarchar(60)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_sales_person.address_line2
+- id: sqlserver.aw2019.sales.v_sales_person.address_line2
   logical:
     name: Address Line2
   description: ''
@@ -127,7 +127,7 @@ attributes:
     type: nvarchar(60)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_sales_person.city
+- id: sqlserver.aw2019.sales.v_sales_person.city
   logical:
     name: City
   description: ''
@@ -136,7 +136,7 @@ attributes:
     type: nvarchar(30)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_sales_person.state_province_name
+- id: sqlserver.aw2019.sales.v_sales_person.state_province_name
   logical:
     name: State Province Name
   description: ''
@@ -145,7 +145,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_sales_person.postal_code
+- id: sqlserver.aw2019.sales.v_sales_person.postal_code
   logical:
     name: Postal Code
   description: ''
@@ -154,7 +154,7 @@ attributes:
     type: nvarchar(15)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_sales_person.country_region_name
+- id: sqlserver.aw2019.sales.v_sales_person.country_region_name
   logical:
     name: Country Region Name
   description: ''
@@ -163,7 +163,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_sales_person.territory_name
+- id: sqlserver.aw2019.sales.v_sales_person.territory_name
   logical:
     name: Territory Name
   description: ''
@@ -172,7 +172,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_sales_person.territory_group
+- id: sqlserver.aw2019.sales.v_sales_person.territory_group
   logical:
     name: Territory Group
   description: ''
@@ -181,7 +181,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_sales_person.sales_quota
+- id: sqlserver.aw2019.sales.v_sales_person.sales_quota
   logical:
     name: Sales Quota
   description: ''
@@ -190,7 +190,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_sales_person.sales_ytd
+- id: sqlserver.aw2019.sales.v_sales_person.sales_ytd
   logical:
     name: Sales YTD
   description: ''
@@ -199,7 +199,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_sales_person.sales_last_year
+- id: sqlserver.aw2019.sales.v_sales_person.sales_last_year
   logical:
     name: Sales Last Year
   description: ''
@@ -214,17 +214,17 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- aw2019.human_resources.employee
-- aw2019.person.address
-- aw2019.person.business_entity_address
-- aw2019.person.country_region
-- aw2019.person.email_address
-- aw2019.person.person
-- aw2019.person.person_phone
-- aw2019.person.phone_number_type
-- aw2019.person.state_province
-- aw2019.sales.sales_person
-- aw2019.sales.sales_territory
+- sqlserver.aw2019.human_resources.employee
+- sqlserver.aw2019.person.address
+- sqlserver.aw2019.person.business_entity_address
+- sqlserver.aw2019.person.country_region
+- sqlserver.aw2019.person.email_address
+- sqlserver.aw2019.person.person
+- sqlserver.aw2019.person.person_phone
+- sqlserver.aw2019.person.phone_number_type
+- sqlserver.aw2019.person.state_province
+- sqlserver.aw2019.sales.sales_person
+- sqlserver.aw2019.sales.sales_territory
 sql: |
   CREATE VIEW [Sales].[vSalesPerson]
   AS

@@ -1,76 +1,77 @@
 platform: sqlserver
+prefix: awdw2019
 subject_areas:
   Administration:
-  - awdw2019.dbo.adventure_works_dw_build_version
-  - awdw2019.dbo.database_log
+  - sqlserver.awdw2019.dbo.adventure_works_dw_build_version
+  - sqlserver.awdw2019.dbo.database_log
   Call Center:
-  - awdw2019.dbo.dim_date
-  - awdw2019.dbo.fact_call_center
+  - sqlserver.awdw2019.dbo.dim_date
+  - sqlserver.awdw2019.dbo.fact_call_center
   Currency Rates:
-  - awdw2019.dbo.dim_currency
-  - awdw2019.dbo.dim_date
-  - awdw2019.dbo.fact_currency_rate
-  - awdw2019.dbo.new_fact_currency_rate
+  - sqlserver.awdw2019.dbo.dim_currency
+  - sqlserver.awdw2019.dbo.dim_date
+  - sqlserver.awdw2019.dbo.fact_currency_rate
+  - sqlserver.awdw2019.dbo.new_fact_currency_rate
   Customer Survey:
-  - awdw2019.dbo.dim_customer
-  - awdw2019.dbo.dim_date
-  - awdw2019.dbo.dim_geography
-  - awdw2019.dbo.dim_sales_territory
-  - awdw2019.dbo.fact_survey_response
+  - sqlserver.awdw2019.dbo.dim_customer
+  - sqlserver.awdw2019.dbo.dim_date
+  - sqlserver.awdw2019.dbo.dim_geography
+  - sqlserver.awdw2019.dbo.dim_sales_territory
+  - sqlserver.awdw2019.dbo.fact_survey_response
   Data Mining:
-  - awdw2019.dbo.prospective_buyer
-  - awdw2019.dbo.v_assoc_seq_line_items
-  - awdw2019.dbo.v_assoc_seq_orders
-  - awdw2019.dbo.v_dm_prep
-  - awdw2019.dbo.v_target_mail
-  - awdw2019.dbo.v_time_series
+  - sqlserver.awdw2019.dbo.prospective_buyer
+  - sqlserver.awdw2019.dbo.v_assoc_seq_line_items
+  - sqlserver.awdw2019.dbo.v_assoc_seq_orders
+  - sqlserver.awdw2019.dbo.v_dm_prep
+  - sqlserver.awdw2019.dbo.v_target_mail
+  - sqlserver.awdw2019.dbo.v_time_series
   Finance:
-  - awdw2019.dbo.dim_account
-  - awdw2019.dbo.dim_currency
-  - awdw2019.dbo.dim_date
-  - awdw2019.dbo.dim_department_group
-  - awdw2019.dbo.dim_organization
-  - awdw2019.dbo.dim_scenario
-  - awdw2019.dbo.fact_finance
+  - sqlserver.awdw2019.dbo.dim_account
+  - sqlserver.awdw2019.dbo.dim_currency
+  - sqlserver.awdw2019.dbo.dim_date
+  - sqlserver.awdw2019.dbo.dim_department_group
+  - sqlserver.awdw2019.dbo.dim_organization
+  - sqlserver.awdw2019.dbo.dim_scenario
+  - sqlserver.awdw2019.dbo.fact_finance
   Internet Sales:
-  - awdw2019.dbo.dim_currency
-  - awdw2019.dbo.dim_customer
-  - awdw2019.dbo.dim_date
-  - awdw2019.dbo.dim_geography
-  - awdw2019.dbo.dim_product
-  - awdw2019.dbo.dim_product_category
-  - awdw2019.dbo.dim_product_subcategory
-  - awdw2019.dbo.dim_promotion
-  - awdw2019.dbo.dim_sales_reason
-  - awdw2019.dbo.dim_sales_territory
-  - awdw2019.dbo.fact_internet_sales
-  - awdw2019.dbo.fact_internet_sales_reason
+  - sqlserver.awdw2019.dbo.dim_currency
+  - sqlserver.awdw2019.dbo.dim_customer
+  - sqlserver.awdw2019.dbo.dim_date
+  - sqlserver.awdw2019.dbo.dim_geography
+  - sqlserver.awdw2019.dbo.dim_product
+  - sqlserver.awdw2019.dbo.dim_product_category
+  - sqlserver.awdw2019.dbo.dim_product_subcategory
+  - sqlserver.awdw2019.dbo.dim_promotion
+  - sqlserver.awdw2019.dbo.dim_sales_reason
+  - sqlserver.awdw2019.dbo.dim_sales_territory
+  - sqlserver.awdw2019.dbo.fact_internet_sales
+  - sqlserver.awdw2019.dbo.fact_internet_sales_reason
   Product Descriptions:
-  - awdw2019.dbo.dim_date
-  - awdw2019.dbo.dim_product
-  - awdw2019.dbo.dim_product_category
-  - awdw2019.dbo.dim_product_subcategory
-  - awdw2019.dbo.fact_additional_international_product_description
+  - sqlserver.awdw2019.dbo.dim_date
+  - sqlserver.awdw2019.dbo.dim_product
+  - sqlserver.awdw2019.dbo.dim_product_category
+  - sqlserver.awdw2019.dbo.dim_product_subcategory
+  - sqlserver.awdw2019.dbo.fact_additional_international_product_description
   Product Inventory:
-  - awdw2019.dbo.dim_date
-  - awdw2019.dbo.dim_product
-  - awdw2019.dbo.dim_product_category
-  - awdw2019.dbo.dim_product_subcategory
-  - awdw2019.dbo.fact_product_inventory
+  - sqlserver.awdw2019.dbo.dim_date
+  - sqlserver.awdw2019.dbo.dim_product
+  - sqlserver.awdw2019.dbo.dim_product_category
+  - sqlserver.awdw2019.dbo.dim_product_subcategory
+  - sqlserver.awdw2019.dbo.fact_product_inventory
   Reseller Sales:
-  - awdw2019.dbo.dim_currency
-  - awdw2019.dbo.dim_date
-  - awdw2019.dbo.dim_employee
-  - awdw2019.dbo.dim_geography
-  - awdw2019.dbo.dim_product
-  - awdw2019.dbo.dim_product_category
-  - awdw2019.dbo.dim_product_subcategory
-  - awdw2019.dbo.dim_promotion
-  - awdw2019.dbo.dim_reseller
-  - awdw2019.dbo.dim_sales_territory
-  - awdw2019.dbo.fact_reseller_sales
+  - sqlserver.awdw2019.dbo.dim_currency
+  - sqlserver.awdw2019.dbo.dim_date
+  - sqlserver.awdw2019.dbo.dim_employee
+  - sqlserver.awdw2019.dbo.dim_geography
+  - sqlserver.awdw2019.dbo.dim_product
+  - sqlserver.awdw2019.dbo.dim_product_category
+  - sqlserver.awdw2019.dbo.dim_product_subcategory
+  - sqlserver.awdw2019.dbo.dim_promotion
+  - sqlserver.awdw2019.dbo.dim_reseller
+  - sqlserver.awdw2019.dbo.dim_sales_territory
+  - sqlserver.awdw2019.dbo.fact_reseller_sales
   Sales Quota:
-  - awdw2019.dbo.dim_date
-  - awdw2019.dbo.dim_employee
-  - awdw2019.dbo.dim_sales_territory
-  - awdw2019.dbo.fact_sales_quota
+  - sqlserver.awdw2019.dbo.dim_date
+  - sqlserver.awdw2019.dbo.dim_employee
+  - sqlserver.awdw2019.dbo.dim_sales_territory
+  - sqlserver.awdw2019.dbo.fact_sales_quota

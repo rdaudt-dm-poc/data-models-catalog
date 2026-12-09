@@ -1,4 +1,4 @@
-id: aw2019.purchasing.vendor
+id: sqlserver.aw2019.purchasing.vendor
 kind: table
 logical:
   name: Vendor
@@ -10,7 +10,7 @@ physical:
   name: Vendor
 owner: purchasing-team
 attributes:
-- id: aw2019.purchasing.vendor.business_entity_id
+- id: sqlserver.aw2019.purchasing.vendor.business_entity_id
   logical:
     name: Business Entity Identifier
   description: Primary key for Vendor records.  Foreign key to BusinessEntity.BusinessEntityID
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.purchasing.vendor.account_number
+- id: sqlserver.aw2019.purchasing.vendor.account_number
   logical:
     name: Account Number
   description: Vendor account (identification) number.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(15)
     nullable: false
   classification: unclassified
-- id: aw2019.purchasing.vendor.name
+- id: sqlserver.aw2019.purchasing.vendor.name
   logical:
     name: Name
   description: Company name.
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.purchasing.vendor.credit_rating
+- id: sqlserver.aw2019.purchasing.vendor.credit_rating
   logical:
     name: Credit Rating
   description: 1 = Superior, 2 = Excellent, 3 = Above average, 4 = Average, 5 = Below average
@@ -46,7 +46,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: aw2019.purchasing.vendor.preferred_vendor_status
+- id: sqlserver.aw2019.purchasing.vendor.preferred_vendor_status
   logical:
     name: Preferred Vendor Status
   description: 0 = Do not use if another vendor is available. 1 = Preferred over other vendors supplying
@@ -56,7 +56,7 @@ attributes:
     type: bit
     nullable: false
   classification: unclassified
-- id: aw2019.purchasing.vendor.active_flag
+- id: sqlserver.aw2019.purchasing.vendor.active_flag
   logical:
     name: Active Flag
   description: 0 = Vendor no longer used. 1 = Vendor is actively used.
@@ -65,7 +65,7 @@ attributes:
     type: bit
     nullable: false
   classification: unclassified
-- id: aw2019.purchasing.vendor.purchasing_web_service_url
+- id: sqlserver.aw2019.purchasing.vendor.purchasing_web_service_url
   logical:
     name: Purchasing Web Service URL
   description: Vendor URL.
@@ -74,7 +74,7 @@ attributes:
     type: nvarchar(1024)
     nullable: true
   classification: unclassified
-- id: aw2019.purchasing.vendor.modified_date
+- id: sqlserver.aw2019.purchasing.vendor.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -93,8 +93,8 @@ indexes:
   - AccountNumber
   unique: true
 relationships:
-- id: aw2019.rel.vendor__business_entity
-  to: aw2019.person.business_entity
+- id: sqlserver.aw2019.rel.vendor__business_entity
+  to: sqlserver.aw2019.person.business_entity
   columns:
     BusinessEntityID: BusinessEntityID
   cardinality: one-to-one

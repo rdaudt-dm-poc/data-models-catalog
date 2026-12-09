@@ -1,4 +1,4 @@
-id: aw2019.production.work_order_routing
+id: sqlserver.aw2019.production.work_order_routing
 kind: table
 logical:
   name: Work Order Routing
@@ -10,7 +10,7 @@ physical:
   name: WorkOrderRouting
 owner: production-team
 attributes:
-- id: aw2019.production.work_order_routing.work_order_id
+- id: sqlserver.aw2019.production.work_order_routing.work_order_id
   logical:
     name: Work Order Identifier
   description: Primary key. Foreign key to WorkOrder.WorkOrderID.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.work_order_routing.product_id
+- id: sqlserver.aw2019.production.work_order_routing.product_id
   logical:
     name: Product Identifier
   description: Primary key. Foreign key to Product.ProductID.
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.work_order_routing.operation_sequence
+- id: sqlserver.aw2019.production.work_order_routing.operation_sequence
   logical:
     name: Operation Sequence
   description: Primary key. Indicates the manufacturing process sequence.
@@ -37,7 +37,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: aw2019.production.work_order_routing.location_id
+- id: sqlserver.aw2019.production.work_order_routing.location_id
   logical:
     name: Location Identifier
   description: Manufacturing location where the part is processed. Foreign key to Location.LocationID.
@@ -46,7 +46,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: aw2019.production.work_order_routing.scheduled_start_date
+- id: sqlserver.aw2019.production.work_order_routing.scheduled_start_date
   logical:
     name: Scheduled Start Date
   description: Planned manufacturing start date.
@@ -55,7 +55,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.production.work_order_routing.scheduled_end_date
+- id: sqlserver.aw2019.production.work_order_routing.scheduled_end_date
   logical:
     name: Scheduled End Date
   description: Planned manufacturing end date.
@@ -64,7 +64,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.production.work_order_routing.actual_start_date
+- id: sqlserver.aw2019.production.work_order_routing.actual_start_date
   logical:
     name: Actual Start Date
   description: Actual start date.
@@ -73,7 +73,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: aw2019.production.work_order_routing.actual_end_date
+- id: sqlserver.aw2019.production.work_order_routing.actual_end_date
   logical:
     name: Actual End Date
   description: Actual end date.
@@ -82,7 +82,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: aw2019.production.work_order_routing.actual_resource_hrs
+- id: sqlserver.aw2019.production.work_order_routing.actual_resource_hrs
   logical:
     name: Actual Resource Hrs
   description: Number of manufacturing hours used.
@@ -91,7 +91,7 @@ attributes:
     type: decimal(9,4)
     nullable: true
   classification: unclassified
-- id: aw2019.production.work_order_routing.planned_cost
+- id: sqlserver.aw2019.production.work_order_routing.planned_cost
   logical:
     name: Planned Cost
   description: Estimated manufacturing cost.
@@ -100,7 +100,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.production.work_order_routing.actual_cost
+- id: sqlserver.aw2019.production.work_order_routing.actual_cost
   logical:
     name: Actual Cost
   description: Actual manufacturing cost.
@@ -109,7 +109,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: aw2019.production.work_order_routing.modified_date
+- id: sqlserver.aw2019.production.work_order_routing.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -130,14 +130,14 @@ indexes:
   - ProductID
   unique: false
 relationships:
-- id: aw2019.rel.work_order_routing__location
-  to: aw2019.production.location
+- id: sqlserver.aw2019.rel.work_order_routing__location
+  to: sqlserver.aw2019.production.location
   columns:
     LocationID: LocationID
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.work_order_routing__work_order
-  to: aw2019.production.work_order
+- id: sqlserver.aw2019.rel.work_order_routing__work_order
+  to: sqlserver.aw2019.production.work_order
   columns:
     WorkOrderID: WorkOrderID
   cardinality: many-to-one

@@ -1,4 +1,4 @@
-id: aw2019.purchasing.ship_method
+id: sqlserver.aw2019.purchasing.ship_method
 kind: table
 logical:
   name: Ship Method
@@ -10,7 +10,7 @@ physical:
   name: ShipMethod
 owner: purchasing-team
 attributes:
-- id: aw2019.purchasing.ship_method.ship_method_id
+- id: sqlserver.aw2019.purchasing.ship_method.ship_method_id
   logical:
     name: Ship Method Identifier
   description: Primary key for ShipMethod records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.purchasing.ship_method.name
+- id: sqlserver.aw2019.purchasing.ship_method.name
   logical:
     name: Name
   description: Shipping company name.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.purchasing.ship_method.ship_base
+- id: sqlserver.aw2019.purchasing.ship_method.ship_base
   logical:
     name: Ship Base
   description: Minimum shipping charge.
@@ -37,7 +37,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.purchasing.ship_method.ship_rate
+- id: sqlserver.aw2019.purchasing.ship_method.ship_rate
   logical:
     name: Ship Rate
   description: Shipping charge per pound.
@@ -46,7 +46,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.purchasing.ship_method.rowguid
+- id: sqlserver.aw2019.purchasing.ship_method.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -56,7 +56,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.purchasing.ship_method.modified_date
+- id: sqlserver.aw2019.purchasing.ship_method.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

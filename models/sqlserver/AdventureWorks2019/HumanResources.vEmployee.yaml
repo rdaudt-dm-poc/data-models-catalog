@@ -1,4 +1,4 @@
-id: aw2019.human_resources.v_employee
+id: sqlserver.aw2019.human_resources.v_employee
 kind: view
 logical:
   name: Employee
@@ -10,7 +10,7 @@ physical:
   name: vEmployee
 owner: humanresources-team
 attributes:
-- id: aw2019.human_resources.v_employee.business_entity_id
+- id: sqlserver.aw2019.human_resources.v_employee.business_entity_id
   logical:
     name: Business Entity Identifier
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee.title
+- id: sqlserver.aw2019.human_resources.v_employee.title
   logical:
     name: Title
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(8)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_employee.first_name
+- id: sqlserver.aw2019.human_resources.v_employee.first_name
   logical:
     name: First Name
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee.middle_name
+- id: sqlserver.aw2019.human_resources.v_employee.middle_name
   logical:
     name: Middle Name
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_employee.last_name
+- id: sqlserver.aw2019.human_resources.v_employee.last_name
   logical:
     name: Last Name
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee.suffix
+- id: sqlserver.aw2019.human_resources.v_employee.suffix
   logical:
     name: Suffix
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(10)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_employee.job_title
+- id: sqlserver.aw2019.human_resources.v_employee.job_title
   logical:
     name: Job Title
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee.phone_number
+- id: sqlserver.aw2019.human_resources.v_employee.phone_number
   logical:
     name: Phone Number
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: nvarchar(25)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_employee.phone_number_type
+- id: sqlserver.aw2019.human_resources.v_employee.phone_number_type
   logical:
     name: Phone Number Type
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_employee.email_address
+- id: sqlserver.aw2019.human_resources.v_employee.email_address
   logical:
     name: Email Address
   description: ''
@@ -100,7 +100,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_employee.email_promotion
+- id: sqlserver.aw2019.human_resources.v_employee.email_promotion
   logical:
     name: Email Promotion
   description: ''
@@ -109,7 +109,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee.address_line1
+- id: sqlserver.aw2019.human_resources.v_employee.address_line1
   logical:
     name: Address Line1
   description: ''
@@ -118,7 +118,7 @@ attributes:
     type: nvarchar(60)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee.address_line2
+- id: sqlserver.aw2019.human_resources.v_employee.address_line2
   logical:
     name: Address Line2
   description: ''
@@ -127,7 +127,7 @@ attributes:
     type: nvarchar(60)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_employee.city
+- id: sqlserver.aw2019.human_resources.v_employee.city
   logical:
     name: City
   description: ''
@@ -136,7 +136,7 @@ attributes:
     type: nvarchar(30)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee.state_province_name
+- id: sqlserver.aw2019.human_resources.v_employee.state_province_name
   logical:
     name: State Province Name
   description: ''
@@ -145,7 +145,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee.postal_code
+- id: sqlserver.aw2019.human_resources.v_employee.postal_code
   logical:
     name: Postal Code
   description: ''
@@ -154,7 +154,7 @@ attributes:
     type: nvarchar(15)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee.country_region_name
+- id: sqlserver.aw2019.human_resources.v_employee.country_region_name
   logical:
     name: Country Region Name
   description: ''
@@ -163,7 +163,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_employee.additional_contact_info
+- id: sqlserver.aw2019.human_resources.v_employee.additional_contact_info
   logical:
     name: Additional Contact Info
   description: ''
@@ -178,15 +178,15 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- aw2019.human_resources.employee
-- aw2019.person.address
-- aw2019.person.business_entity_address
-- aw2019.person.country_region
-- aw2019.person.email_address
-- aw2019.person.person
-- aw2019.person.person_phone
-- aw2019.person.phone_number_type
-- aw2019.person.state_province
+- sqlserver.aw2019.human_resources.employee
+- sqlserver.aw2019.person.address
+- sqlserver.aw2019.person.business_entity_address
+- sqlserver.aw2019.person.country_region
+- sqlserver.aw2019.person.email_address
+- sqlserver.aw2019.person.person
+- sqlserver.aw2019.person.person_phone
+- sqlserver.aw2019.person.phone_number_type
+- sqlserver.aw2019.person.state_province
 sql: |
   CREATE VIEW [HumanResources].[vEmployee]
   AS

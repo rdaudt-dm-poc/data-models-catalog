@@ -1,4 +1,4 @@
-id: aw2019.sales.shopping_cart_item
+id: sqlserver.aw2019.sales.shopping_cart_item
 kind: table
 logical:
   name: Shopping Cart Item
@@ -10,7 +10,7 @@ physical:
   name: ShoppingCartItem
 owner: sales-team
 attributes:
-- id: aw2019.sales.shopping_cart_item.shopping_cart_item_id
+- id: sqlserver.aw2019.sales.shopping_cart_item.shopping_cart_item_id
   logical:
     name: Shopping Cart Item Identifier
   description: Primary key for ShoppingCartItem records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.shopping_cart_item.shopping_cart_id
+- id: sqlserver.aw2019.sales.shopping_cart_item.shopping_cart_id
   logical:
     name: Shopping Cart Identifier
   description: Shopping cart identification number.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.shopping_cart_item.quantity
+- id: sqlserver.aw2019.sales.shopping_cart_item.quantity
   logical:
     name: Quantity
   description: Product quantity ordered.
@@ -37,7 +37,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.shopping_cart_item.product_id
+- id: sqlserver.aw2019.sales.shopping_cart_item.product_id
   logical:
     name: Product Identifier
   description: Product ordered. Foreign key to Product.ProductID.
@@ -46,7 +46,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.shopping_cart_item.date_created
+- id: sqlserver.aw2019.sales.shopping_cart_item.date_created
   logical:
     name: Date Created
   description: Date the time the record was created.
@@ -55,7 +55,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.sales.shopping_cart_item.modified_date
+- id: sqlserver.aw2019.sales.shopping_cart_item.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -75,8 +75,8 @@ indexes:
   - ProductID
   unique: false
 relationships:
-- id: aw2019.rel.shopping_cart_item__product
-  to: aw2019.production.product
+- id: sqlserver.aw2019.rel.shopping_cart_item__product
+  to: sqlserver.aw2019.production.product
   columns:
     ProductID: ProductID
   cardinality: many-to-one

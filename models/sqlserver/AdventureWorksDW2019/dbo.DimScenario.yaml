@@ -1,4 +1,4 @@
-id: awdw2019.dbo.dim_scenario
+id: sqlserver.awdw2019.dbo.dim_scenario
 kind: table
 logical:
   name: Dim Scenario
@@ -10,7 +10,7 @@ physical:
   name: DimScenario
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.dim_scenario.scenario_key
+- id: sqlserver.awdw2019.dbo.dim_scenario.scenario_key
   logical:
     name: Scenario Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_scenario.scenario_name
+- id: sqlserver.awdw2019.dbo.dim_scenario.scenario_name
   logical:
     name: Scenario Name
   description: ''

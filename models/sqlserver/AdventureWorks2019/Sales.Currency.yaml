@@ -1,4 +1,4 @@
-id: aw2019.sales.currency
+id: sqlserver.aw2019.sales.currency
 kind: table
 logical:
   name: Currency
@@ -10,7 +10,7 @@ physical:
   name: Currency
 owner: sales-team
 attributes:
-- id: aw2019.sales.currency.currency_code
+- id: sqlserver.aw2019.sales.currency.currency_code
   logical:
     name: Currency Code
   description: The ISO code for the Currency.
@@ -19,7 +19,7 @@ attributes:
     type: nchar(3)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.currency.name
+- id: sqlserver.aw2019.sales.currency.name
   logical:
     name: Name
   description: Currency name.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.currency.modified_date
+- id: sqlserver.aw2019.sales.currency.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

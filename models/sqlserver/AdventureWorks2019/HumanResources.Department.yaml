@@ -1,4 +1,4 @@
-id: aw2019.human_resources.department
+id: sqlserver.aw2019.human_resources.department
 kind: table
 logical:
   name: Department
@@ -10,7 +10,7 @@ physical:
   name: Department
 owner: humanresources-team
 attributes:
-- id: aw2019.human_resources.department.department_id
+- id: sqlserver.aw2019.human_resources.department.department_id
   logical:
     name: Department Identifier
   description: Primary key for Department records.
@@ -19,7 +19,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.department.name
+- id: sqlserver.aw2019.human_resources.department.name
   logical:
     name: Name
   description: Name of the department.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.department.group_name
+- id: sqlserver.aw2019.human_resources.department.group_name
   logical:
     name: Group Name
   description: Name of the group to which the department belongs.
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.department.modified_date
+- id: sqlserver.aw2019.human_resources.department.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

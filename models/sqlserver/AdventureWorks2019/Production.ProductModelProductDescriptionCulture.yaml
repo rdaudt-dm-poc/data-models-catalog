@@ -1,4 +1,4 @@
-id: aw2019.production.product_model_product_description_culture
+id: sqlserver.aw2019.production.product_model_product_description_culture
 kind: table
 logical:
   name: Product Model Product Description Culture
@@ -11,7 +11,7 @@ physical:
   name: ProductModelProductDescriptionCulture
 owner: production-team
 attributes:
-- id: aw2019.production.product_model_product_description_culture.product_model_id
+- id: sqlserver.aw2019.production.product_model_product_description_culture.product_model_id
   logical:
     name: Product Model Identifier
   description: Primary key. Foreign key to ProductModel.ProductModelID.
@@ -20,7 +20,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_model_product_description_culture.product_description_id
+- id: sqlserver.aw2019.production.product_model_product_description_culture.product_description_id
   logical:
     name: Product Description Identifier
   description: Primary key. Foreign key to ProductDescription.ProductDescriptionID.
@@ -29,7 +29,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_model_product_description_culture.culture_id
+- id: sqlserver.aw2019.production.product_model_product_description_culture.culture_id
   logical:
     name: Culture Identifier
   description: Culture identification number. Foreign key to Culture.CultureID.
@@ -38,7 +38,7 @@ attributes:
     type: nchar(6)
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_model_product_description_culture.modified_date
+- id: sqlserver.aw2019.production.product_model_product_description_culture.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -55,20 +55,20 @@ keys:
   unique: []
 indexes: []
 relationships:
-- id: aw2019.rel.product_model_product_description_culture__culture
-  to: aw2019.production.culture
+- id: sqlserver.aw2019.rel.product_model_product_description_culture__culture
+  to: sqlserver.aw2019.production.culture
   columns:
     CultureID: CultureID
   cardinality: many-to-one
   identifying: true
-- id: aw2019.rel.product_model_product_description_culture__product_description
-  to: aw2019.production.product_description
+- id: sqlserver.aw2019.rel.product_model_product_description_culture__product_description
+  to: sqlserver.aw2019.production.product_description
   columns:
     ProductDescriptionID: ProductDescriptionID
   cardinality: many-to-one
   identifying: true
-- id: aw2019.rel.product_model_product_description_culture__product_model
-  to: aw2019.production.product_model
+- id: sqlserver.aw2019.rel.product_model_product_description_culture__product_model
+  to: sqlserver.aw2019.production.product_model
   columns:
     ProductModelID: ProductModelID
   cardinality: many-to-one

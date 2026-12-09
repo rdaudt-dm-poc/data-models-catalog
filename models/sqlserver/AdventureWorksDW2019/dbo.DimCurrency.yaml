@@ -1,4 +1,4 @@
-id: awdw2019.dbo.dim_currency
+id: sqlserver.awdw2019.dbo.dim_currency
 kind: table
 logical:
   name: Dim Currency
@@ -10,7 +10,7 @@ physical:
   name: DimCurrency
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.dim_currency.currency_key
+- id: sqlserver.awdw2019.dbo.dim_currency.currency_key
   logical:
     name: Currency Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_currency.currency_alternate_key
+- id: sqlserver.awdw2019.dbo.dim_currency.currency_alternate_key
   logical:
     name: Currency Alternate Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: nchar(3)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_currency.currency_name
+- id: sqlserver.awdw2019.dbo.dim_currency.currency_name
   logical:
     name: Currency Name
   description: ''

@@ -1,4 +1,4 @@
-id: aw2019.person.v_state_province_country_region
+id: sqlserver.aw2019.person.v_state_province_country_region
 kind: view
 logical:
   name: State Province Country Region
@@ -10,7 +10,7 @@ physical:
   name: vStateProvinceCountryRegion
 owner: person-team
 attributes:
-- id: aw2019.person.v_state_province_country_region.state_province_id
+- id: sqlserver.aw2019.person.v_state_province_country_region.state_province_id
   logical:
     name: State Province Identifier
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.v_state_province_country_region.state_province_code
+- id: sqlserver.aw2019.person.v_state_province_country_region.state_province_code
   logical:
     name: State Province Code
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: nchar(3)
     nullable: false
   classification: unclassified
-- id: aw2019.person.v_state_province_country_region.is_only_state_province_flag
+- id: sqlserver.aw2019.person.v_state_province_country_region.is_only_state_province_flag
   logical:
     name: Is Only State Province Flag
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: bit
     nullable: false
   classification: unclassified
-- id: aw2019.person.v_state_province_country_region.state_province_name
+- id: sqlserver.aw2019.person.v_state_province_country_region.state_province_name
   logical:
     name: State Province Name
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.person.v_state_province_country_region.territory_id
+- id: sqlserver.aw2019.person.v_state_province_country_region.territory_id
   logical:
     name: Territory Identifier
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.v_state_province_country_region.country_region_code
+- id: sqlserver.aw2019.person.v_state_province_country_region.country_region_code
   logical:
     name: Country Region Code
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(3)
     nullable: false
   classification: unclassified
-- id: aw2019.person.v_state_province_country_region.country_region_name
+- id: sqlserver.aw2019.person.v_state_province_country_region.country_region_name
   logical:
     name: Country Region Name
   description: ''
@@ -79,8 +79,8 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- aw2019.person.country_region
-- aw2019.person.state_province
+- sqlserver.aw2019.person.country_region
+- sqlserver.aw2019.person.state_province
 sql: |
   CREATE VIEW [Person].[vStateProvinceCountryRegion]
   WITH SCHEMABINDING

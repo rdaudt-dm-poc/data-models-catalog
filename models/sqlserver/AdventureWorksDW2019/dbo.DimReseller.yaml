@@ -1,4 +1,4 @@
-id: awdw2019.dbo.dim_reseller
+id: sqlserver.awdw2019.dbo.dim_reseller
 kind: table
 logical:
   name: Dim Reseller
@@ -10,7 +10,7 @@ physical:
   name: DimReseller
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.dim_reseller.reseller_key
+- id: sqlserver.awdw2019.dbo.dim_reseller.reseller_key
   logical:
     name: Reseller Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.geography_key
+- id: sqlserver.awdw2019.dbo.dim_reseller.geography_key
   logical:
     name: Geography Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.reseller_alternate_key
+- id: sqlserver.awdw2019.dbo.dim_reseller.reseller_alternate_key
   logical:
     name: Reseller Alternate Key
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(15)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.phone
+- id: sqlserver.awdw2019.dbo.dim_reseller.phone
   logical:
     name: Phone
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(25)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.business_type
+- id: sqlserver.awdw2019.dbo.dim_reseller.business_type
   logical:
     name: Business Type
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: varchar(20)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.reseller_name
+- id: sqlserver.awdw2019.dbo.dim_reseller.reseller_name
   logical:
     name: Reseller Name
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.number_employees
+- id: sqlserver.awdw2019.dbo.dim_reseller.number_employees
   logical:
     name: Number Employees
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.order_frequency
+- id: sqlserver.awdw2019.dbo.dim_reseller.order_frequency
   logical:
     name: Order Frequency
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: char(1)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.order_month
+- id: sqlserver.awdw2019.dbo.dim_reseller.order_month
   logical:
     name: Order Month
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: tinyint
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.first_order_year
+- id: sqlserver.awdw2019.dbo.dim_reseller.first_order_year
   logical:
     name: First Order Year
   description: ''
@@ -100,7 +100,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.last_order_year
+- id: sqlserver.awdw2019.dbo.dim_reseller.last_order_year
   logical:
     name: Last Order Year
   description: ''
@@ -109,7 +109,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.product_line
+- id: sqlserver.awdw2019.dbo.dim_reseller.product_line
   logical:
     name: Product Line
   description: ''
@@ -118,7 +118,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.address_line1
+- id: sqlserver.awdw2019.dbo.dim_reseller.address_line1
   logical:
     name: Address Line1
   description: ''
@@ -127,7 +127,7 @@ attributes:
     type: nvarchar(60)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.address_line2
+- id: sqlserver.awdw2019.dbo.dim_reseller.address_line2
   logical:
     name: Address Line2
   description: ''
@@ -136,7 +136,7 @@ attributes:
     type: nvarchar(60)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.annual_sales
+- id: sqlserver.awdw2019.dbo.dim_reseller.annual_sales
   logical:
     name: Annual Sales
   description: ''
@@ -145,7 +145,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.bank_name
+- id: sqlserver.awdw2019.dbo.dim_reseller.bank_name
   logical:
     name: Bank Name
   description: ''
@@ -154,7 +154,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.min_payment_type
+- id: sqlserver.awdw2019.dbo.dim_reseller.min_payment_type
   logical:
     name: Min Payment Type
   description: ''
@@ -163,7 +163,7 @@ attributes:
     type: tinyint
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.min_payment_amount
+- id: sqlserver.awdw2019.dbo.dim_reseller.min_payment_amount
   logical:
     name: Min Payment Amount
   description: ''
@@ -172,7 +172,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.annual_revenue
+- id: sqlserver.awdw2019.dbo.dim_reseller.annual_revenue
   logical:
     name: Annual Revenue
   description: ''
@@ -181,7 +181,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_reseller.year_opened
+- id: sqlserver.awdw2019.dbo.dim_reseller.year_opened
   logical:
     name: Year Opened
   description: ''
@@ -197,8 +197,8 @@ keys:
   - - ResellerAlternateKey
 indexes: []
 relationships:
-- id: awdw2019.rel.dim_reseller__dim_geography
-  to: awdw2019.dbo.dim_geography
+- id: sqlserver.awdw2019.rel.dim_reseller__dim_geography
+  to: sqlserver.awdw2019.dbo.dim_geography
   columns:
     GeographyKey: GeographyKey
   cardinality: many-to-one

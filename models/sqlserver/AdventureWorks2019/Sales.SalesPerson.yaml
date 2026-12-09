@@ -1,4 +1,4 @@
-id: aw2019.sales.sales_person
+id: sqlserver.aw2019.sales.sales_person
 kind: table
 logical:
   name: Sales Person
@@ -10,7 +10,7 @@ physical:
   name: SalesPerson
 owner: sales-team
 attributes:
-- id: aw2019.sales.sales_person.business_entity_id
+- id: sqlserver.aw2019.sales.sales_person.business_entity_id
   logical:
     name: Business Entity Identifier
   description: Primary key for SalesPerson records. Foreign key to Employee.BusinessEntityID
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_person.territory_id
+- id: sqlserver.aw2019.sales.sales_person.territory_id
   logical:
     name: Territory Identifier
   description: Territory currently assigned to. Foreign key to SalesTerritory.SalesTerritoryID.
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.sales.sales_person.sales_quota
+- id: sqlserver.aw2019.sales.sales_person.sales_quota
   logical:
     name: Sales Quota
   description: Projected yearly sales.
@@ -37,7 +37,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: aw2019.sales.sales_person.bonus
+- id: sqlserver.aw2019.sales.sales_person.bonus
   logical:
     name: Bonus
   description: Bonus due if quota is met.
@@ -46,7 +46,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_person.commission_pct
+- id: sqlserver.aw2019.sales.sales_person.commission_pct
   logical:
     name: Commission Pct
   description: Commision percent received per sale.
@@ -55,7 +55,7 @@ attributes:
     type: smallmoney
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_person.sales_ytd
+- id: sqlserver.aw2019.sales.sales_person.sales_ytd
   logical:
     name: Sales YTD
   description: Sales total year to date.
@@ -64,7 +64,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_person.sales_last_year
+- id: sqlserver.aw2019.sales.sales_person.sales_last_year
   logical:
     name: Sales Last Year
   description: Sales total of previous year.
@@ -73,7 +73,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_person.rowguid
+- id: sqlserver.aw2019.sales.sales_person.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -83,7 +83,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_person.modified_date
+- id: sqlserver.aw2019.sales.sales_person.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -102,14 +102,14 @@ indexes:
   - rowguid
   unique: true
 relationships:
-- id: aw2019.rel.sales_person__employee
-  to: aw2019.human_resources.employee
+- id: sqlserver.aw2019.rel.sales_person__employee
+  to: sqlserver.aw2019.human_resources.employee
   columns:
     BusinessEntityID: BusinessEntityID
   cardinality: one-to-one
   identifying: true
-- id: aw2019.rel.sales_person__sales_territory
-  to: aw2019.sales.sales_territory
+- id: sqlserver.aw2019.rel.sales_person__sales_territory
+  to: sqlserver.aw2019.sales.sales_territory
   columns:
     TerritoryID: TerritoryID
   cardinality: many-to-one

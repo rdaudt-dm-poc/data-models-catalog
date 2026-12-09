@@ -1,4 +1,4 @@
-id: awdw2019.dbo.adventure_works_dw_build_version
+id: sqlserver.awdw2019.dbo.adventure_works_dw_build_version
 kind: table
 logical:
   name: Adventure Works DW Build Version
@@ -10,7 +10,7 @@ physical:
   name: AdventureWorksDWBuildVersion
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.adventure_works_dw_build_version.db_version
+- id: sqlserver.awdw2019.dbo.adventure_works_dw_build_version.db_version
   logical:
     name: DB Version
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.adventure_works_dw_build_version.version_date
+- id: sqlserver.awdw2019.dbo.adventure_works_dw_build_version.version_date
   logical:
     name: Version Date
   description: ''

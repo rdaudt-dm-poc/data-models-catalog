@@ -1,4 +1,4 @@
-id: aw2019.production.unit_measure
+id: sqlserver.aw2019.production.unit_measure
 kind: table
 logical:
   name: Unit Measure
@@ -10,7 +10,7 @@ physical:
   name: UnitMeasure
 owner: production-team
 attributes:
-- id: aw2019.production.unit_measure.unit_measure_code
+- id: sqlserver.aw2019.production.unit_measure.unit_measure_code
   logical:
     name: Unit Measure Code
   description: Primary key.
@@ -19,7 +19,7 @@ attributes:
     type: nchar(3)
     nullable: false
   classification: unclassified
-- id: aw2019.production.unit_measure.name
+- id: sqlserver.aw2019.production.unit_measure.name
   logical:
     name: Name
   description: Unit of measure description.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.production.unit_measure.modified_date
+- id: sqlserver.aw2019.production.unit_measure.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

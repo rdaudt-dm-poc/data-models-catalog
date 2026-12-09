@@ -1,4 +1,4 @@
-id: aw2019.dbo.error_log
+id: sqlserver.aw2019.dbo.error_log
 kind: table
 logical:
   name: Error Log
@@ -12,7 +12,7 @@ physical:
   name: ErrorLog
 owner: dbo-team
 attributes:
-- id: aw2019.dbo.error_log.error_log_id
+- id: sqlserver.aw2019.dbo.error_log.error_log_id
   logical:
     name: Error Log Identifier
   description: Primary key for ErrorLog records.
@@ -21,7 +21,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.dbo.error_log.error_time
+- id: sqlserver.aw2019.dbo.error_log.error_time
   logical:
     name: Error Time
   description: The date and time at which the error occurred.
@@ -30,7 +30,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.dbo.error_log.user_name
+- id: sqlserver.aw2019.dbo.error_log.user_name
   logical:
     name: User Name
   description: The user who executed the batch in which the error occurred.
@@ -39,7 +39,7 @@ attributes:
     type: nvarchar(128)
     nullable: false
   classification: unclassified
-- id: aw2019.dbo.error_log.error_number
+- id: sqlserver.aw2019.dbo.error_log.error_number
   logical:
     name: Error Number
   description: The error number of the error that occurred.
@@ -48,7 +48,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.dbo.error_log.error_severity
+- id: sqlserver.aw2019.dbo.error_log.error_severity
   logical:
     name: Error Severity
   description: The severity of the error that occurred.
@@ -57,7 +57,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.dbo.error_log.error_state
+- id: sqlserver.aw2019.dbo.error_log.error_state
   logical:
     name: Error State
   description: The state number of the error that occurred.
@@ -66,7 +66,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.dbo.error_log.error_procedure
+- id: sqlserver.aw2019.dbo.error_log.error_procedure
   logical:
     name: Error Procedure
   description: The name of the stored procedure or trigger where the error occurred.
@@ -75,7 +75,7 @@ attributes:
     type: nvarchar(126)
     nullable: true
   classification: unclassified
-- id: aw2019.dbo.error_log.error_line
+- id: sqlserver.aw2019.dbo.error_log.error_line
   logical:
     name: Error Line
   description: The line number at which the error occurred.
@@ -84,7 +84,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.dbo.error_log.error_message
+- id: sqlserver.aw2019.dbo.error_log.error_message
   logical:
     name: Error Message
   description: The message text of the error that occurred.

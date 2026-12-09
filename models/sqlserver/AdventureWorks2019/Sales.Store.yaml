@@ -1,4 +1,4 @@
-id: aw2019.sales.store
+id: sqlserver.aw2019.sales.store
 kind: table
 logical:
   name: Store
@@ -10,7 +10,7 @@ physical:
   name: Store
 owner: sales-team
 attributes:
-- id: aw2019.sales.store.business_entity_id
+- id: sqlserver.aw2019.sales.store.business_entity_id
   logical:
     name: Business Entity Identifier
   description: Primary key. Foreign key to Customer.BusinessEntityID.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.store.name
+- id: sqlserver.aw2019.sales.store.name
   logical:
     name: Name
   description: Name of the store.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.store.sales_person_id
+- id: sqlserver.aw2019.sales.store.sales_person_id
   logical:
     name: Sales Person Identifier
   description: ID of the sales person assigned to the customer. Foreign key to SalesPerson.BusinessEntityID.
@@ -37,7 +37,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.sales.store.demographics
+- id: sqlserver.aw2019.sales.store.demographics
   logical:
     name: Demographics
   description: Demographic informationg about the store such as the number of employees, annual sales
@@ -47,7 +47,7 @@ attributes:
     type: xml
     nullable: true
   classification: unclassified
-- id: aw2019.sales.store.rowguid
+- id: sqlserver.aw2019.sales.store.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -57,7 +57,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.sales.store.modified_date
+- id: sqlserver.aw2019.sales.store.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -80,14 +80,14 @@ indexes:
   - SalesPersonID
   unique: false
 relationships:
-- id: aw2019.rel.store__business_entity
-  to: aw2019.person.business_entity
+- id: sqlserver.aw2019.rel.store__business_entity
+  to: sqlserver.aw2019.person.business_entity
   columns:
     BusinessEntityID: BusinessEntityID
   cardinality: one-to-one
   identifying: true
-- id: aw2019.rel.store__sales_person
-  to: aw2019.sales.sales_person
+- id: sqlserver.aw2019.rel.store__sales_person
+  to: sqlserver.aw2019.sales.sales_person
   columns:
     SalesPersonID: BusinessEntityID
   cardinality: many-to-one

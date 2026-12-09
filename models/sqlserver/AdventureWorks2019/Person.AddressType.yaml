@@ -1,4 +1,4 @@
-id: aw2019.person.address_type
+id: sqlserver.aw2019.person.address_type
 kind: table
 logical:
   name: Address Type
@@ -10,7 +10,7 @@ physical:
   name: AddressType
 owner: person-team
 attributes:
-- id: aw2019.person.address_type.address_type_id
+- id: sqlserver.aw2019.person.address_type.address_type_id
   logical:
     name: Address Type Identifier
   description: Primary key for AddressType records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.address_type.name
+- id: sqlserver.aw2019.person.address_type.name
   logical:
     name: Name
   description: Address type description. For example, Billing, Home, or Shipping.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.person.address_type.rowguid
+- id: sqlserver.aw2019.person.address_type.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -38,7 +38,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.person.address_type.modified_date
+- id: sqlserver.aw2019.person.address_type.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

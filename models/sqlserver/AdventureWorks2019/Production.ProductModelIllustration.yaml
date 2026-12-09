@@ -1,4 +1,4 @@
-id: aw2019.production.product_model_illustration
+id: sqlserver.aw2019.production.product_model_illustration
 kind: table
 logical:
   name: Product Model Illustration
@@ -10,7 +10,7 @@ physical:
   name: ProductModelIllustration
 owner: production-team
 attributes:
-- id: aw2019.production.product_model_illustration.product_model_id
+- id: sqlserver.aw2019.production.product_model_illustration.product_model_id
   logical:
     name: Product Model Identifier
   description: Primary key. Foreign key to ProductModel.ProductModelID.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_model_illustration.illustration_id
+- id: sqlserver.aw2019.production.product_model_illustration.illustration_id
   logical:
     name: Illustration Identifier
   description: Primary key. Foreign key to Illustration.IllustrationID.
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_model_illustration.modified_date
+- id: sqlserver.aw2019.production.product_model_illustration.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -44,14 +44,14 @@ keys:
   unique: []
 indexes: []
 relationships:
-- id: aw2019.rel.product_model_illustration__illustration
-  to: aw2019.production.illustration
+- id: sqlserver.aw2019.rel.product_model_illustration__illustration
+  to: sqlserver.aw2019.production.illustration
   columns:
     IllustrationID: IllustrationID
   cardinality: many-to-one
   identifying: true
-- id: aw2019.rel.product_model_illustration__product_model
-  to: aw2019.production.product_model
+- id: sqlserver.aw2019.rel.product_model_illustration__product_model
+  to: sqlserver.aw2019.production.product_model
   columns:
     ProductModelID: ProductModelID
   cardinality: many-to-one

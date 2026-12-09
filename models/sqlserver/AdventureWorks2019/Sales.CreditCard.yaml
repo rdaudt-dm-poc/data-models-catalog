@@ -1,4 +1,4 @@
-id: aw2019.sales.credit_card
+id: sqlserver.aw2019.sales.credit_card
 kind: table
 logical:
   name: Credit Card
@@ -10,7 +10,7 @@ physical:
   name: CreditCard
 owner: sales-team
 attributes:
-- id: aw2019.sales.credit_card.credit_card_id
+- id: sqlserver.aw2019.sales.credit_card.credit_card_id
   logical:
     name: Credit Card Identifier
   description: Primary key for CreditCard records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.credit_card.card_type
+- id: sqlserver.aw2019.sales.credit_card.card_type
   logical:
     name: Card Type
   description: Credit card name.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.credit_card.card_number
+- id: sqlserver.aw2019.sales.credit_card.card_number
   logical:
     name: Card Number
   description: Credit card number.
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(25)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.credit_card.exp_month
+- id: sqlserver.aw2019.sales.credit_card.exp_month
   logical:
     name: Exp Month
   description: Credit card expiration month.
@@ -46,7 +46,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: aw2019.sales.credit_card.exp_year
+- id: sqlserver.aw2019.sales.credit_card.exp_year
   logical:
     name: Exp Year
   description: Credit card expiration year.
@@ -55,7 +55,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: aw2019.sales.credit_card.modified_date
+- id: sqlserver.aw2019.sales.credit_card.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

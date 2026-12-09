@@ -1,4 +1,4 @@
-id: aw2019.person.country_region
+id: sqlserver.aw2019.person.country_region
 kind: table
 logical:
   name: Country Region
@@ -10,7 +10,7 @@ physical:
   name: CountryRegion
 owner: person-team
 attributes:
-- id: aw2019.person.country_region.country_region_code
+- id: sqlserver.aw2019.person.country_region.country_region_code
   logical:
     name: Country Region Code
   description: ISO standard code for countries and regions.
@@ -19,7 +19,7 @@ attributes:
     type: nvarchar(3)
     nullable: false
   classification: unclassified
-- id: aw2019.person.country_region.name
+- id: sqlserver.aw2019.person.country_region.name
   logical:
     name: Name
   description: Country or region name.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.person.country_region.modified_date
+- id: sqlserver.aw2019.person.country_region.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

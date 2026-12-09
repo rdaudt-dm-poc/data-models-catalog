@@ -1,4 +1,4 @@
-id: aw2019.person.business_entity_address
+id: sqlserver.aw2019.person.business_entity_address
 kind: table
 logical:
   name: Business Entity Address
@@ -10,7 +10,7 @@ physical:
   name: BusinessEntityAddress
 owner: person-team
 attributes:
-- id: aw2019.person.business_entity_address.business_entity_id
+- id: sqlserver.aw2019.person.business_entity_address.business_entity_id
   logical:
     name: Business Entity Identifier
   description: Primary key. Foreign key to BusinessEntity.BusinessEntityID.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.business_entity_address.address_id
+- id: sqlserver.aw2019.person.business_entity_address.address_id
   logical:
     name: Address Identifier
   description: Primary key. Foreign key to Address.AddressID.
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.business_entity_address.address_type_id
+- id: sqlserver.aw2019.person.business_entity_address.address_type_id
   logical:
     name: Address Type Identifier
   description: Primary key. Foreign key to AddressType.AddressTypeID.
@@ -37,7 +37,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.business_entity_address.rowguid
+- id: sqlserver.aw2019.person.business_entity_address.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -47,7 +47,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.person.business_entity_address.modified_date
+- id: sqlserver.aw2019.person.business_entity_address.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -76,20 +76,20 @@ indexes:
   - AddressTypeID
   unique: false
 relationships:
-- id: aw2019.rel.business_entity_address__address
-  to: aw2019.person.address
+- id: sqlserver.aw2019.rel.business_entity_address__address
+  to: sqlserver.aw2019.person.address
   columns:
     AddressID: AddressID
   cardinality: many-to-one
   identifying: true
-- id: aw2019.rel.business_entity_address__address_type
-  to: aw2019.person.address_type
+- id: sqlserver.aw2019.rel.business_entity_address__address_type
+  to: sqlserver.aw2019.person.address_type
   columns:
     AddressTypeID: AddressTypeID
   cardinality: many-to-one
   identifying: true
-- id: aw2019.rel.business_entity_address__business_entity
-  to: aw2019.person.business_entity
+- id: sqlserver.aw2019.rel.business_entity_address__business_entity
+  to: sqlserver.aw2019.person.business_entity
   columns:
     BusinessEntityID: BusinessEntityID
   cardinality: many-to-one

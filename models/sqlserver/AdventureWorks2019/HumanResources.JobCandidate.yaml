@@ -1,4 +1,4 @@
-id: aw2019.human_resources.job_candidate
+id: sqlserver.aw2019.human_resources.job_candidate
 kind: table
 logical:
   name: Job Candidate
@@ -10,7 +10,7 @@ physical:
   name: JobCandidate
 owner: humanresources-team
 attributes:
-- id: aw2019.human_resources.job_candidate.job_candidate_id
+- id: sqlserver.aw2019.human_resources.job_candidate.job_candidate_id
   logical:
     name: Job Candidate Identifier
   description: Primary key for JobCandidate records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.job_candidate.business_entity_id
+- id: sqlserver.aw2019.human_resources.job_candidate.business_entity_id
   logical:
     name: Business Entity Identifier
   description: Employee identification number if applicant was hired. Foreign key to Employee.BusinessEntityID.
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.job_candidate.resume
+- id: sqlserver.aw2019.human_resources.job_candidate.resume
   logical:
     name: Resume
   description: Résumé in XML format.
@@ -37,7 +37,7 @@ attributes:
     type: xml
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.job_candidate.modified_date
+- id: sqlserver.aw2019.human_resources.job_candidate.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -56,8 +56,8 @@ indexes:
   - BusinessEntityID
   unique: false
 relationships:
-- id: aw2019.rel.job_candidate__employee
-  to: aw2019.human_resources.employee
+- id: sqlserver.aw2019.rel.job_candidate__employee
+  to: sqlserver.aw2019.human_resources.employee
   columns:
     BusinessEntityID: BusinessEntityID
   cardinality: many-to-one

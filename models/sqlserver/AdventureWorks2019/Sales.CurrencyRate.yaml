@@ -1,4 +1,4 @@
-id: aw2019.sales.currency_rate
+id: sqlserver.aw2019.sales.currency_rate
 kind: table
 logical:
   name: Currency Rate
@@ -10,7 +10,7 @@ physical:
   name: CurrencyRate
 owner: sales-team
 attributes:
-- id: aw2019.sales.currency_rate.currency_rate_id
+- id: sqlserver.aw2019.sales.currency_rate.currency_rate_id
   logical:
     name: Currency Rate Identifier
   description: Primary key for CurrencyRate records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.currency_rate.currency_rate_date
+- id: sqlserver.aw2019.sales.currency_rate.currency_rate_date
   logical:
     name: Currency Rate Date
   description: Date and time the exchange rate was obtained.
@@ -28,7 +28,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.sales.currency_rate.from_currency_code
+- id: sqlserver.aw2019.sales.currency_rate.from_currency_code
   logical:
     name: From Currency Code
   description: Exchange rate was converted from this currency code.
@@ -37,7 +37,7 @@ attributes:
     type: nchar(3)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.currency_rate.to_currency_code
+- id: sqlserver.aw2019.sales.currency_rate.to_currency_code
   logical:
     name: To Currency Code
   description: Exchange rate was converted to this currency code.
@@ -46,7 +46,7 @@ attributes:
     type: nchar(3)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.currency_rate.average_rate
+- id: sqlserver.aw2019.sales.currency_rate.average_rate
   logical:
     name: Average Rate
   description: Average exchange rate for the day.
@@ -55,7 +55,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.currency_rate.end_of_day_rate
+- id: sqlserver.aw2019.sales.currency_rate.end_of_day_rate
   logical:
     name: End Of Day Rate
   description: Final exchange rate for the day.
@@ -64,7 +64,7 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: aw2019.sales.currency_rate.modified_date
+- id: sqlserver.aw2019.sales.currency_rate.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -85,14 +85,14 @@ indexes:
   - ToCurrencyCode
   unique: true
 relationships:
-- id: aw2019.rel.currency_rate__currency__from_currency_code
-  to: aw2019.sales.currency
+- id: sqlserver.aw2019.rel.currency_rate__currency__from_currency_code
+  to: sqlserver.aw2019.sales.currency
   columns:
     FromCurrencyCode: CurrencyCode
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.currency_rate__currency__to_currency_code
-  to: aw2019.sales.currency
+- id: sqlserver.aw2019.rel.currency_rate__currency__to_currency_code
+  to: sqlserver.aw2019.sales.currency
   columns:
     ToCurrencyCode: CurrencyCode
   cardinality: many-to-one

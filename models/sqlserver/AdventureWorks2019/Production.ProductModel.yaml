@@ -1,4 +1,4 @@
-id: aw2019.production.product_model
+id: sqlserver.aw2019.production.product_model
 kind: table
 logical:
   name: Product Model
@@ -10,7 +10,7 @@ physical:
   name: ProductModel
 owner: production-team
 attributes:
-- id: aw2019.production.product_model.product_model_id
+- id: sqlserver.aw2019.production.product_model.product_model_id
   logical:
     name: Product Model Identifier
   description: Primary key for ProductModel records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_model.name
+- id: sqlserver.aw2019.production.product_model.name
   logical:
     name: Name
   description: Product model description.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_model.catalog_description
+- id: sqlserver.aw2019.production.product_model.catalog_description
   logical:
     name: Catalog Description
   description: Detailed product catalog information in xml format.
@@ -37,7 +37,7 @@ attributes:
     type: xml
     nullable: true
   classification: unclassified
-- id: aw2019.production.product_model.instructions
+- id: sqlserver.aw2019.production.product_model.instructions
   logical:
     name: Instructions
   description: Manufacturing instructions in xml format.
@@ -46,7 +46,7 @@ attributes:
     type: xml
     nullable: true
   classification: unclassified
-- id: aw2019.production.product_model.rowguid
+- id: sqlserver.aw2019.production.product_model.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -56,7 +56,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.production.product_model.modified_date
+- id: sqlserver.aw2019.production.product_model.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

@@ -1,4 +1,4 @@
-id: aw2019.person.phone_number_type
+id: sqlserver.aw2019.person.phone_number_type
 kind: table
 logical:
   name: Phone Number Type
@@ -10,7 +10,7 @@ physical:
   name: PhoneNumberType
 owner: person-team
 attributes:
-- id: aw2019.person.phone_number_type.phone_number_type_id
+- id: sqlserver.aw2019.person.phone_number_type.phone_number_type_id
   logical:
     name: Phone Number Type Identifier
   description: Primary key for telephone number type records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.phone_number_type.name
+- id: sqlserver.aw2019.person.phone_number_type.name
   logical:
     name: Name
   description: Name of the telephone number type
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.person.phone_number_type.modified_date
+- id: sqlserver.aw2019.person.phone_number_type.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

@@ -1,4 +1,4 @@
-id: aw2019.production.v_product_model_instructions
+id: sqlserver.aw2019.production.v_product_model_instructions
 kind: view
 logical:
   name: Product Model Instructions
@@ -11,7 +11,7 @@ physical:
   name: vProductModelInstructions
 owner: production-team
 attributes:
-- id: aw2019.production.v_product_model_instructions.product_model_id
+- id: sqlserver.aw2019.production.v_product_model_instructions.product_model_id
   logical:
     name: Product Model Identifier
   description: ''
@@ -20,7 +20,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.v_product_model_instructions.name
+- id: sqlserver.aw2019.production.v_product_model_instructions.name
   logical:
     name: Name
   description: ''
@@ -29,7 +29,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.production.v_product_model_instructions.instructions
+- id: sqlserver.aw2019.production.v_product_model_instructions.instructions
   logical:
     name: Instructions
   description: ''
@@ -38,7 +38,7 @@ attributes:
     type: nvarchar(max)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_instructions.location_id
+- id: sqlserver.aw2019.production.v_product_model_instructions.location_id
   logical:
     name: Location Identifier
   description: ''
@@ -47,7 +47,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_instructions.setup_hours
+- id: sqlserver.aw2019.production.v_product_model_instructions.setup_hours
   logical:
     name: Setup Hours
   description: ''
@@ -56,7 +56,7 @@ attributes:
     type: decimal(9,4)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_instructions.machine_hours
+- id: sqlserver.aw2019.production.v_product_model_instructions.machine_hours
   logical:
     name: Machine Hours
   description: ''
@@ -65,7 +65,7 @@ attributes:
     type: decimal(9,4)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_instructions.labor_hours
+- id: sqlserver.aw2019.production.v_product_model_instructions.labor_hours
   logical:
     name: Labor Hours
   description: ''
@@ -74,7 +74,7 @@ attributes:
     type: decimal(9,4)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_instructions.lot_size
+- id: sqlserver.aw2019.production.v_product_model_instructions.lot_size
   logical:
     name: Lot Size
   description: ''
@@ -83,7 +83,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_instructions.step
+- id: sqlserver.aw2019.production.v_product_model_instructions.step
   logical:
     name: Step
   description: ''
@@ -92,7 +92,7 @@ attributes:
     type: nvarchar(1024)
     nullable: true
   classification: unclassified
-- id: aw2019.production.v_product_model_instructions.rowguid
+- id: sqlserver.aw2019.production.v_product_model_instructions.rowguid
   logical:
     name: Rowguid
   description: ''
@@ -101,7 +101,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.production.v_product_model_instructions.modified_date
+- id: sqlserver.aw2019.production.v_product_model_instructions.modified_date
   logical:
     name: Modified Date
   description: ''
@@ -116,7 +116,7 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- aw2019.production.product_model
+- sqlserver.aw2019.production.product_model
 sql: |
   CREATE VIEW [Production].[vProductModelInstructions]
   AS

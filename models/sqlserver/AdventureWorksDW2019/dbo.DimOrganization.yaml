@@ -1,4 +1,4 @@
-id: awdw2019.dbo.dim_organization
+id: sqlserver.awdw2019.dbo.dim_organization
 kind: table
 logical:
   name: Dim Organization
@@ -10,7 +10,7 @@ physical:
   name: DimOrganization
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.dim_organization.organization_key
+- id: sqlserver.awdw2019.dbo.dim_organization.organization_key
   logical:
     name: Organization Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_organization.parent_organization_key
+- id: sqlserver.awdw2019.dbo.dim_organization.parent_organization_key
   logical:
     name: Parent Organization Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_organization.percentage_of_ownership
+- id: sqlserver.awdw2019.dbo.dim_organization.percentage_of_ownership
   logical:
     name: Percentage Of Ownership
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(16)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_organization.organization_name
+- id: sqlserver.awdw2019.dbo.dim_organization.organization_name
   logical:
     name: Organization Name
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_organization.currency_key
+- id: sqlserver.awdw2019.dbo.dim_organization.currency_key
   logical:
     name: Currency Key
   description: ''
@@ -61,14 +61,14 @@ keys:
   unique: []
 indexes: []
 relationships:
-- id: awdw2019.rel.dim_organization__dim_currency
-  to: awdw2019.dbo.dim_currency
+- id: sqlserver.awdw2019.rel.dim_organization__dim_currency
+  to: sqlserver.awdw2019.dbo.dim_currency
   columns:
     CurrencyKey: CurrencyKey
   cardinality: many-to-one
   identifying: false
-- id: awdw2019.rel.dim_organization__dim_organization
-  to: awdw2019.dbo.dim_organization
+- id: sqlserver.awdw2019.rel.dim_organization__dim_organization
+  to: sqlserver.awdw2019.dbo.dim_organization
   columns:
     ParentOrganizationKey: OrganizationKey
   cardinality: many-to-one

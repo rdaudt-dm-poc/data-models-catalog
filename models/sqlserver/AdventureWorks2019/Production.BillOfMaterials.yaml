@@ -1,4 +1,4 @@
-id: aw2019.production.bill_of_materials
+id: sqlserver.aw2019.production.bill_of_materials
 kind: table
 logical:
   name: Bill Of Materials
@@ -11,7 +11,7 @@ physical:
   name: BillOfMaterials
 owner: production-team
 attributes:
-- id: aw2019.production.bill_of_materials.bill_of_materials_id
+- id: sqlserver.aw2019.production.bill_of_materials.bill_of_materials_id
   logical:
     name: Bill Of Materials Identifier
   description: Primary key for BillOfMaterials records.
@@ -20,7 +20,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.bill_of_materials.product_assembly_id
+- id: sqlserver.aw2019.production.bill_of_materials.product_assembly_id
   logical:
     name: Product Assembly Identifier
   description: Parent product identification number. Foreign key to Product.ProductID.
@@ -29,7 +29,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.production.bill_of_materials.component_id
+- id: sqlserver.aw2019.production.bill_of_materials.component_id
   logical:
     name: Component Identifier
   description: Component identification number. Foreign key to Product.ProductID.
@@ -38,7 +38,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.bill_of_materials.start_date
+- id: sqlserver.aw2019.production.bill_of_materials.start_date
   logical:
     name: Start Date
   description: Date the component started being used in the assembly item.
@@ -47,7 +47,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.production.bill_of_materials.end_date
+- id: sqlserver.aw2019.production.bill_of_materials.end_date
   logical:
     name: End Date
   description: Date the component stopped being used in the assembly item.
@@ -56,7 +56,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: aw2019.production.bill_of_materials.unit_measure_code
+- id: sqlserver.aw2019.production.bill_of_materials.unit_measure_code
   logical:
     name: Unit Measure Code
   description: Standard code identifying the unit of measure for the quantity.
@@ -65,7 +65,7 @@ attributes:
     type: nchar(3)
     nullable: false
   classification: unclassified
-- id: aw2019.production.bill_of_materials.bom_level
+- id: sqlserver.aw2019.production.bill_of_materials.bom_level
   logical:
     name: BOM Level
   description: Indicates the depth the component is from its parent (AssemblyID).
@@ -74,7 +74,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: aw2019.production.bill_of_materials.per_assembly_qty
+- id: sqlserver.aw2019.production.bill_of_materials.per_assembly_qty
   logical:
     name: Per Assembly Qty
   description: Quantity of the component needed to create the assembly.
@@ -83,7 +83,7 @@ attributes:
     type: decimal(8,2)
     nullable: false
   classification: unclassified
-- id: aw2019.production.bill_of_materials.modified_date
+- id: sqlserver.aw2019.production.bill_of_materials.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -108,20 +108,20 @@ indexes:
   - UnitMeasureCode
   unique: false
 relationships:
-- id: aw2019.rel.bill_of_materials__product__component_id
-  to: aw2019.production.product
+- id: sqlserver.aw2019.rel.bill_of_materials__product__component_id
+  to: sqlserver.aw2019.production.product
   columns:
     ComponentID: ProductID
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.bill_of_materials__product__product_assembly_id
-  to: aw2019.production.product
+- id: sqlserver.aw2019.rel.bill_of_materials__product__product_assembly_id
+  to: sqlserver.aw2019.production.product
   columns:
     ProductAssemblyID: ProductID
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.bill_of_materials__unit_measure
-  to: aw2019.production.unit_measure
+- id: sqlserver.aw2019.rel.bill_of_materials__unit_measure
+  to: sqlserver.aw2019.production.unit_measure
   columns:
     UnitMeasureCode: UnitMeasureCode
   cardinality: many-to-one

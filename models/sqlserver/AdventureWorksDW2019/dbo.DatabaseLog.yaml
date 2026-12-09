@@ -1,4 +1,4 @@
-id: awdw2019.dbo.database_log
+id: sqlserver.awdw2019.dbo.database_log
 kind: table
 logical:
   name: Database Log
@@ -10,7 +10,7 @@ physical:
   name: DatabaseLog
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.database_log.database_log_id
+- id: sqlserver.awdw2019.dbo.database_log.database_log_id
   logical:
     name: Database Log Identifier
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.database_log.post_time
+- id: sqlserver.awdw2019.dbo.database_log.post_time
   logical:
     name: Post Time
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.database_log.database_user
+- id: sqlserver.awdw2019.dbo.database_log.database_user
   logical:
     name: Database User
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(128)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.database_log.event
+- id: sqlserver.awdw2019.dbo.database_log.event
   logical:
     name: Event
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(128)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.database_log.schema
+- id: sqlserver.awdw2019.dbo.database_log.schema
   logical:
     name: Schema
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(128)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.database_log.object
+- id: sqlserver.awdw2019.dbo.database_log.object
   logical:
     name: Object
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(128)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.database_log.tsql
+- id: sqlserver.awdw2019.dbo.database_log.tsql
   logical:
     name: TSQL
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: nvarchar(max)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.database_log.xml_event
+- id: sqlserver.awdw2019.dbo.database_log.xml_event
   logical:
     name: Xml Event
   description: ''

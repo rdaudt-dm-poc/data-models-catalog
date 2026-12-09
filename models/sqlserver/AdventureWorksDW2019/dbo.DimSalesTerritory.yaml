@@ -1,4 +1,4 @@
-id: awdw2019.dbo.dim_sales_territory
+id: sqlserver.awdw2019.dbo.dim_sales_territory
 kind: table
 logical:
   name: Dim Sales Territory
@@ -10,7 +10,7 @@ physical:
   name: DimSalesTerritory
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.dim_sales_territory.sales_territory_key
+- id: sqlserver.awdw2019.dbo.dim_sales_territory.sales_territory_key
   logical:
     name: Sales Territory Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_sales_territory.sales_territory_alternate_key
+- id: sqlserver.awdw2019.dbo.dim_sales_territory.sales_territory_alternate_key
   logical:
     name: Sales Territory Alternate Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_sales_territory.sales_territory_region
+- id: sqlserver.awdw2019.dbo.dim_sales_territory.sales_territory_region
   logical:
     name: Sales Territory Region
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_sales_territory.sales_territory_country
+- id: sqlserver.awdw2019.dbo.dim_sales_territory.sales_territory_country
   logical:
     name: Sales Territory Country
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_sales_territory.sales_territory_group
+- id: sqlserver.awdw2019.dbo.dim_sales_territory.sales_territory_group
   logical:
     name: Sales Territory Group
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_sales_territory.sales_territory_image
+- id: sqlserver.awdw2019.dbo.dim_sales_territory.sales_territory_image
   logical:
     name: Sales Territory Image
   description: ''

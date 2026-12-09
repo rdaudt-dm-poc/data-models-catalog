@@ -1,4 +1,4 @@
-id: aw2019.production.work_order
+id: sqlserver.aw2019.production.work_order
 kind: table
 logical:
   name: Work Order
@@ -10,7 +10,7 @@ physical:
   name: WorkOrder
 owner: production-team
 attributes:
-- id: aw2019.production.work_order.work_order_id
+- id: sqlserver.aw2019.production.work_order.work_order_id
   logical:
     name: Work Order Identifier
   description: Primary key for WorkOrder records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.work_order.product_id
+- id: sqlserver.aw2019.production.work_order.product_id
   logical:
     name: Product Identifier
   description: Product identification number. Foreign key to Product.ProductID.
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.work_order.order_qty
+- id: sqlserver.aw2019.production.work_order.order_qty
   logical:
     name: Order Qty
   description: Product quantity to build.
@@ -37,7 +37,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.work_order.stocked_qty
+- id: sqlserver.aw2019.production.work_order.stocked_qty
   logical:
     name: Stocked Qty
   description: Quantity built and put in inventory.
@@ -46,7 +46,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.production.work_order.scrapped_qty
+- id: sqlserver.aw2019.production.work_order.scrapped_qty
   logical:
     name: Scrapped Qty
   description: Quantity that failed inspection.
@@ -55,7 +55,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: aw2019.production.work_order.start_date
+- id: sqlserver.aw2019.production.work_order.start_date
   logical:
     name: Start Date
   description: Work order start date.
@@ -64,7 +64,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.production.work_order.end_date
+- id: sqlserver.aw2019.production.work_order.end_date
   logical:
     name: End Date
   description: Work order end date.
@@ -73,7 +73,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: aw2019.production.work_order.due_date
+- id: sqlserver.aw2019.production.work_order.due_date
   logical:
     name: Due Date
   description: Work order due date.
@@ -82,7 +82,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.production.work_order.scrap_reason_id
+- id: sqlserver.aw2019.production.work_order.scrap_reason_id
   logical:
     name: Scrap Reason Identifier
   description: Reason for inspection failure.
@@ -91,7 +91,7 @@ attributes:
     type: smallint
     nullable: true
   classification: unclassified
-- id: aw2019.production.work_order.modified_date
+- id: sqlserver.aw2019.production.work_order.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -114,14 +114,14 @@ indexes:
   - ScrapReasonID
   unique: false
 relationships:
-- id: aw2019.rel.work_order__product
-  to: aw2019.production.product
+- id: sqlserver.aw2019.rel.work_order__product
+  to: sqlserver.aw2019.production.product
   columns:
     ProductID: ProductID
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.work_order__scrap_reason
-  to: aw2019.production.scrap_reason
+- id: sqlserver.aw2019.rel.work_order__scrap_reason
+  to: sqlserver.aw2019.production.scrap_reason
   columns:
     ScrapReasonID: ScrapReasonID
   cardinality: many-to-one

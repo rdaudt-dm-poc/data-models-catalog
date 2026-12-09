@@ -1,4 +1,4 @@
-id: awdw2019.dbo.dim_product_subcategory
+id: sqlserver.awdw2019.dbo.dim_product_subcategory
 kind: table
 logical:
   name: Dim Product Subcategory
@@ -10,7 +10,7 @@ physical:
   name: DimProductSubcategory
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.dim_product_subcategory.product_subcategory_key
+- id: sqlserver.awdw2019.dbo.dim_product_subcategory.product_subcategory_key
   logical:
     name: Product Subcategory Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_product_subcategory.product_subcategory_alternate_key
+- id: sqlserver.awdw2019.dbo.dim_product_subcategory.product_subcategory_alternate_key
   logical:
     name: Product Subcategory Alternate Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product_subcategory.english_product_subcategory_name
+- id: sqlserver.awdw2019.dbo.dim_product_subcategory.english_product_subcategory_name
   logical:
     name: English Product Subcategory Name
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_product_subcategory.spanish_product_subcategory_name
+- id: sqlserver.awdw2019.dbo.dim_product_subcategory.spanish_product_subcategory_name
   logical:
     name: Spanish Product Subcategory Name
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_product_subcategory.french_product_subcategory_name
+- id: sqlserver.awdw2019.dbo.dim_product_subcategory.french_product_subcategory_name
   logical:
     name: French Product Subcategory Name
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_product_subcategory.product_category_key
+- id: sqlserver.awdw2019.dbo.dim_product_subcategory.product_category_key
   logical:
     name: Product Category Key
   description: ''
@@ -71,8 +71,8 @@ keys:
   - - ProductSubcategoryAlternateKey
 indexes: []
 relationships:
-- id: awdw2019.rel.dim_product_subcategory__dim_product_category
-  to: awdw2019.dbo.dim_product_category
+- id: sqlserver.awdw2019.rel.dim_product_subcategory__dim_product_category
+  to: sqlserver.awdw2019.dbo.dim_product_category
   columns:
     ProductCategoryKey: ProductCategoryKey
   cardinality: many-to-one

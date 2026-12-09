@@ -1,4 +1,4 @@
-id: awdw2019.dbo.dim_department_group
+id: sqlserver.awdw2019.dbo.dim_department_group
 kind: table
 logical:
   name: Dim Department Group
@@ -10,7 +10,7 @@ physical:
   name: DimDepartmentGroup
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.dim_department_group.department_group_key
+- id: sqlserver.awdw2019.dbo.dim_department_group.department_group_key
   logical:
     name: Department Group Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_department_group.parent_department_group_key
+- id: sqlserver.awdw2019.dbo.dim_department_group.parent_department_group_key
   logical:
     name: Parent Department Group Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_department_group.department_group_name
+- id: sqlserver.awdw2019.dbo.dim_department_group.department_group_name
   logical:
     name: Department Group Name
   description: ''
@@ -43,8 +43,8 @@ keys:
   unique: []
 indexes: []
 relationships:
-- id: awdw2019.rel.dim_department_group__dim_department_group
-  to: awdw2019.dbo.dim_department_group
+- id: sqlserver.awdw2019.rel.dim_department_group__dim_department_group
+  to: sqlserver.awdw2019.dbo.dim_department_group
   columns:
     ParentDepartmentGroupKey: DepartmentGroupKey
   cardinality: many-to-one

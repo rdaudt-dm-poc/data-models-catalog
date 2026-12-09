@@ -1,4 +1,4 @@
-id: aw2019.sales.v_store_with_addresses
+id: sqlserver.aw2019.sales.v_store_with_addresses
 kind: view
 logical:
   name: Store With Addresses
@@ -10,7 +10,7 @@ physical:
   name: vStoreWithAddresses
 owner: sales-team
 attributes:
-- id: aw2019.sales.v_store_with_addresses.business_entity_id
+- id: sqlserver.aw2019.sales.v_store_with_addresses.business_entity_id
   logical:
     name: Business Entity Identifier
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_store_with_addresses.name
+- id: sqlserver.aw2019.sales.v_store_with_addresses.name
   logical:
     name: Name
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_store_with_addresses.address_type
+- id: sqlserver.aw2019.sales.v_store_with_addresses.address_type
   logical:
     name: Address Type
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_store_with_addresses.address_line1
+- id: sqlserver.aw2019.sales.v_store_with_addresses.address_line1
   logical:
     name: Address Line1
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(60)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_store_with_addresses.address_line2
+- id: sqlserver.aw2019.sales.v_store_with_addresses.address_line2
   logical:
     name: Address Line2
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(60)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_store_with_addresses.city
+- id: sqlserver.aw2019.sales.v_store_with_addresses.city
   logical:
     name: City
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(30)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_store_with_addresses.state_province_name
+- id: sqlserver.aw2019.sales.v_store_with_addresses.state_province_name
   logical:
     name: State Province Name
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_store_with_addresses.postal_code
+- id: sqlserver.aw2019.sales.v_store_with_addresses.postal_code
   logical:
     name: Postal Code
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: nvarchar(15)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_store_with_addresses.country_region_name
+- id: sqlserver.aw2019.sales.v_store_with_addresses.country_region_name
   logical:
     name: Country Region Name
   description: ''
@@ -97,12 +97,12 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- aw2019.person.address
-- aw2019.person.address_type
-- aw2019.person.business_entity_address
-- aw2019.person.country_region
-- aw2019.person.state_province
-- aw2019.sales.store
+- sqlserver.aw2019.person.address
+- sqlserver.aw2019.person.address_type
+- sqlserver.aw2019.person.business_entity_address
+- sqlserver.aw2019.person.country_region
+- sqlserver.aw2019.person.state_province
+- sqlserver.aw2019.sales.store
 sql: |
   CREATE VIEW [Sales].[vStoreWithAddresses] AS
   SELECT

@@ -1,4 +1,4 @@
-id: aw2019.dbo.aw_build_version
+id: sqlserver.aw2019.dbo.aw_build_version
 kind: table
 logical:
   name: AW Build Version
@@ -10,7 +10,7 @@ physical:
   name: AWBuildVersion
 owner: dbo-team
 attributes:
-- id: aw2019.dbo.aw_build_version.system_information_id
+- id: sqlserver.aw2019.dbo.aw_build_version.system_information_id
   logical:
     name: System Information Identifier
   description: Primary key for AWBuildVersion records.
@@ -19,7 +19,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: aw2019.dbo.aw_build_version.database_version
+- id: sqlserver.aw2019.dbo.aw_build_version.database_version
   logical:
     name: Database Version
   description: Version number of the database in 9.yy.mm.dd.00 format.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(25)
     nullable: false
   classification: unclassified
-- id: aw2019.dbo.aw_build_version.version_date
+- id: sqlserver.aw2019.dbo.aw_build_version.version_date
   logical:
     name: Version Date
   description: Date and time the record was last updated.
@@ -37,7 +37,7 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
-- id: aw2019.dbo.aw_build_version.modified_date
+- id: sqlserver.aw2019.dbo.aw_build_version.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

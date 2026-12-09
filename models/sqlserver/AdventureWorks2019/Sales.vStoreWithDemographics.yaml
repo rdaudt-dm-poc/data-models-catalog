@@ -1,4 +1,4 @@
-id: aw2019.sales.v_store_with_demographics
+id: sqlserver.aw2019.sales.v_store_with_demographics
 kind: view
 logical:
   name: Store With Demographics
@@ -10,7 +10,7 @@ physical:
   name: vStoreWithDemographics
 owner: sales-team
 attributes:
-- id: aw2019.sales.v_store_with_demographics.business_entity_id
+- id: sqlserver.aw2019.sales.v_store_with_demographics.business_entity_id
   logical:
     name: Business Entity Identifier
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_store_with_demographics.name
+- id: sqlserver.aw2019.sales.v_store_with_demographics.name
   logical:
     name: Name
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_store_with_demographics.annual_sales
+- id: sqlserver.aw2019.sales.v_store_with_demographics.annual_sales
   logical:
     name: Annual Sales
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_store_with_demographics.annual_revenue
+- id: sqlserver.aw2019.sales.v_store_with_demographics.annual_revenue
   logical:
     name: Annual Revenue
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_store_with_demographics.bank_name
+- id: sqlserver.aw2019.sales.v_store_with_demographics.bank_name
   logical:
     name: Bank Name
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_store_with_demographics.business_type
+- id: sqlserver.aw2019.sales.v_store_with_demographics.business_type
   logical:
     name: Business Type
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(5)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_store_with_demographics.year_opened
+- id: sqlserver.aw2019.sales.v_store_with_demographics.year_opened
   logical:
     name: Year Opened
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_store_with_demographics.specialty
+- id: sqlserver.aw2019.sales.v_store_with_demographics.specialty
   logical:
     name: Specialty
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_store_with_demographics.square_feet
+- id: sqlserver.aw2019.sales.v_store_with_demographics.square_feet
   logical:
     name: Square Feet
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_store_with_demographics.brands
+- id: sqlserver.aw2019.sales.v_store_with_demographics.brands
   logical:
     name: Brands
   description: ''
@@ -100,7 +100,7 @@ attributes:
     type: nvarchar(30)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_store_with_demographics.internet
+- id: sqlserver.aw2019.sales.v_store_with_demographics.internet
   logical:
     name: Internet
   description: ''
@@ -109,7 +109,7 @@ attributes:
     type: nvarchar(30)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_store_with_demographics.number_employees
+- id: sqlserver.aw2019.sales.v_store_with_demographics.number_employees
   logical:
     name: Number Employees
   description: ''
@@ -124,7 +124,7 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- aw2019.sales.store
+- sqlserver.aw2019.sales.store
 sql: |
   CREATE VIEW [Sales].[vStoreWithDemographics] AS
   SELECT

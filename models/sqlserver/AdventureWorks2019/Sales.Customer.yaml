@@ -1,4 +1,4 @@
-id: aw2019.sales.customer
+id: sqlserver.aw2019.sales.customer
 kind: table
 logical:
   name: Customer
@@ -10,7 +10,7 @@ physical:
   name: Customer
 owner: sales-team
 attributes:
-- id: aw2019.sales.customer.customer_id
+- id: sqlserver.aw2019.sales.customer.customer_id
   logical:
     name: Customer Identifier
   description: Primary key.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.customer.person_id
+- id: sqlserver.aw2019.sales.customer.person_id
   logical:
     name: Person Identifier
   description: Foreign key to Person.BusinessEntityID
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.sales.customer.store_id
+- id: sqlserver.aw2019.sales.customer.store_id
   logical:
     name: Store Identifier
   description: Foreign key to Store.BusinessEntityID
@@ -37,7 +37,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.sales.customer.territory_id
+- id: sqlserver.aw2019.sales.customer.territory_id
   logical:
     name: Territory Identifier
   description: ID of the territory in which the customer is located. Foreign key to SalesTerritory.SalesTerritoryID.
@@ -46,7 +46,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.sales.customer.account_number
+- id: sqlserver.aw2019.sales.customer.account_number
   logical:
     name: Account Number
   description: Unique number identifying the customer assigned by the accounting system.
@@ -55,7 +55,7 @@ attributes:
     type: varchar(10)
     nullable: false
   classification: unclassified
-- id: aw2019.sales.customer.rowguid
+- id: sqlserver.aw2019.sales.customer.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -65,7 +65,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.sales.customer.modified_date
+- id: sqlserver.aw2019.sales.customer.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -92,20 +92,20 @@ indexes:
   - TerritoryID
   unique: false
 relationships:
-- id: aw2019.rel.customer__person
-  to: aw2019.person.person
+- id: sqlserver.aw2019.rel.customer__person
+  to: sqlserver.aw2019.person.person
   columns:
     PersonID: BusinessEntityID
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.customer__sales_territory
-  to: aw2019.sales.sales_territory
+- id: sqlserver.aw2019.rel.customer__sales_territory
+  to: sqlserver.aw2019.sales.sales_territory
   columns:
     TerritoryID: TerritoryID
   cardinality: many-to-one
   identifying: false
-- id: aw2019.rel.customer__store
-  to: aw2019.sales.store
+- id: sqlserver.aw2019.rel.customer__store
+  to: sqlserver.aw2019.sales.store
   columns:
     StoreID: BusinessEntityID
   cardinality: many-to-one

@@ -1,4 +1,4 @@
-id: awdw2019.dbo.dim_product_category
+id: sqlserver.awdw2019.dbo.dim_product_category
 kind: table
 logical:
   name: Dim Product Category
@@ -10,7 +10,7 @@ physical:
   name: DimProductCategory
 owner: dw-team
 attributes:
-- id: awdw2019.dbo.dim_product_category.product_category_key
+- id: sqlserver.awdw2019.dbo.dim_product_category.product_category_key
   logical:
     name: Product Category Key
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_product_category.product_category_alternate_key
+- id: sqlserver.awdw2019.dbo.dim_product_category.product_category_alternate_key
   logical:
     name: Product Category Alternate Key
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: awdw2019.dbo.dim_product_category.english_product_category_name
+- id: sqlserver.awdw2019.dbo.dim_product_category.english_product_category_name
   logical:
     name: English Product Category Name
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_product_category.spanish_product_category_name
+- id: sqlserver.awdw2019.dbo.dim_product_category.spanish_product_category_name
   logical:
     name: Spanish Product Category Name
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: awdw2019.dbo.dim_product_category.french_product_category_name
+- id: sqlserver.awdw2019.dbo.dim_product_category.french_product_category_name
   logical:
     name: French Product Category Name
   description: ''

@@ -1,4 +1,4 @@
-id: aw2019.production.scrap_reason
+id: sqlserver.aw2019.production.scrap_reason
 kind: table
 logical:
   name: Scrap Reason
@@ -10,7 +10,7 @@ physical:
   name: ScrapReason
 owner: production-team
 attributes:
-- id: aw2019.production.scrap_reason.scrap_reason_id
+- id: sqlserver.aw2019.production.scrap_reason.scrap_reason_id
   logical:
     name: Scrap Reason Identifier
   description: Primary key for ScrapReason records.
@@ -19,7 +19,7 @@ attributes:
     type: smallint
     nullable: false
   classification: unclassified
-- id: aw2019.production.scrap_reason.name
+- id: sqlserver.aw2019.production.scrap_reason.name
   logical:
     name: Name
   description: Failure description.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.production.scrap_reason.modified_date
+- id: sqlserver.aw2019.production.scrap_reason.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

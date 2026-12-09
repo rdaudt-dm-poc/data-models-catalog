@@ -1,4 +1,4 @@
-id: aw2019.human_resources.v_job_candidate
+id: sqlserver.aw2019.human_resources.v_job_candidate
 kind: view
 logical:
   name: Job Candidate
@@ -10,7 +10,7 @@ physical:
   name: vJobCandidate
 owner: humanresources-team
 attributes:
-- id: aw2019.human_resources.v_job_candidate.job_candidate_id
+- id: sqlserver.aw2019.human_resources.v_job_candidate.job_candidate_id
   logical:
     name: Job Candidate Identifier
   description: ''
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate.business_entity_id
+- id: sqlserver.aw2019.human_resources.v_job_candidate.business_entity_id
   logical:
     name: Business Entity Identifier
   description: ''
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate.name_prefix
+- id: sqlserver.aw2019.human_resources.v_job_candidate.name_prefix
   logical:
     name: Name Prefix
   description: ''
@@ -37,7 +37,7 @@ attributes:
     type: nvarchar(30)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate.name_first
+- id: sqlserver.aw2019.human_resources.v_job_candidate.name_first
   logical:
     name: Name First
   description: ''
@@ -46,7 +46,7 @@ attributes:
     type: nvarchar(30)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate.name_middle
+- id: sqlserver.aw2019.human_resources.v_job_candidate.name_middle
   logical:
     name: Name Middle
   description: ''
@@ -55,7 +55,7 @@ attributes:
     type: nvarchar(30)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate.name_last
+- id: sqlserver.aw2019.human_resources.v_job_candidate.name_last
   logical:
     name: Name Last
   description: ''
@@ -64,7 +64,7 @@ attributes:
     type: nvarchar(30)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate.name_suffix
+- id: sqlserver.aw2019.human_resources.v_job_candidate.name_suffix
   logical:
     name: Name Suffix
   description: ''
@@ -73,7 +73,7 @@ attributes:
     type: nvarchar(30)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate.skills
+- id: sqlserver.aw2019.human_resources.v_job_candidate.skills
   logical:
     name: Skills
   description: ''
@@ -82,7 +82,7 @@ attributes:
     type: nvarchar(max)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate.addr_type
+- id: sqlserver.aw2019.human_resources.v_job_candidate.addr_type
   logical:
     name: Addr Type
   description: ''
@@ -91,7 +91,7 @@ attributes:
     type: nvarchar(30)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate.addr_loc_country_region
+- id: sqlserver.aw2019.human_resources.v_job_candidate.addr_loc_country_region
   logical:
     name: Addr Loc Country Region
   description: ''
@@ -100,7 +100,7 @@ attributes:
     type: nvarchar(100)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate.addr_loc_state
+- id: sqlserver.aw2019.human_resources.v_job_candidate.addr_loc_state
   logical:
     name: Addr Loc State
   description: ''
@@ -109,7 +109,7 @@ attributes:
     type: nvarchar(100)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate.addr_loc_city
+- id: sqlserver.aw2019.human_resources.v_job_candidate.addr_loc_city
   logical:
     name: Addr Loc City
   description: ''
@@ -118,7 +118,7 @@ attributes:
     type: nvarchar(100)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate.addr_postal_code
+- id: sqlserver.aw2019.human_resources.v_job_candidate.addr_postal_code
   logical:
     name: Addr Postal Code
   description: ''
@@ -127,7 +127,7 @@ attributes:
     type: nvarchar(20)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate.e_mail
+- id: sqlserver.aw2019.human_resources.v_job_candidate.e_mail
   logical:
     name: E Mail
   description: ''
@@ -136,7 +136,7 @@ attributes:
     type: nvarchar(max)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate.web_site
+- id: sqlserver.aw2019.human_resources.v_job_candidate.web_site
   logical:
     name: Web Site
   description: ''
@@ -145,7 +145,7 @@ attributes:
     type: nvarchar(max)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate.modified_date
+- id: sqlserver.aw2019.human_resources.v_job_candidate.modified_date
   logical:
     name: Modified Date
   description: ''
@@ -160,7 +160,7 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- aw2019.human_resources.job_candidate
+- sqlserver.aw2019.human_resources.job_candidate
 sql: |
   CREATE VIEW [HumanResources].[vJobCandidate]
   AS

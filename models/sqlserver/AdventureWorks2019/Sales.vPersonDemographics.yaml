@@ -1,4 +1,4 @@
-id: aw2019.sales.v_person_demographics
+id: sqlserver.aw2019.sales.v_person_demographics
 kind: view
 logical:
   name: Person Demographics
@@ -11,7 +11,7 @@ physical:
   name: vPersonDemographics
 owner: sales-team
 attributes:
-- id: aw2019.sales.v_person_demographics.business_entity_id
+- id: sqlserver.aw2019.sales.v_person_demographics.business_entity_id
   logical:
     name: Business Entity Identifier
   description: ''
@@ -20,7 +20,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.v_person_demographics.total_purchase_ytd
+- id: sqlserver.aw2019.sales.v_person_demographics.total_purchase_ytd
   logical:
     name: Total Purchase YTD
   description: ''
@@ -29,7 +29,7 @@ attributes:
     type: money
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_person_demographics.date_first_purchase
+- id: sqlserver.aw2019.sales.v_person_demographics.date_first_purchase
   logical:
     name: Date First Purchase
   description: ''
@@ -38,7 +38,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_person_demographics.birth_date
+- id: sqlserver.aw2019.sales.v_person_demographics.birth_date
   logical:
     name: Birth Date
   description: ''
@@ -47,7 +47,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_person_demographics.marital_status
+- id: sqlserver.aw2019.sales.v_person_demographics.marital_status
   logical:
     name: Marital Status
   description: ''
@@ -56,7 +56,7 @@ attributes:
     type: nvarchar(1)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_person_demographics.yearly_income
+- id: sqlserver.aw2019.sales.v_person_demographics.yearly_income
   logical:
     name: Yearly Income
   description: ''
@@ -65,7 +65,7 @@ attributes:
     type: nvarchar(30)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_person_demographics.gender
+- id: sqlserver.aw2019.sales.v_person_demographics.gender
   logical:
     name: Gender
   description: ''
@@ -74,7 +74,7 @@ attributes:
     type: nvarchar(1)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_person_demographics.total_children
+- id: sqlserver.aw2019.sales.v_person_demographics.total_children
   logical:
     name: Total Children
   description: ''
@@ -83,7 +83,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_person_demographics.number_children_at_home
+- id: sqlserver.aw2019.sales.v_person_demographics.number_children_at_home
   logical:
     name: Number Children At Home
   description: ''
@@ -92,7 +92,7 @@ attributes:
     type: int
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_person_demographics.education
+- id: sqlserver.aw2019.sales.v_person_demographics.education
   logical:
     name: Education
   description: ''
@@ -101,7 +101,7 @@ attributes:
     type: nvarchar(30)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_person_demographics.occupation
+- id: sqlserver.aw2019.sales.v_person_demographics.occupation
   logical:
     name: Occupation
   description: ''
@@ -110,7 +110,7 @@ attributes:
     type: nvarchar(30)
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_person_demographics.home_owner_flag
+- id: sqlserver.aw2019.sales.v_person_demographics.home_owner_flag
   logical:
     name: Home Owner Flag
   description: ''
@@ -119,7 +119,7 @@ attributes:
     type: bit
     nullable: true
   classification: unclassified
-- id: aw2019.sales.v_person_demographics.number_cars_owned
+- id: sqlserver.aw2019.sales.v_person_demographics.number_cars_owned
   logical:
     name: Number Cars Owned
   description: ''
@@ -134,7 +134,7 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- aw2019.person.person
+- sqlserver.aw2019.person.person
 sql: |
   CREATE VIEW [Sales].[vPersonDemographics]
   AS

@@ -1,4 +1,4 @@
-id: aw2019.human_resources.v_job_candidate_education
+id: sqlserver.aw2019.human_resources.v_job_candidate_education
 kind: view
 logical:
   name: Job Candidate Education
@@ -12,7 +12,7 @@ physical:
   name: vJobCandidateEducation
 owner: humanresources-team
 attributes:
-- id: aw2019.human_resources.v_job_candidate_education.job_candidate_id
+- id: sqlserver.aw2019.human_resources.v_job_candidate_education.job_candidate_id
   logical:
     name: Job Candidate Identifier
   description: ''
@@ -21,7 +21,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate_education.edu_level
+- id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_level
   logical:
     name: Edu Level
   description: ''
@@ -30,7 +30,7 @@ attributes:
     type: nvarchar(max)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate_education.edu_start_date
+- id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_start_date
   logical:
     name: Edu Start Date
   description: ''
@@ -39,7 +39,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate_education.edu_end_date
+- id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_end_date
   logical:
     name: Edu End Date
   description: ''
@@ -48,7 +48,7 @@ attributes:
     type: datetime
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate_education.edu_degree
+- id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_degree
   logical:
     name: Edu Degree
   description: ''
@@ -57,7 +57,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate_education.edu_major
+- id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_major
   logical:
     name: Edu Major
   description: ''
@@ -66,7 +66,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate_education.edu_minor
+- id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_minor
   logical:
     name: Edu Minor
   description: ''
@@ -75,7 +75,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate_education.edu_gpa
+- id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_gpa
   logical:
     name: Edu GPA
   description: ''
@@ -84,7 +84,7 @@ attributes:
     type: nvarchar(5)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate_education.edu_gpa_scale
+- id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_gpa_scale
   logical:
     name: Edu GPA Scale
   description: ''
@@ -93,7 +93,7 @@ attributes:
     type: nvarchar(5)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate_education.edu_school
+- id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_school
   logical:
     name: Edu School
   description: ''
@@ -102,7 +102,7 @@ attributes:
     type: nvarchar(100)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate_education.edu_loc_country_region
+- id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_loc_country_region
   logical:
     name: Edu Loc Country Region
   description: ''
@@ -111,7 +111,7 @@ attributes:
     type: nvarchar(100)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate_education.edu_loc_state
+- id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_loc_state
   logical:
     name: Edu Loc State
   description: ''
@@ -120,7 +120,7 @@ attributes:
     type: nvarchar(100)
     nullable: true
   classification: unclassified
-- id: aw2019.human_resources.v_job_candidate_education.edu_loc_city
+- id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_loc_city
   logical:
     name: Edu Loc City
   description: ''
@@ -135,7 +135,7 @@ keys:
 indexes: []
 relationships: []
 depends_on:
-- aw2019.human_resources.job_candidate
+- sqlserver.aw2019.human_resources.job_candidate
 sql: |
   CREATE VIEW [HumanResources].[vJobCandidateEducation]
   AS

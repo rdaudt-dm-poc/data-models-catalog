@@ -1,4 +1,4 @@
-id: aw2019.sales.sales_order_header_sales_reason
+id: sqlserver.aw2019.sales.sales_order_header_sales_reason
 kind: table
 logical:
   name: Sales Order Header Sales Reason
@@ -10,7 +10,7 @@ physical:
   name: SalesOrderHeaderSalesReason
 owner: sales-team
 attributes:
-- id: aw2019.sales.sales_order_header_sales_reason.sales_order_id
+- id: sqlserver.aw2019.sales.sales_order_header_sales_reason.sales_order_id
   logical:
     name: Sales Order Identifier
   description: Primary key. Foreign key to SalesOrderHeader.SalesOrderID.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header_sales_reason.sales_reason_id
+- id: sqlserver.aw2019.sales.sales_order_header_sales_reason.sales_reason_id
   logical:
     name: Sales Reason Identifier
   description: Primary key. Foreign key to SalesReason.SalesReasonID.
@@ -28,7 +28,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.sales.sales_order_header_sales_reason.modified_date
+- id: sqlserver.aw2019.sales.sales_order_header_sales_reason.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -44,14 +44,14 @@ keys:
   unique: []
 indexes: []
 relationships:
-- id: aw2019.rel.sales_order_header_sales_reason__sales_order_header
-  to: aw2019.sales.sales_order_header
+- id: sqlserver.aw2019.rel.sales_order_header_sales_reason__sales_order_header
+  to: sqlserver.aw2019.sales.sales_order_header
   columns:
     SalesOrderID: SalesOrderID
   cardinality: many-to-one
   identifying: true
-- id: aw2019.rel.sales_order_header_sales_reason__sales_reason
-  to: aw2019.sales.sales_reason
+- id: sqlserver.aw2019.rel.sales_order_header_sales_reason__sales_reason
+  to: sqlserver.aw2019.sales.sales_reason
   columns:
     SalesReasonID: SalesReasonID
   cardinality: many-to-one

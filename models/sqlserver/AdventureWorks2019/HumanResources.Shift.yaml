@@ -1,4 +1,4 @@
-id: aw2019.human_resources.shift
+id: sqlserver.aw2019.human_resources.shift
 kind: table
 logical:
   name: Shift
@@ -10,7 +10,7 @@ physical:
   name: Shift
 owner: humanresources-team
 attributes:
-- id: aw2019.human_resources.shift.shift_id
+- id: sqlserver.aw2019.human_resources.shift.shift_id
   logical:
     name: Shift Identifier
   description: Primary key for Shift records.
@@ -19,7 +19,7 @@ attributes:
     type: tinyint
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.shift.name
+- id: sqlserver.aw2019.human_resources.shift.name
   logical:
     name: Name
   description: Shift description.
@@ -28,7 +28,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.shift.start_time
+- id: sqlserver.aw2019.human_resources.shift.start_time
   logical:
     name: Start Time
   description: Shift start time.
@@ -37,7 +37,7 @@ attributes:
     type: time
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.shift.end_time
+- id: sqlserver.aw2019.human_resources.shift.end_time
   logical:
     name: End Time
   description: Shift end time.
@@ -46,7 +46,7 @@ attributes:
     type: time
     nullable: false
   classification: unclassified
-- id: aw2019.human_resources.shift.modified_date
+- id: sqlserver.aw2019.human_resources.shift.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.

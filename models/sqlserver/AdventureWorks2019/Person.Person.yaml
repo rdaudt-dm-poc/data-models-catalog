@@ -1,4 +1,4 @@
-id: aw2019.person.person
+id: sqlserver.aw2019.person.person
 kind: table
 logical:
   name: Person
@@ -10,7 +10,7 @@ physical:
   name: Person
 owner: person-team
 attributes:
-- id: aw2019.person.person.business_entity_id
+- id: sqlserver.aw2019.person.person.business_entity_id
   logical:
     name: Business Entity Identifier
   description: Primary key for Person records.
@@ -19,7 +19,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.person.person_type
+- id: sqlserver.aw2019.person.person.person_type
   logical:
     name: Person Type
   description: 'Primary type of person: SC = Store Contact, IN = Individual (retail) customer, SP = Sales
@@ -29,7 +29,7 @@ attributes:
     type: nchar(2)
     nullable: false
   classification: unclassified
-- id: aw2019.person.person.name_style
+- id: sqlserver.aw2019.person.person.name_style
   logical:
     name: Name Style
   description: 0 = The data in FirstName and LastName are stored in western style (first name, last name)
@@ -39,7 +39,7 @@ attributes:
     type: bit
     nullable: false
   classification: unclassified
-- id: aw2019.person.person.title
+- id: sqlserver.aw2019.person.person.title
   logical:
     name: Title
   description: A courtesy title. For example, Mr. or Ms.
@@ -48,7 +48,7 @@ attributes:
     type: nvarchar(8)
     nullable: true
   classification: unclassified
-- id: aw2019.person.person.first_name
+- id: sqlserver.aw2019.person.person.first_name
   logical:
     name: First Name
   description: First name of the person.
@@ -57,7 +57,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.person.person.middle_name
+- id: sqlserver.aw2019.person.person.middle_name
   logical:
     name: Middle Initial
   description: Middle initial of the person.
@@ -66,7 +66,7 @@ attributes:
     type: nvarchar(50)
     nullable: true
   classification: unclassified
-- id: aw2019.person.person.last_name
+- id: sqlserver.aw2019.person.person.last_name
   logical:
     name: Last Name
   description: Last name of the person.
@@ -75,7 +75,7 @@ attributes:
     type: nvarchar(50)
     nullable: false
   classification: unclassified
-- id: aw2019.person.person.suffix
+- id: sqlserver.aw2019.person.person.suffix
   logical:
     name: Suffix
   description: Surname suffix. For example, Sr. or Jr.
@@ -84,7 +84,7 @@ attributes:
     type: nvarchar(10)
     nullable: true
   classification: unclassified
-- id: aw2019.person.person.email_promotion
+- id: sqlserver.aw2019.person.person.email_promotion
   logical:
     name: Email Promotion
   description: 0 = Contact does not wish to receive e-mail promotions, 1 = Contact does wish to receive
@@ -95,7 +95,7 @@ attributes:
     type: int
     nullable: false
   classification: unclassified
-- id: aw2019.person.person.additional_contact_info
+- id: sqlserver.aw2019.person.person.additional_contact_info
   logical:
     name: Additional Contact Info
   description: Additional contact information about the person stored in xml format.
@@ -104,7 +104,7 @@ attributes:
     type: xml
     nullable: true
   classification: unclassified
-- id: aw2019.person.person.demographics
+- id: sqlserver.aw2019.person.person.demographics
   logical:
     name: Demographics
   description: Personal information such as hobbies, and income collected from online shoppers. Used for
@@ -114,7 +114,7 @@ attributes:
     type: xml
     nullable: true
   classification: unclassified
-- id: aw2019.person.person.rowguid
+- id: sqlserver.aw2019.person.person.rowguid
   logical:
     name: Rowguid
   description: ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication
@@ -124,7 +124,7 @@ attributes:
     type: uniqueidentifier
     nullable: false
   classification: unclassified
-- id: aw2019.person.person.modified_date
+- id: sqlserver.aw2019.person.person.modified_date
   logical:
     name: Modified Date
   description: Date and time the record was last updated.
@@ -149,8 +149,8 @@ indexes:
   - MiddleInitial
   unique: false
 relationships:
-- id: aw2019.rel.person__business_entity
-  to: aw2019.person.business_entity
+- id: sqlserver.aw2019.rel.person__business_entity
+  to: sqlserver.aw2019.person.business_entity
   columns:
     BusinessEntityID: BusinessEntityID
   cardinality: one-to-one
