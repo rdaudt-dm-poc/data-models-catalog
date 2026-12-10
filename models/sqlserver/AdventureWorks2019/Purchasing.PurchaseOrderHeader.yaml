@@ -92,24 +92,6 @@ attributes:
     type: money
     nullable: false
   classification: unclassified
-- id: sqlserver.aw2019.purchasing.purchase_order_header.discount_percentage
-  logical:
-    name: Discount Percentage
-  description: Discount on the whole order as a percent, where 10.00 means 10 percent off. Empty when no percentage discount applies. An order has a percentage or an amount, never both.
-  physical:
-    name: DiscountPercentage
-    type: decimal(5,2)
-    nullable: true
-  classification: unclassified
-- id: sqlserver.aw2019.purchasing.purchase_order_header.discount_amount
-  logical:
-    name: Discount Amount
-  description: Discount on the whole order as a sum of money taken off. Empty when no money discount applies. An order has a percentage or an amount, never both.
-  physical:
-    name: DiscountAmount
-    type: money
-    nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.purchase_order_header.tax_amt
   logical:
     name: Tax Amt
@@ -131,7 +113,7 @@ attributes:
 - id: sqlserver.aw2019.purchasing.purchase_order_header.total_due
   logical:
     name: Total Due
-  description: Total due to vendor, after any order discount. Computed as Subtotal - discount + TaxAmt + Freight.
+  description: Total due to vendor. Computed as Subtotal + TaxAmt + Freight.
   physical:
     name: TotalDue
     type: money
