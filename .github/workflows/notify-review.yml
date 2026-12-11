@@ -1,7 +1,7 @@
 name: notify-review
 
-# Demo only: Telegram messages about a failed AI review (to both) and about
-# what the DA says (to the team member).
+# Demo only: Telegram messages about the AI review and about what the DA says
+# (to the team member).
 on:
   check_run:
     types: [completed]
@@ -14,14 +14,16 @@ permissions: {}
 
 jobs:
   ai:
-    # "No verdict" and "did not run" are failures of the review, not of the change.
+    # Pass or fail goes to both. "No verdict" and "did not run" say nothing about
+    # the change, and "No model changes" means nothing was reviewed.
     if: >-
       github.event_name == 'check_run' &&
       github.event.check_run.name == 'ai-review' &&
       github.event.check_run.app.id == 5986108 &&
-      github.event.check_run.conclusion == 'failure' &&
+      (github.event.check_run.conclusion == 'success' || github.event.check_run.conclusion == 'failure') &&
       github.event.check_run.output.title != 'No verdict' &&
       github.event.check_run.output.title != 'The AI review did not run' &&
+      github.event.check_run.output.title != 'No model changes' &&
       github.event.check_run.pull_requests[0]
     runs-on: ubuntu-latest
     steps:
@@ -30,7 +32,10 @@ jobs:
           CHAT_DA: ${{ secrets.CHAT_DA }}
           CHAT_MEMBER: ${{ secrets.CHAT_MEMBER }}
           TEXT: >-
-            ${{ format('AI review completed: #{0} is not compliant ({1}). {2}/{3}/pull/{0}', github.event.check_run.pull_requests[0].number, github.event.check_run.output.title, github.server_url, github.repository) }}
+            ${{ format(github.event.check_run.conclusion == 'success'
+            && 'AI review passed: #{0} is now waiting for the data architect''s review ({1}). {2}/{3}/pull/{0}'
+            || 'AI review completed: #{0} is not compliant ({1}). {2}/{3}/pull/{0}',
+            github.event.check_run.pull_requests[0].number, github.event.check_run.output.title, github.server_url, github.repository) }}
         run: |
           for chat in "$CHAT_DA" "$CHAT_MEMBER"; do
             curl -sS --fail-with-body -o /dev/null "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$chat" --data-urlencode "text=$TEXT"
