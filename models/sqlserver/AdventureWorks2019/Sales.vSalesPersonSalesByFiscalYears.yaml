@@ -97,7 +97,7 @@ sql: |
       ,pvt.[2004]
   FROM (SELECT
           soh.[SalesPersonID]
-          ,p.[FirstName] + ' ' + COALESCE(p.[MiddleInitial], '') + ' ' + p.[LastName] AS [FullName]
+          ,p.[FirstName] + ' ' + COALESCE(p.[MiddleInfo], '') + ' ' + p.[LastName] AS [FullName]
           ,e.[JobTitle]
           ,st.[Name] AS [SalesTerritory]
           ,soh.[SubTotal]

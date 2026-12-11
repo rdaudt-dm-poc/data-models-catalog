@@ -196,7 +196,7 @@ sql: |
       p.[BusinessEntityID]
       ,p.[Title]
       ,p.[FirstName]
-      ,p.[MiddleInitial] AS [MiddleName]
+      ,p.[MiddleInfo] AS [MiddleName]
       ,p.[LastName]
       ,p.[Suffix]
       ,pp.[PhoneNumber]
