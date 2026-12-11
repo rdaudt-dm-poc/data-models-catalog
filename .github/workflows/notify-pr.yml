@@ -1,0 +1,26 @@
+name: notify-pr
+
+# Demo only: Telegram message when a team pull request is opened or merged.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, closed]
+
+permissions: {}
+
+jobs:
+  send:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'rdaudt' &&
+      (github.event.action == 'opened' || github.event.pull_request.merged)
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ github.event.action == 'opened' && secrets.CHAT_DA || secrets.CHAT_MEMBER }}
+          TEXT: >-
+            ${{ github.event.action == 'opened'
+            && format('{0} submitted a change: #{1} "{2}". Checks are running. {3}', github.event.pull_request.user.login, github.event.pull_request.number, github.event.pull_request.title, github.event.pull_request.html_url)
+            || format('Accepted and merged: #{0} "{1}". {2}', github.event.pull_request.number, github.event.pull_request.title, github.event.pull_request.html_url) }}
+        run: curl -sS --fail-with-body -o /dev/null "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$TEXT"
