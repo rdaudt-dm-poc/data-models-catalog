@@ -1,6 +1,7 @@
 name: notify-review
 
-# Demo only: Telegram message to the team member about the AI review and the DA.
+# Demo only: Telegram messages about a failed AI review (to both) and about
+# what the DA says (to the team member).
 on:
   check_run:
     types: [completed]
@@ -26,10 +27,14 @@ jobs:
     steps:
       - env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          CHAT: ${{ secrets.CHAT_MEMBER }}
+          CHAT_DA: ${{ secrets.CHAT_DA }}
+          CHAT_MEMBER: ${{ secrets.CHAT_MEMBER }}
           TEXT: >-
-            ${{ format('AI review: #{0} is not compliant ({1}). {2}/{3}/pull/{0}', github.event.check_run.pull_requests[0].number, github.event.check_run.output.title, github.server_url, github.repository) }}
-        run: curl -sS --fail-with-body -o /dev/null "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$TEXT"
+            ${{ format('AI review completed: #{0} is not compliant ({1}). {2}/{3}/pull/{0}', github.event.check_run.pull_requests[0].number, github.event.check_run.output.title, github.server_url, github.repository) }}
+        run: |
+          for chat in "$CHAT_DA" "$CHAT_MEMBER"; do
+            curl -sS --fail-with-body -o /dev/null "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$chat" --data-urlencode "text=$TEXT"
+          done
 
   da:
     if: >-
