@@ -1,0 +1,55 @@
+name: notify-review
+
+# Demo only: Telegram message to the team member about the AI review and the DA.
+on:
+  check_run:
+    types: [completed]
+  pull_request_review:
+    types: [submitted]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  ai:
+    # "No verdict" and "did not run" are failures of the review, not of the change.
+    if: >-
+      github.event_name == 'check_run' &&
+      github.event.check_run.name == 'ai-review' &&
+      github.event.check_run.app.id == 5986108 &&
+      github.event.check_run.conclusion == 'failure' &&
+      github.event.check_run.output.title != 'No verdict' &&
+      github.event.check_run.output.title != 'The AI review did not run' &&
+      github.event.check_run.pull_requests[0]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.CHAT_MEMBER }}
+          TEXT: >-
+            ${{ format('AI review: #{0} is not compliant ({1}). {2}/{3}/pull/{0}', github.event.check_run.pull_requests[0].number, github.event.check_run.output.title, github.server_url, github.repository) }}
+        run: curl -sS --fail-with-body -o /dev/null "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$TEXT"
+
+  da:
+    if: >-
+      (github.event_name == 'pull_request_review' &&
+       github.event.review.user.login == 'rdaudt' &&
+       github.event.pull_request.user.login != 'rdaudt') ||
+      (github.event_name == 'issue_comment' &&
+       github.event.issue.pull_request &&
+       github.event.comment.user.login == 'rdaudt' &&
+       github.event.issue.user.login != 'rdaudt' &&
+       !startsWith(github.event.comment.body, '/decision'))
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.CHAT_MEMBER }}
+          WHAT: >-
+            ${{ github.event.review.state == 'approved' && 'approved your change'
+            || github.event.review.state == 'changes_requested' && 'asked for changes'
+            || 'commented or asked for more information' }}
+          NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+          URL: ${{ github.event.review.html_url || github.event.comment.html_url }}
+        run: curl -sS --fail-with-body -o /dev/null "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=The data architect $WHAT on #$NUMBER. $URL"
