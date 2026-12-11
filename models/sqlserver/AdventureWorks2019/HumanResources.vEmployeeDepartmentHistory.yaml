@@ -127,7 +127,7 @@ sql: |
       e.[BusinessEntityID]
       ,p.[Title]
       ,p.[FirstName]
-      ,p.[MiddleInitial] AS [MiddleName]
+      ,p.[MiddleSomething] AS [MiddleName]
       ,p.[LastName]
       ,p.[Suffix]
       ,s.[Name] AS [Shift]

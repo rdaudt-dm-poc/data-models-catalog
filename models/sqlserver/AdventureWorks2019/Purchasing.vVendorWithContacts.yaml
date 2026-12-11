@@ -139,7 +139,7 @@ sql: |
       ,ct.[Name] AS [ContactType]
       ,p.[Title]
       ,p.[FirstName]
-      ,p.[MiddleInitial] AS [MiddleName]
+      ,p.[MiddleSomething] AS [MiddleName]
       ,p.[LastName]
       ,p.[Suffix]
       ,pp.[PhoneNumber]
