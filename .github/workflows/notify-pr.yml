@@ -1,10 +1,12 @@
 name: notify-pr
 
-# Demo only: Telegram message when a team pull request is opened or merged.
+# Demo only: Telegram messages about a team pull request. The data architect (DA inbox)
+# hears when it is opened, gets new commits, or is closed without merging; the team
+# member (Member inbox) hears when it is merged.
 on:
   pull_request_target:
     branches: [main]
-    types: [opened, closed]
+    types: [opened, synchronize, closed]
 
 permissions: {}
 
@@ -12,15 +14,18 @@ jobs:
   send:
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.user.login != 'rdaudt' &&
-      (github.event.action == 'opened' || github.event.pull_request.merged)
+      github.event.pull_request.user.login != 'rdaudt'
     runs-on: ubuntu-latest
     steps:
       - env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          CHAT: ${{ github.event.action == 'opened' && secrets.CHAT_DA || secrets.CHAT_MEMBER }}
+          CHAT: ${{ github.event.pull_request.merged && secrets.CHAT_MEMBER || secrets.CHAT_DA }}
           TEXT: >-
             ${{ github.event.action == 'opened'
             && format('{0} submitted a change: #{1} "{2}". Checks are running. {3}', github.event.pull_request.user.login, github.event.pull_request.number, github.event.pull_request.title, github.event.pull_request.html_url)
-            || format('Accepted and merged: #{0} "{1}". {2}', github.event.pull_request.number, github.event.pull_request.title, github.event.pull_request.html_url) }}
+            || github.event.action == 'synchronize'
+            && format('{0} pushed new commits to #{1} "{2}". Checks are re-running. {3}', github.event.pull_request.user.login, github.event.pull_request.number, github.event.pull_request.title, github.event.pull_request.html_url)
+            || github.event.pull_request.merged
+            && format('Accepted and merged: #{0} "{1}". {2}', github.event.pull_request.number, github.event.pull_request.title, github.event.pull_request.html_url)
+            || format('{0} withdrew #{1} "{2}". {3}', github.event.pull_request.user.login, github.event.pull_request.number, github.event.pull_request.title, github.event.pull_request.html_url) }}
         run: curl -sS --fail-with-body -o /dev/null "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$TEXT"
