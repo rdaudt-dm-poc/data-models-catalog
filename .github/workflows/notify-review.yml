@@ -62,7 +62,8 @@ jobs:
             || 'commented or asked for more information' }}
           NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
           URL: ${{ github.event.review.html_url || github.event.comment.html_url }}
-        run: curl -sS --fail-with-body -o /dev/null "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=The data architect $WHAT on #$NUMBER. $URL"
+        run: |
+          curl -sS --fail-with-body -o /dev/null "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=The data architect $WHAT on #$NUMBER. $URL"
 
   team:
     # Comments and reviews by anyone but the DA go to the DA. Not sent: bots, /decision
@@ -88,4 +89,5 @@ jobs:
           WHAT: ${{ github.event_name == 'pull_request_review' && 'reviewed' || 'commented on' }}
           NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
           URL: ${{ github.event.review.html_url || github.event.comment.html_url }}
-        run: curl -sS --fail-with-body -o /dev/null "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$WHO $WHAT #$NUMBER. $URL"
+        run: |
+          curl -sS --fail-with-body -o /dev/null "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$WHO $WHAT #$NUMBER. $URL"
