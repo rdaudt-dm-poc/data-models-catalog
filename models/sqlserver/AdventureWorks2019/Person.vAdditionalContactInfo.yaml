@@ -178,7 +178,7 @@ sql: |
       [BusinessEntityID]
       ,[FirstName]
       ,[MiddleInitial] AS [MiddleName]
-      ,[LastName]
+      ,[UltimoNome] AS [LastName]
       ,[ContactInfo].ref.value(N'declare namespace ci="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ContactInfo";
           declare namespace act="http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ContactTypes";
           (act:telephoneNumber)[1]/act:number', 'nvarchar(50)') AS [TelephoneNumber]

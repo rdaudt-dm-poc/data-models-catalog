@@ -233,7 +233,7 @@ sql: |
       ,p.[Title]
       ,p.[FirstName]
       ,p.[MiddleInitial] AS [MiddleName]
-      ,p.[LastName]
+      ,p.[UltimoNome] AS [LastName]
       ,p.[Suffix]
       ,e.[JobTitle]
       ,pp.[PhoneNumber]

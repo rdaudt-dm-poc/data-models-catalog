@@ -71,7 +71,7 @@ attributes:
     name: Last Name
   description: Last name of the person.
   physical:
-    name: LastName
+    name: UltimoNome
     type: nvarchar(50)
     nullable: false
   classification: unclassified
@@ -142,9 +142,9 @@ indexes:
   columns:
   - rowguid
   unique: true
-- name: IX_Person_LastName_FirstName_MiddleInitial
+- name: IX_Person_UltimoNome_FirstName_MiddleInitial
   columns:
-  - LastName
+  - UltimoNome
   - FirstName
   - MiddleInitial
   unique: false
