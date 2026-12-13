@@ -84,10 +84,10 @@ attributes:
   classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee.gender
   logical:
-    name: Gender
+    name: Gender2
   description: M = Male, F = Female
   physical:
-    name: Gender
+    name: Gender2
     type: nchar(1)
     nullable: false
   classification: unclassified
