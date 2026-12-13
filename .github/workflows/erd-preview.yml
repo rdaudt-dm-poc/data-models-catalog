@@ -9,6 +9,10 @@ name: erd-preview
 #            and the commit ids, checked by pattern before use.
 #   cleanup: on close, removes pr/<n>/ the same way.
 # Pull requests from forks get no preview.
+# One-time admin step: enable Pages for the gh-pages branch (Settings, Pages, Deploy
+# from a branch, gh-pages, root). Until then a preview link answers 404.
+# The two gh-pages checkouts keep their credentials (no persist-credentials: false)
+# because the same step later pushes with them; the job runs no PR or app code.
 on:
   pull_request_target:
     # Only PRs into main: see model-schema.yml.
@@ -82,10 +86,15 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           git fetch --no-tags origin "$HEAD_SHA"
+          # The Pages address is https://<owner>.github.io/<repo>/pr/<n>/
+          owner=$(printf '%s' "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z')
+          repo=${GITHUB_REPOSITORY#*/}
+          printf '%s' "$owner" | grep -Eq '^[a-z0-9_.-]+$' || { echo "::error::unexpected repository owner"; exit 1; }
+          printf '%s' "$repo" | grep -Eq '^[A-Za-z0-9_.-]+$' || { echo "::error::unexpected repository name"; exit 1; }
           # Always exits 0. The page is written only when one could be built, and the
           # comment says which. The link is in the comment only when there is a page.
           python -m tools.erd_html "$BASE_SHA" "$HEAD_SHA" --out site --comment-out comment.md \
-            --url "https://rdaudt-dm-poc.github.io/data-models-catalog/pr/$PR/"
+            --url "https://$owner.github.io/$repo/pr/$PR/"
           # Hand over these two files and nothing else.
           mkdir "$RUNNER_TEMP/erd-out"
           cp comment.md "$RUNNER_TEMP/erd-out/comment.md"
@@ -99,9 +108,11 @@ jobs:
           retention-days: 1
 
   # Writes to gh-pages. Runs nothing from the pull request and none of the app.
+  # Runs also when the build failed, to say so in the comment; it then touches no page.
   publish:
     needs: build
     if: >-
+      always() && needs.build.result != 'skipped' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.action != 'closed'
     runs-on: ubuntu-latest
@@ -130,10 +141,10 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          now=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.state + " " + .head.sha')
+          now=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.state + " " + .head.sha') || now=unknown
           if [ "$now" = "open $HEAD_SHA" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
 
-      - if: steps.fresh.outputs.go == 'true'
+      - if: steps.fresh.outputs.go == 'true' && needs.build.result == 'success'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: erd-preview
@@ -143,7 +154,7 @@ jobs:
       # expected regular files, within the size limit.
       - id: artifact
         name: Check what the build handed over
-        if: steps.fresh.outputs.go == 'true'
+        if: steps.fresh.outputs.go == 'true' && needs.build.result == 'success'
         run: |
           dir="$RUNNER_TEMP/erd-out"
           found=$(find "$dir" -mindepth 1 -printf '%y %P\n' | sort)
@@ -163,26 +174,27 @@ jobs:
 
       - id: branch
         name: Look for the gh-pages branch
-        if: steps.fresh.outputs.go == 'true'
+        if: steps.fresh.outputs.go == 'true' && needs.build.result == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # A missing branch answers "Branch not found (HTTP 404)". Any other failure stops here.
           if out=$(gh api "repos/$GITHUB_REPOSITORY/branches/gh-pages" --jq .name 2>&1); then
             echo "exists=true" >> "$GITHUB_OUTPUT"
-          elif printf '%s' "$out" | grep -q 'Not Found'; then
+          elif printf '%s' "$out" | grep -Eq 'HTTP 404'; then
             echo "exists=false" >> "$GITHUB_OUTPUT"
           else
             echo "::error::could not look up gh-pages"; exit 1
           fi
 
-      - if: steps.fresh.outputs.go == 'true' && steps.branch.outputs.exists == 'true'
+      - if: steps.fresh.outputs.go == 'true' && needs.build.result == 'success' && steps.branch.outputs.exists == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: gh-pages
           path: pages
 
       - name: Start the gh-pages branch
-        if: steps.fresh.outputs.go == 'true' && steps.branch.outputs.exists == 'false'
+        if: steps.fresh.outputs.go == 'true' && needs.build.result == 'success' && steps.branch.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -194,62 +206,89 @@ jobs:
           echo "::add-mask::$auth"
           git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $auth"
 
-      - name: Replace pr/<n>/ and rebuild the root index
-        if: steps.fresh.outputs.go == 'true'
+      - name: Update gh-pages
+        if: steps.fresh.outputs.go == 'true' && needs.build.result == 'success'
         env:
+          GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PAGE: ${{ steps.artifact.outputs.page }}
         run: |
           cd pages
-          # An older page never lingers: it is replaced, or removed when there is none now.
-          rm -rf "pr/$PR"
-          if [ "$PAGE" = true ]; then
-            mkdir -p "pr/$PR"
-            cp "$RUNNER_TEMP/erd-out/index.html" "pr/$PR/index.html"
-            printf '%s\n' "$HEAD_SHA" | cut -c1-7 > "pr/$PR/head.txt"
-          fi
-          touch .nojekyll
-          # Plain shell. Only digits and hex from head.txt files are put in the index.
-          {
-            echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>ERD previews</title></head><body><h1>ERD previews</h1><ul>'
-            for f in pr/*/head.txt; do
-              [ -f "$f" ] && [ ! -L "$f" ] || continue
-              rest=${f#pr/}
-              n=${rest%/head.txt}
-              case "$n" in ''|*[!0-9]*) continue ;; esac
-              sha=$(cat "$f")
-              printf '%s' "$sha" | grep -Eq '^[0-9a-f]{7}$' || continue
-              printf '<li><a href="pr/%s/">PR #%s</a> %s</li>\n' "$n" "$n" "$sha"
-            done
-            echo '</ul></body></html>'
-          } > index.html
-
-      - name: Commit and push
-        if: steps.fresh.outputs.go == 'true'
-        env:
-          PR: ${{ github.event.pull_request.number }}
-        run: |
-          cd pages
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
-          git commit -q -m "ERD preview for PR #$PR"
-          git push origin HEAD:gh-pages
+          apply() {
+            mkdir -p pr
+            # An older page never lingers: it is replaced, or removed when there is none now.
+            rm -rf "pr/$PR"
+            if [ "$PAGE" = true ]; then
+              mkdir "pr/$PR"
+              cp "$RUNNER_TEMP/erd-out/index.html" "pr/$PR/index.html"
+              printf '%s\n' "$HEAD_SHA" | cut -c1-7 > "pr/$PR/head.txt"
+            fi
+            # Sweep: a close whose cleanup was dropped leaves a folder. Fails closed.
+            open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --paginate --jq '.[].number') \
+              || { echo "::error::could not list the open pull requests"; return 1; }
+            for d in pr/*/; do
+              n=${d#pr/}
+              n=${n%/}
+              case "$n" in ''|*[!0-9]*) continue ;; esac
+              printf '%s\n' "$open" | grep -qx "$n" || rm -rf "pr/$n"
+            done
+            touch .nojekyll
+            # Plain shell. Only digits and hex from head.txt files are put in the index.
+            {
+              echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>ERD previews</title></head><body><h1>ERD previews</h1><ul>'
+              for f in pr/*/head.txt; do
+                [ -f "$f" ] && [ ! -L "$f" ] || continue
+                rest=${f#pr/}
+                n=${rest%/head.txt}
+                case "$n" in ''|*[!0-9]*) continue ;; esac
+                sha=$(cat "$f")
+                printf '%s' "$sha" | grep -Eq '^[0-9a-f]{7}$' || continue
+                printf '<li><a href="pr/%s/">PR #%s</a> %s</li>\n' "$n" "$n" "$sha"
+              done
+              echo '</ul></body></html>'
+            } > index.html
+          }
+          # Three tries. When another write got in first, start again from its result.
+          for attempt in 1 2 3; do
+            apply
+            git add pr index.html .nojekyll
+            if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+            git commit -q -m "ERD preview for PR #$PR"
+            if git push origin HEAD:gh-pages; then exit 0; fi
+            [ "$attempt" -lt 3 ] || break
+            git fetch -q origin gh-pages
+            git reset -q --hard origin/gh-pages
+          done
+          echo "::error::could not push to gh-pages"
+          exit 1
 
       - name: Post or update the comment
         if: steps.fresh.outputs.go == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
+          BUILD: ${{ needs.build.result }}
+          SERVER_URL: ${{ github.server_url }}
+          RUN_ID: ${{ github.run_id }}
         run: |
+          if [ "$BUILD" = success ]; then
+            body="$RUNNER_TEMP/erd-out/comment.md"
+          else
+            printf '%s' "$RUN_ID" | grep -Eq '^[0-9]+$' || { echo "::error::unexpected run id"; exit 1; }
+            printf '%s' "$SERVER_URL" | grep -Eq '^https://[A-Za-z0-9.-]+$' || { echo "::error::unexpected server url"; exit 1; }
+            body="$RUNNER_TEMP/failed.md"
+            printf '<!-- erd-preview -->\nNo ERD preview: the preview build failed; see the workflow run %s/%s/actions/runs/%s\n' \
+              "$SERVER_URL" "$GITHUB_REPOSITORY" "$RUN_ID" > "$body"
+          fi
           id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
             --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- erd-preview -->"))) | .id' | head -n 1)
           if [ -n "$id" ]; then
-            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F "body=@$RUNNER_TEMP/erd-out/comment.md" --silent
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F "body=@$body" --silent
           else
-            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F "body=@$RUNNER_TEMP/erd-out/comment.md" --silent
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F "body=@$body" --silent
           fi
 
   # On close (merged or not): the preview goes away. No build, no artifact.
@@ -277,9 +316,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # A missing branch answers "Branch not found (HTTP 404)". Any other failure stops here.
           if out=$(gh api "repos/$GITHUB_REPOSITORY/branches/gh-pages" --jq .name 2>&1); then
             echo "exists=true" >> "$GITHUB_OUTPUT"
-          elif printf '%s' "$out" | grep -q 'Not Found'; then
+          elif printf '%s' "$out" | grep -Eq 'HTTP 404'; then
             echo "exists=false" >> "$GITHUB_OUTPUT"
           else
             echo "::error::could not look up gh-pages"; exit 1
@@ -294,31 +334,53 @@ jobs:
       - name: Remove pr/<n>/ and rebuild the root index
         if: steps.branch.outputs.exists == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
         run: |
           cd pages
-          rm -rf "pr/$PR"
-          touch .nojekyll
-          # Plain shell. Only digits and hex from head.txt files are put in the index.
-          {
-            echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>ERD previews</title></head><body><h1>ERD previews</h1><ul>'
-            for f in pr/*/head.txt; do
-              [ -f "$f" ] && [ ! -L "$f" ] || continue
-              rest=${f#pr/}
-              n=${rest%/head.txt}
-              case "$n" in ''|*[!0-9]*) continue ;; esac
-              sha=$(cat "$f")
-              printf '%s' "$sha" | grep -Eq '^[0-9a-f]{7}$' || continue
-              printf '<li><a href="pr/%s/">PR #%s</a> %s</li>\n' "$n" "$n" "$sha"
-            done
-            echo '</ul></body></html>'
-          } > index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then echo "nothing to remove"; exit 0; fi
-          git commit -q -m "Remove the ERD preview for PR #$PR"
-          git push origin HEAD:gh-pages
+          apply() {
+            mkdir -p pr
+            rm -rf "pr/$PR"
+            # Sweep: a close whose cleanup was dropped leaves a folder. Fails closed.
+            open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --paginate --jq '.[].number') \
+              || { echo "::error::could not list the open pull requests"; return 1; }
+            for d in pr/*/; do
+              n=${d#pr/}
+              n=${n%/}
+              case "$n" in ''|*[!0-9]*) continue ;; esac
+              printf '%s\n' "$open" | grep -qx "$n" || rm -rf "pr/$n"
+            done
+            touch .nojekyll
+            # Plain shell. Only digits and hex from head.txt files are put in the index.
+            {
+              echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>ERD previews</title></head><body><h1>ERD previews</h1><ul>'
+              for f in pr/*/head.txt; do
+                [ -f "$f" ] && [ ! -L "$f" ] || continue
+                rest=${f#pr/}
+                n=${rest%/head.txt}
+                case "$n" in ''|*[!0-9]*) continue ;; esac
+                sha=$(cat "$f")
+                printf '%s' "$sha" | grep -Eq '^[0-9a-f]{7}$' || continue
+                printf '<li><a href="pr/%s/">PR #%s</a> %s</li>\n' "$n" "$n" "$sha"
+              done
+              echo '</ul></body></html>'
+            } > index.html
+          }
+          # Three tries. When another write got in first, start again from its result.
+          for attempt in 1 2 3; do
+            apply
+            git add pr index.html .nojekyll
+            if git diff --cached --quiet; then echo "nothing to remove"; exit 0; fi
+            git commit -q -m "Remove the ERD preview for PR #$PR"
+            if git push origin HEAD:gh-pages; then exit 0; fi
+            [ "$attempt" -lt 3 ] || break
+            git fetch -q origin gh-pages
+            git reset -q --hard origin/gh-pages
+          done
+          echo "::error::could not push to gh-pages"
+          exit 1
 
       - name: Update the comment
         env:
