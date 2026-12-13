@@ -94,8 +94,7 @@ def tool_jobs():
     return found
 
 
-@pytest.mark.parametrize("steps", tool_jobs())
-def test_a_job_that_runs_tools_runs_the_pinned_app(steps):
+def assert_runs_the_pinned_app(steps):
     checkouts = [s for s in steps if s.get("uses", "").startswith("actions/checkout@")]
     models, app = checkouts[0], checkouts[-1]
     assert models["with"]["ref"] == "main" and "repository" not in models["with"]
@@ -111,6 +110,11 @@ def test_a_job_that_runs_tools_runs_the_pinned_app(steps):
     install = next(s for s in steps if "pip install" in s.get("run", ""))
     assert "-r .app/requirements.txt" in install["run"] and "tools.__file__" in install["run"]
     assert steps.index(app) < steps.index(install)
+
+
+@pytest.mark.parametrize("steps", tool_jobs())
+def test_a_job_that_runs_tools_runs_the_pinned_app(steps):
+    assert_runs_the_pinned_app(steps)
 
 
 # A pull request's code must never be what a trusted job executes.
@@ -131,3 +135,137 @@ def test_pin_review_runs_for_app_pin_changes_and_can_only_comment():
     job = workflow["jobs"]["comment"]
     assert job["permissions"] == {"contents": "read", "pull-requests": "write"}
     assert "environment" not in job and "secrets." not in yaml.safe_dump(job)
+
+
+# The ERD preview. The build job runs the pinned app over the PR's files, as data, with
+# a read-only token. The jobs that can write run no app code and no PR-supplied code,
+# and no PR-controlled text reaches a script.
+FORK_GUARD = "github.event.pull_request.head.repo.full_name == github.repository"
+PR_TEXT = re.compile(r"github\.event\.pull_request\.(title|body|head\.ref|head\.label)|github\.head_ref")
+
+
+def preview_jobs():
+    return jobs("erd-preview.yml")
+
+
+def scripts(job):
+    return [step.get("run", "") for step in job["steps"]]
+
+
+def test_erd_preview_is_trusted_and_runs_for_the_four_pull_request_actions():
+    workflow = yaml.safe_load((WORKFLOWS / "erd-preview.yml").read_text(encoding="utf-8"))
+    assert workflow[True] == {"pull_request_target": {
+        "branches": ["main"], "types": ["opened", "synchronize", "reopened", "closed"]}}
+    assert workflow["permissions"] == {"contents": "read"}
+    assert set(workflow["jobs"]) == {"build", "publish", "cleanup"}
+
+
+def test_erd_preview_build_is_read_only_and_runs_the_pinned_app():
+    build = preview_jobs()["build"]
+    assert build["permissions"] == {"contents": "read"}
+    assert "python -m tools.erd_html" in "\n".join(scripts(build))
+    assert_runs_the_pinned_app(build["steps"])
+
+
+@pytest.mark.parametrize("name", ["publish", "cleanup"])
+def test_erd_preview_write_jobs_run_no_app_and_no_pr_code(name):
+    job = preview_jobs()[name]
+    assert job["permissions"] == {"contents": "write", "pull-requests": "write"}
+    text = yaml.safe_dump(job, width=10000)
+    for forbidden in (".app", "PYTHONPATH", "python", "pip install", "npm ", "pip ", "environment", "secrets."):
+        assert forbidden not in text, forbidden
+
+
+def test_only_the_write_jobs_of_erd_preview_hold_contents_write():
+    for name, job in preview_jobs().items():
+        assert (job["permissions"].get("contents") == "write") == (name in {"publish", "cleanup"})
+
+
+def test_erd_preview_never_puts_pr_controlled_text_in_a_script():
+    text = (WORKFLOWS / "erd-preview.yml").read_text(encoding="utf-8")
+    assert not PR_TEXT.search(text)
+    for job in preview_jobs().values():
+        for script in scripts(job):
+            assert "${{" not in script, script  # values reach scripts through env: only
+
+
+def test_erd_preview_event_values_come_from_the_number_and_the_shas():
+    allowed = {"github.event.pull_request.number", "github.event.pull_request.base.sha",
+               "github.event.pull_request.head.sha"}
+    text = (WORKFLOWS / "erd-preview.yml").read_text(encoding="utf-8")
+    used = set(re.findall(r"github\.event\.[\w.]+", text))
+    assert used - allowed <= {"github.event.pull_request.head.repo.full_name", "github.event.action"}
+
+
+@pytest.mark.parametrize("name", ["build", "publish", "cleanup"])
+def test_erd_preview_validates_the_number_before_using_it(name):
+    job = preview_jobs()[name]
+    first = next(s for s in job["steps"] if re.search(r"\$\{?PR\b", s.get("run", "")))
+    assert "grep -Eq '^[0-9]+$'" in first["run"]
+    line = next(l for l in first["run"].splitlines() if "$PR" in l or "${PR}" in l)
+    assert "grep -Eq '^[0-9]+$'" in line and "exit 1" in line  # the first use is the check itself
+    assert first["env"]["PR"] == "${{ github.event.pull_request.number }}"
+
+
+@pytest.mark.parametrize("name", ["build", "publish"])
+def test_erd_preview_validates_the_commit_ids_before_using_them(name):
+    job = preview_jobs()[name]
+    first = next(s for s in job["steps"] if "HEAD_SHA" in s.get("run", ""))
+    assert "grep -Eq '^[0-9a-f]{40}$'" in first["run"]
+    assert first["env"]["HEAD_SHA"] == "${{ github.event.pull_request.head.sha }}"
+
+
+def test_erd_preview_jobs_skip_forks_and_split_on_closed():
+    for name, job in preview_jobs().items():
+        assert FORK_GUARD in job["if"], name
+    assert "action != 'closed'" in preview_jobs()["build"]["if"]
+    assert "action != 'closed'" in preview_jobs()["publish"]["if"]
+    assert "action == 'closed'" in preview_jobs()["cleanup"]["if"]
+    assert preview_jobs()["publish"]["needs"] == "build"
+
+
+def test_erd_preview_concurrency():
+    built = preview_jobs()
+    assert built["build"]["concurrency"] == {
+        "group": "erd-preview-build-${{ github.event.pull_request.number }}", "cancel-in-progress": True}
+    for name in ("publish", "cleanup"):  # one writer on gh-pages at a time
+        assert built[name]["concurrency"] == {"group": "erd-preview-publish", "cancel-in-progress": False}
+
+
+def test_erd_preview_has_timeouts():
+    assert [preview_jobs()[n]["timeout-minutes"] for n in ("build", "publish", "cleanup")] == [10, 5, 5]
+
+
+@pytest.mark.parametrize("name", ["publish", "cleanup"])
+def test_erd_preview_write_jobs_check_out_the_literal_gh_pages_branch(name):
+    checkouts = [s for s in preview_jobs()[name]["steps"] if s.get("uses", "").startswith("actions/checkout@")]
+    assert checkouts
+    for step in checkouts:
+        assert step["with"]["ref"] == "gh-pages" and "repository" not in step["with"]
+
+
+def test_erd_preview_publish_checks_what_the_build_handed_over():
+    publish = preview_jobs()["publish"]
+    download = next(s for s in publish["steps"] if s.get("uses", "").startswith("actions/download-artifact@"))
+    assert "run-id" not in download["with"] and "github-token" not in download["with"]
+    check = next(s for s in publish["steps"] if "-type l" in s.get("run", "") or "%y" in s.get("run", ""))
+    script = check["run"]
+    assert "index.html" in script and "comment.md" in script and "26214400" in script
+    assert "<!-- erd-preview -->" in script
+    # no file or folder from the artifact is ever executed or sourced
+    assert not re.search(r"(^|\s)(source|\.|bash|sh|eval)\s+\S*(erd-out|artifact)", "\n".join(scripts(publish)))
+
+
+def test_erd_preview_comment_is_found_and_patched_like_the_review_comment():
+    for name in ("publish", "cleanup"):
+        text = "\n".join(scripts(preview_jobs()[name]))
+        assert 'select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- erd-preview -->")))' in text
+        assert "-X PATCH" in text
+    assert "ERD preview removed." in "\n".join(scripts(preview_jobs()["cleanup"]))
+
+
+def test_erd_preview_root_index_is_built_from_validated_head_files_with_shell_only():
+    for name in ("publish", "cleanup"):
+        text = "\n".join(scripts(preview_jobs()[name]))
+        assert "pr/*/head.txt" in text
+        assert "[!0-9]" in text and "[0-9a-f]{7}" in text

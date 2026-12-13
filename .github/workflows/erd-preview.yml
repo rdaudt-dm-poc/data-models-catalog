@@ -1,0 +1,333 @@
+name: erd-preview
+
+# An interactive ERD of the change in a pull request, published to GitHub Pages
+# (the gh-pages branch) as pr/<n>/. The pull request is untrusted data, never code.
+#   build:   main's workflow, read-only token. Runs the pinned app, which reads the
+#            PR's files as git objects. Hands over two files and nothing else.
+#   publish: write token. Runs no app code and no PR-supplied code: only git, gh and
+#            shell, over the two checked files. No PR text is used, only the number
+#            and the commit ids, checked by pattern before use.
+#   cleanup: on close, removes pr/<n>/ the same way.
+# Pull requests from forks get no preview.
+on:
+  pull_request_target:
+    # Only PRs into main: see model-schema.yml.
+    branches: [main]
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    concurrency:
+      group: erd-preview-build-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    steps:
+      - name: Check the event values
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          printf '%s' "$PR" | grep -Eq '^[0-9]+$' || { echo "::error::the pull request number must be digits"; exit 1; }
+          printf '%s' "$BASE_SHA" | grep -Eq '^[0-9a-f]{40}$' || { echo "::error::the base must be a full commit id"; exit 1; }
+          printf '%s' "$HEAD_SHA" | grep -Eq '^[0-9a-f]{40}$' || { echo "::error::the head must be a full commit id"; exit 1; }
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - id: pin
+        # The app is the commit app.pin names on main, never a branch or the PR's code.
+        run: |
+          repo=$(sed -n 's/^repo: *//p' app.pin)
+          sha=$(sed -n 's/^sha: *//p' app.pin)
+          printf '%s' "$repo" | grep -Eq '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$' || { echo "::error::app.pin: repo must be owner/name"; exit 1; }
+          printf '%s' "$sha" | grep -Eq '^[0-9a-f]{40}$' || { echo "::error::app.pin: sha must be a full commit id"; exit 1; }
+          echo "repo=$repo" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          # -P stops the current directory shadowing the pinned app on sys.path.
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/.app" >> "$GITHUB_ENV"
+          echo "PYTHONSAFEPATH=1" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ steps.pin.outputs.repo }}
+          ref: ${{ steps.pin.outputs.sha }}
+          path: .app
+          persist-credentials: false
+
+      - run: |
+          pip install -r .app/requirements.txt
+          python -c "import pathlib, tools; assert pathlib.Path(tools.__file__).resolve().parent.parent == pathlib.Path('.app').resolve(), tools.__file__"
+
+      - name: Build the page and the comment
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags origin "$HEAD_SHA"
+          # Always exits 0. The page is written only when one could be built, and the
+          # comment says which. The link is in the comment only when there is a page.
+          python -m tools.erd_html "$BASE_SHA" "$HEAD_SHA" --out site --comment-out comment.md \
+            --url "https://rdaudt-dm-poc.github.io/data-models-catalog/pr/$PR/"
+          # Hand over these two files and nothing else.
+          mkdir "$RUNNER_TEMP/erd-out"
+          cp comment.md "$RUNNER_TEMP/erd-out/comment.md"
+          if [ -f site/index.html ]; then cp site/index.html "$RUNNER_TEMP/erd-out/index.html"; fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: erd-preview
+          path: ${{ runner.temp }}/erd-out
+          if-no-files-found: error
+          retention-days: 1
+
+  # Writes to gh-pages. Runs nothing from the pull request and none of the app.
+  publish:
+    needs: build
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    # One writer on gh-pages at a time, across pull requests.
+    concurrency:
+      group: erd-preview-publish
+      cancel-in-progress: false
+    steps:
+      - name: Check the event values
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          printf '%s' "$PR" | grep -Eq '^[0-9]+$' || { echo "::error::the pull request number must be digits"; exit 1; }
+          printf '%s' "$HEAD_SHA" | grep -Eq '^[0-9a-f]{40}$' || { echo "::error::the head must be a full commit id"; exit 1; }
+
+      # A newer push or a close can overtake this run: then it publishes nothing.
+      - id: fresh
+        name: Check the pull request is still open at this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          now=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.state + " " + .head.sha')
+          if [ "$now" = "open $HEAD_SHA" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
+
+      - if: steps.fresh.outputs.go == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: erd-preview
+          path: ${{ runner.temp }}/erd-out
+
+      # The files are data from a job that read the pull request. Take only the two
+      # expected regular files, within the size limit.
+      - id: artifact
+        name: Check what the build handed over
+        if: steps.fresh.outputs.go == 'true'
+        run: |
+          dir="$RUNNER_TEMP/erd-out"
+          found=$(find "$dir" -mindepth 1 -printf '%y %P\n' | sort)
+          if [ "$found" != "$(printf 'f comment.md\nf index.html')" ] && [ "$found" != "f comment.md" ]; then
+            echo "::error::the artifact must hold comment.md and optionally index.html, as plain files"
+            exit 1
+          fi
+          if [ -n "$(find "$dir" -mindepth 1 -type l)" ]; then echo "::error::the artifact holds a symlink"; exit 1; fi
+          [ "$(stat -c %s "$dir/comment.md")" -le 65536 ] || { echo "::error::comment.md is too large"; exit 1; }
+          [ "$(head -n 1 "$dir/comment.md")" = "<!-- erd-preview -->" ] || { echo "::error::comment.md does not start with the marker"; exit 1; }
+          if [ -f "$dir/index.html" ]; then
+            [ "$(stat -c %s "$dir/index.html")" -le 26214400 ] || { echo "::error::index.html is above 25 MB"; exit 1; }
+            echo "page=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "page=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - id: branch
+        name: Look for the gh-pages branch
+        if: steps.fresh.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if out=$(gh api "repos/$GITHUB_REPOSITORY/branches/gh-pages" --jq .name 2>&1); then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          elif printf '%s' "$out" | grep -q 'Not Found'; then
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::could not look up gh-pages"; exit 1
+          fi
+
+      - if: steps.fresh.outputs.go == 'true' && steps.branch.outputs.exists == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: pages
+
+      - name: Start the gh-pages branch
+        if: steps.fresh.outputs.go == 'true' && steps.branch.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir pages
+          cd pages
+          git init -q -b gh-pages
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $auth"
+
+      - name: Replace pr/<n>/ and rebuild the root index
+        if: steps.fresh.outputs.go == 'true'
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PAGE: ${{ steps.artifact.outputs.page }}
+        run: |
+          cd pages
+          # An older page never lingers: it is replaced, or removed when there is none now.
+          rm -rf "pr/$PR"
+          if [ "$PAGE" = true ]; then
+            mkdir -p "pr/$PR"
+            cp "$RUNNER_TEMP/erd-out/index.html" "pr/$PR/index.html"
+            printf '%s\n' "$HEAD_SHA" | cut -c1-7 > "pr/$PR/head.txt"
+          fi
+          touch .nojekyll
+          # Plain shell. Only digits and hex from head.txt files are put in the index.
+          {
+            echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>ERD previews</title></head><body><h1>ERD previews</h1><ul>'
+            for f in pr/*/head.txt; do
+              [ -f "$f" ] && [ ! -L "$f" ] || continue
+              rest=${f#pr/}
+              n=${rest%/head.txt}
+              case "$n" in ''|*[!0-9]*) continue ;; esac
+              sha=$(cat "$f")
+              printf '%s' "$sha" | grep -Eq '^[0-9a-f]{7}$' || continue
+              printf '<li><a href="pr/%s/">PR #%s</a> %s</li>\n' "$n" "$n" "$sha"
+            done
+            echo '</ul></body></html>'
+          } > index.html
+
+      - name: Commit and push
+        if: steps.fresh.outputs.go == 'true'
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          cd pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          git commit -q -m "ERD preview for PR #$PR"
+          git push origin HEAD:gh-pages
+
+      - name: Post or update the comment
+        if: steps.fresh.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- erd-preview -->"))) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F "body=@$RUNNER_TEMP/erd-out/comment.md" --silent
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F "body=@$RUNNER_TEMP/erd-out/comment.md" --silent
+          fi
+
+  # On close (merged or not): the preview goes away. No build, no artifact.
+  cleanup:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: erd-preview-publish
+      cancel-in-progress: false
+    steps:
+      - name: Check the event values
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          printf '%s' "$PR" | grep -Eq '^[0-9]+$' || { echo "::error::the pull request number must be digits"; exit 1; }
+
+      - id: branch
+        name: Look for the gh-pages branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if out=$(gh api "repos/$GITHUB_REPOSITORY/branches/gh-pages" --jq .name 2>&1); then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          elif printf '%s' "$out" | grep -q 'Not Found'; then
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::could not look up gh-pages"; exit 1
+          fi
+
+      - if: steps.branch.outputs.exists == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: pages
+
+      - name: Remove pr/<n>/ and rebuild the root index
+        if: steps.branch.outputs.exists == 'true'
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          cd pages
+          rm -rf "pr/$PR"
+          touch .nojekyll
+          # Plain shell. Only digits and hex from head.txt files are put in the index.
+          {
+            echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>ERD previews</title></head><body><h1>ERD previews</h1><ul>'
+            for f in pr/*/head.txt; do
+              [ -f "$f" ] && [ ! -L "$f" ] || continue
+              rest=${f#pr/}
+              n=${rest%/head.txt}
+              case "$n" in ''|*[!0-9]*) continue ;; esac
+              sha=$(cat "$f")
+              printf '%s' "$sha" | grep -Eq '^[0-9a-f]{7}$' || continue
+              printf '<li><a href="pr/%s/">PR #%s</a> %s</li>\n' "$n" "$n" "$sha"
+            done
+            echo '</ul></body></html>'
+          } > index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to remove"; exit 0; fi
+          git commit -q -m "Remove the ERD preview for PR #$PR"
+          git push origin HEAD:gh-pages
+
+      - name: Update the comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- erd-preview -->"))) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            printf '<!-- erd-preview -->\nERD preview removed.\n' > "$RUNNER_TEMP/removed.md"
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F "body=@$RUNNER_TEMP/removed.md" --silent
+          fi
