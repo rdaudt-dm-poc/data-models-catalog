@@ -16,6 +16,19 @@ go through data architect review; the app is maintained like ordinary software.
 - **Data architects:** [user guide for data architects](https://github.com/rdaudt-dm-poc/data-models-catalog-app/blob/main/docs/user-guide-da.md):
   review, decide and record a decision, with the assistant or without it.
 
+## Start with fresh data
+
+`models/` holds the two AdventureWorks databases as extracted, in the current format.
+After you have played with them (or to start from a clean copy), with no uncommitted
+changes:
+
+    scripts/reload-demo.ps1         # Windows; scripts/reload-demo.sh elsewhere
+
+It makes a local branch `demo/reload-<date>` with `models/` restored from the newest
+`demo-baseline-*` tag. Nothing is pushed. A data architect resets the shared repository
+with `--pr`, which opens a pull request. How the baseline is refreshed from SQL Server:
+`docs/releasing.md` in the app repository.
+
 ## Drafting a change with the assistant
 
 You need git, Python 3.12, the GitHub CLI (`gh auth login`) and Claude Code.
