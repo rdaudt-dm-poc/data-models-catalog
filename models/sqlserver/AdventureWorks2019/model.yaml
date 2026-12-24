@@ -1,69 +1,98 @@
 platform: sqlserver
 prefix: aw2019
 subject_areas:
-  dbo:
-  - sqlserver.aw2019.dbo.aw_build_version
-  - sqlserver.aw2019.dbo.database_log
-  - sqlserver.aw2019.dbo.error_log
-  HumanResources:
-  - sqlserver.aw2019.human_resources.department
-  - sqlserver.aw2019.human_resources.employee
-  - sqlserver.aw2019.human_resources.employee_department_history
-  - sqlserver.aw2019.human_resources.employee_pay_history
-  - sqlserver.aw2019.human_resources.job_candidate
-  - sqlserver.aw2019.human_resources.shift
-  - sqlserver.aw2019.human_resources.v_employee
-  - sqlserver.aw2019.human_resources.v_employee_department
-  - sqlserver.aw2019.human_resources.v_employee_department_history
-  - sqlserver.aw2019.human_resources.v_job_candidate
-  - sqlserver.aw2019.human_resources.v_job_candidate_education
-  - sqlserver.aw2019.human_resources.v_job_candidate_employment
-  Person:
+  Addresses & Geography:
   - sqlserver.aw2019.person.address
   - sqlserver.aw2019.person.address_type
   - sqlserver.aw2019.person.business_entity
   - sqlserver.aw2019.person.business_entity_address
+  - sqlserver.aw2019.person.country_region
+  - sqlserver.aw2019.person.state_province
+  - sqlserver.aw2019.person.v_state_province_country_region
+  - sqlserver.aw2019.sales.sales_territory
+  Currency, Tax & Payment:
+  - sqlserver.aw2019.person.country_region
+  - sqlserver.aw2019.person.person
+  - sqlserver.aw2019.person.state_province
+  - sqlserver.aw2019.sales.country_region_currency
+  - sqlserver.aw2019.sales.credit_card
+  - sqlserver.aw2019.sales.currency
+  - sqlserver.aw2019.sales.currency_rate
+  - sqlserver.aw2019.sales.person_credit_card
+  - sqlserver.aw2019.sales.sales_tax_rate
+  Customers:
+  - sqlserver.aw2019.person.business_entity
+  - sqlserver.aw2019.person.person
+  - sqlserver.aw2019.sales.customer
+  - sqlserver.aw2019.sales.sales_person
+  - sqlserver.aw2019.sales.sales_territory
+  - sqlserver.aw2019.sales.store
+  - sqlserver.aw2019.sales.v_individual_customer
+  - sqlserver.aw2019.sales.v_person_demographics
+  - sqlserver.aw2019.sales.v_store_with_addresses
+  - sqlserver.aw2019.sales.v_store_with_contacts
+  - sqlserver.aw2019.sales.v_store_with_demographics
+  Human Resources:
+  - sqlserver.aw2019.human_resources.department
+  - sqlserver.aw2019.human_resources.employee
+  - sqlserver.aw2019.human_resources.employee_department_history
+  - sqlserver.aw2019.human_resources.employee_pay_history
+  - sqlserver.aw2019.human_resources.shift
+  - sqlserver.aw2019.human_resources.v_employee
+  - sqlserver.aw2019.human_resources.v_employee_department
+  - sqlserver.aw2019.human_resources.v_employee_department_history
+  - sqlserver.aw2019.person.person
+  Manufacturing & Inventory:
+  - sqlserver.aw2019.production.bill_of_materials
+  - sqlserver.aw2019.production.location
+  - sqlserver.aw2019.production.product
+  - sqlserver.aw2019.production.product_inventory
+  - sqlserver.aw2019.production.scrap_reason
+  - sqlserver.aw2019.production.transaction_history
+  - sqlserver.aw2019.production.transaction_history_archive
+  - sqlserver.aw2019.production.unit_measure
+  - sqlserver.aw2019.production.v_product_model_instructions
+  - sqlserver.aw2019.production.work_order
+  - sqlserver.aw2019.production.work_order_routing
+  People & Contacts:
+  - sqlserver.aw2019.person.business_entity
   - sqlserver.aw2019.person.business_entity_contact
   - sqlserver.aw2019.person.contact_type
-  - sqlserver.aw2019.person.country_region
   - sqlserver.aw2019.person.email_address
   - sqlserver.aw2019.person.password
   - sqlserver.aw2019.person.person
   - sqlserver.aw2019.person.person_phone
   - sqlserver.aw2019.person.phone_number_type
-  - sqlserver.aw2019.person.state_province
   - sqlserver.aw2019.person.v_additional_contact_info
-  - sqlserver.aw2019.person.v_state_province_country_region
-  Production:
-  - sqlserver.aw2019.production.bill_of_materials
+  Product Catalog:
   - sqlserver.aw2019.production.culture
-  - sqlserver.aw2019.production.document
-  - sqlserver.aw2019.production.illustration
-  - sqlserver.aw2019.production.location
   - sqlserver.aw2019.production.product
   - sqlserver.aw2019.production.product_category
   - sqlserver.aw2019.production.product_cost_history
   - sqlserver.aw2019.production.product_description
-  - sqlserver.aw2019.production.product_document
-  - sqlserver.aw2019.production.product_inventory
   - sqlserver.aw2019.production.product_list_price_history
   - sqlserver.aw2019.production.product_model
-  - sqlserver.aw2019.production.product_model_illustration
   - sqlserver.aw2019.production.product_model_product_description_culture
-  - sqlserver.aw2019.production.product_photo
-  - sqlserver.aw2019.production.product_product_photo
   - sqlserver.aw2019.production.product_review
   - sqlserver.aw2019.production.product_subcategory
-  - sqlserver.aw2019.production.scrap_reason
-  - sqlserver.aw2019.production.transaction_history
-  - sqlserver.aw2019.production.transaction_history_archive
   - sqlserver.aw2019.production.unit_measure
   - sqlserver.aw2019.production.v_product_and_description
   - sqlserver.aw2019.production.v_product_model_catalog_description
-  - sqlserver.aw2019.production.v_product_model_instructions
-  - sqlserver.aw2019.production.work_order
-  - sqlserver.aw2019.production.work_order_routing
+  Product Media & Documents:
+  - sqlserver.aw2019.human_resources.employee
+  - sqlserver.aw2019.production.document
+  - sqlserver.aw2019.production.illustration
+  - sqlserver.aw2019.production.product
+  - sqlserver.aw2019.production.product_document
+  - sqlserver.aw2019.production.product_model
+  - sqlserver.aw2019.production.product_model_illustration
+  - sqlserver.aw2019.production.product_photo
+  - sqlserver.aw2019.production.product_product_photo
   Purchasing:
+  - sqlserver.aw2019.human_resources.employee
+  - sqlserver.aw2019.person.business_entity
+  - sqlserver.aw2019.production.product
+  - sqlserver.aw2019.production.unit_measure
   - sqlserver.aw2019.purchasing.product_vendor
   - sqlserver.aw2019.purchasing.purchase_order_detail
   - sqlserver.aw2019.purchasing.purchase_order_header
@@ -71,30 +100,38 @@ subject_areas:
   - sqlserver.aw2019.purchasing.v_vendor_with_addresses
   - sqlserver.aw2019.purchasing.v_vendor_with_contacts
   - sqlserver.aw2019.purchasing.vendor
-  Sales:
-  - sqlserver.aw2019.sales.country_region_currency
+  Recruiting:
+  - sqlserver.aw2019.human_resources.employee
+  - sqlserver.aw2019.human_resources.job_candidate
+  - sqlserver.aw2019.human_resources.v_job_candidate
+  - sqlserver.aw2019.human_resources.v_job_candidate_education
+  - sqlserver.aw2019.human_resources.v_job_candidate_employment
+  Sales Force & Territories:
+  - sqlserver.aw2019.human_resources.employee
+  - sqlserver.aw2019.person.country_region
+  - sqlserver.aw2019.sales.sales_person
+  - sqlserver.aw2019.sales.sales_person_quota_history
+  - sqlserver.aw2019.sales.sales_territory
+  - sqlserver.aw2019.sales.sales_territory_history
+  - sqlserver.aw2019.sales.v_sales_person
+  - sqlserver.aw2019.sales.v_sales_person_sales_by_fiscal_years
+  Sales Orders:
+  - sqlserver.aw2019.person.address
+  - sqlserver.aw2019.production.product
+  - sqlserver.aw2019.purchasing.ship_method
   - sqlserver.aw2019.sales.credit_card
-  - sqlserver.aw2019.sales.currency
   - sqlserver.aw2019.sales.currency_rate
   - sqlserver.aw2019.sales.customer
-  - sqlserver.aw2019.sales.person_credit_card
   - sqlserver.aw2019.sales.sales_order_detail
   - sqlserver.aw2019.sales.sales_order_header
   - sqlserver.aw2019.sales.sales_order_header_sales_reason
   - sqlserver.aw2019.sales.sales_person
-  - sqlserver.aw2019.sales.sales_person_quota_history
   - sqlserver.aw2019.sales.sales_reason
-  - sqlserver.aw2019.sales.sales_tax_rate
   - sqlserver.aw2019.sales.sales_territory
-  - sqlserver.aw2019.sales.sales_territory_history
   - sqlserver.aw2019.sales.shopping_cart_item
   - sqlserver.aw2019.sales.special_offer
   - sqlserver.aw2019.sales.special_offer_product
-  - sqlserver.aw2019.sales.store
-  - sqlserver.aw2019.sales.v_individual_customer
-  - sqlserver.aw2019.sales.v_person_demographics
-  - sqlserver.aw2019.sales.v_sales_person
-  - sqlserver.aw2019.sales.v_sales_person_sales_by_fiscal_years
-  - sqlserver.aw2019.sales.v_store_with_addresses
-  - sqlserver.aw2019.sales.v_store_with_contacts
-  - sqlserver.aw2019.sales.v_store_with_demographics
+  System & Audit:
+  - sqlserver.aw2019.dbo.aw_build_version
+  - sqlserver.aw2019.dbo.database_log
+  - sqlserver.aw2019.dbo.error_log
