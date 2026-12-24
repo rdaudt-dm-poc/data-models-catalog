@@ -9,6 +9,13 @@ rules and assistant guidance are in
 which this repository runs at the exact commit `app.pin` names. Only changes here
 go through data architect review; the app is maintained like ordinary software.
 
+## User guides
+
+- **Project team members:** [user guide for the project team](https://github.com/rdaudt-dm-poc/data-models-catalog-app/blob/main/docs/user-guide-team.md):
+  draft a change and send it for review, with the assistant or without it.
+- **Data architects:** [user guide for data architects](https://github.com/rdaudt-dm-poc/data-models-catalog-app/blob/main/docs/user-guide-da.md):
+  review, decide and record a decision, with the assistant or without it.
+
 ## Drafting a change with the assistant
 
 You need git, Python 3.12, the GitHub CLI (`gh auth login`) and Claude Code.
@@ -21,7 +28,7 @@ the model files, shows the impact and opens a draft pull request after you confi
 
 | Path | Content |
 |---|---|
-| `models/<Database>/<Schema>/<Object>.yaml` | One file per table or view: 91 from AdventureWorks2019, 35 from AdventureWorksDW2019 |
+| `models/<platform>/<Model>/<file>.yaml` | One file per table or view, and a `model.yaml` per model: AdventureWorks2019 (91 tables and views) and AdventureWorksDW2019 (35) on `sqlserver` |
 | `app.pin` | The app commit the checks run. Moving it changes what is enforced, so a DA approves it; a comment says what changes |
 | `.github/workflows/` | The checks, the AI review, routing, the decision log and the pin review |
 | `.github/rulesets/`, `CODEOWNERS` | Who must approve what |
