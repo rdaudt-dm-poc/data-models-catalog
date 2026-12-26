@@ -7,7 +7,9 @@ da_team: data-architects
 features:
   ai_review: true
   erd_preview: true
-  telegram: true
+integrations:
+  telegram:
+    enabled: true
 people:
   roquedaudt: project
   rdaudt: da

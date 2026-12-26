@@ -674,7 +674,7 @@ def test_notify_workflows_name_no_login_and_no_app_id(name):
 @pytest.mark.parametrize("name", NOTIFY)
 def test_notify_jobs_read_the_da_list_from_main(name):
     for job_name, job in jobs(name).items():
-        if job_name == "ai":  # needs no login
+        if job_name in ("ai", "gate"):  # neither needs a login
             continue
         checkout = job["steps"][0]
         assert checkout["uses"].startswith("actions/checkout@")
@@ -710,3 +710,79 @@ def test_da_logins_with_no_people_prints_nothing(tmp_path):
     script = Path(__file__).parent.parent / "scripts" / "da-logins.sh"
     done = subprocess.run([BASH, str(script), str(cfg)], capture_output=True, text=True)
     assert done.returncode == 0 and done.stdout == ""
+
+
+# ---- optional integrations: config/project.yaml on main says whether each one is on ----
+
+def script_says(tmp_path, text, name="telegram"):
+    cfg = tmp_path / "project.yaml"
+    cfg.write_bytes(text)
+    script = Path(__file__).parent.parent / "scripts" / "integration-enabled.sh"
+    done = subprocess.run([BASH, str(script), name, str(cfg)], capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr
+    return done.stdout.strip()
+
+
+@needs_bash
+def test_integration_is_on_only_when_enabled_is_true(tmp_path):
+    on = b"org: x\nintegrations:\n  telegram:\n    enabled: true   # demo\npeople:\n  a: da\n"
+    assert script_says(tmp_path, on) == "true"
+    assert script_says(tmp_path, on.replace(b"\n", b"\r\n")) == "true"
+    assert script_says(tmp_path, on, name="jira") == "false"
+
+
+@needs_bash
+@pytest.mark.parametrize("text", [
+    b"org: x\n",
+    b"integrations:\n",
+    b"integrations:\n  telegram:\n    enabled: false\n",
+    b"integrations:\n  telegram:\n    enabled: \"true\"\n",
+    b"integrations:\n  telegram:\n    enabled: truthy\n",
+    b"integrations:\n  telegram:\n    other: true\n",
+    b"integrations:\n  telegram: {enabled: true}\n",
+    b"integrations:\n  jira:\n    enabled: true\n  telegram:\n    enabled: false\n",
+    b"features:\n  telegram: true\n",
+    b"other:\n  telegram:\n    enabled: true\n",
+])
+def test_everything_but_a_literal_true_is_off(tmp_path, text):
+    assert script_says(tmp_path, text) == "false"
+
+
+@needs_bash
+def test_a_missing_file_is_off(tmp_path):
+    script = Path(__file__).parent.parent / "scripts" / "integration-enabled.sh"
+    done = subprocess.run([BASH, str(script), "telegram", str(tmp_path / "none.yaml")], capture_output=True, text=True)
+    assert done.returncode == 0 and done.stdout.strip() == "false"
+
+
+@needs_bash
+def test_the_deployments_own_file_turns_telegram_on():
+    root = Path(__file__).parent.parent
+    done = subprocess.run([BASH, str(root / "scripts" / "integration-enabled.sh"), "telegram", str(root / "config" / "project.yaml")],
+                          capture_output=True, text=True)
+    assert done.stdout.strip() == "true"
+
+
+@pytest.mark.parametrize("name", NOTIFY)
+def test_every_telegram_workflow_has_a_gate_and_every_send_job_needs_it(name):
+    all_jobs = jobs(name)
+    gate = all_jobs["gate"]
+    assert gate["permissions"] == {"contents": "read"}
+    checkout = gate["steps"][0]
+    assert checkout["with"]["ref"] == "main" and checkout["with"]["persist-credentials"] is False
+    assert "scripts/integration-enabled.sh" in checkout["with"]["sparse-checkout"]
+    flag = gate["steps"][1]
+    assert flag["id"] == "flag" and "integration-enabled.sh telegram" in flag["run"]
+    assert gate["outputs"]["enabled"] == "${{ steps.flag.outputs.enabled }}"
+    for job_name, job in all_jobs.items():
+        if job_name == "gate":
+            continue
+        assert job["needs"] == "gate", job_name
+        assert "needs.gate.outputs.enabled == 'true'" in job["if"], job_name
+
+
+@pytest.mark.parametrize("name", NOTIFY)
+def test_only_the_gate_looks_at_the_token_and_it_never_prints_it(name):
+    gate_step = jobs(name)["gate"]["steps"][1]
+    assert "echo \"$TOKEN" not in gate_step["run"] and "echo $TOKEN" not in gate_step["run"]
+    assert "::warning::" in gate_step["run"]

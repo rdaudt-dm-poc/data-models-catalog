@@ -1,7 +1,8 @@
 name: notify-review
 
 # Demo only: Telegram messages about the AI review, about what the DA says (to the
-# team member) and about what the team member says (to the DA).
+# team member) and about what the team member says (to the DA). Whether Telegram is on comes
+# from integrations.telegram.enabled in config/project.yaml on main; the gate job reads it.
 on:
   check_run:
     types: [completed]
@@ -13,10 +14,42 @@ on:
 permissions: {}
 
 jobs:
+  gate:
+    # Telegram is optional: config/project.yaml on main says whether it is on. Off, or on without
+    # its token, means no message and no failure.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      enabled: ${{ steps.flag.outputs.enabled }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          sparse-checkout: |
+            config/project.yaml
+            scripts/integration-enabled.sh
+          persist-credentials: false
+      - id: flag
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          enabled=false
+          if [ "$(bash scripts/integration-enabled.sh telegram)" = true ]; then
+            if [ -n "$TOKEN" ]; then
+              enabled=true
+            else
+              echo "::warning::Telegram is on in config/project.yaml but the TELEGRAM_BOT_TOKEN secret is not set. No message sent."
+            fi
+          fi
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+
   ai:
+    needs: gate
     # Pass or fail goes to both. "No verdict" and "did not run" say nothing about
     # the change, and "No model changes" means nothing was reviewed.
     if: >-
+      needs.gate.outputs.enabled == 'true' &&
       github.event_name == 'check_run' &&
       github.event.check_run.name == 'ai-review' &&
       github.event.check_run.app.slug == vars.APP_SLUG &&
@@ -42,13 +75,15 @@ jobs:
           done
 
   da:
+    needs: gate
     # A review or comment by a data architect on someone else's pull request goes to the team
     # member. Who is a data architect comes from config/project.yaml on main.
     if: >-
-      github.event_name == 'pull_request_review' ||
+      needs.gate.outputs.enabled == 'true' &&
+      (github.event_name == 'pull_request_review' ||
       (github.event_name == 'issue_comment' &&
        github.event.issue.pull_request &&
-       !startsWith(github.event.comment.body, '/decision'))
+       !startsWith(github.event.comment.body, '/decision')))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -78,15 +113,17 @@ jobs:
           curl -sS --fail-with-body -o /dev/null "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=The data architect $WHAT on #$NUMBER. $URL"
 
   team:
+    needs: gate
     # Comments and reviews by anyone but the DA go to the DA. Not sent: bots, /decision
     # comments, and pull requests opened by the DA. The text is a link, never the comment.
     if: >-
-      (github.event_name == 'pull_request_review' &&
+      needs.gate.outputs.enabled == 'true' &&
+      ((github.event_name == 'pull_request_review' &&
        github.event.review.user.type != 'Bot') ||
       (github.event_name == 'issue_comment' &&
        github.event.issue.pull_request &&
        github.event.comment.user.type != 'Bot' &&
-       !startsWith(github.event.comment.body, '/decision'))
+       !startsWith(github.event.comment.body, '/decision')))
     runs-on: ubuntu-latest
     permissions:
       contents: read
