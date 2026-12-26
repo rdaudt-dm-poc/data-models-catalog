@@ -658,3 +658,55 @@ def test_the_build_url_comes_from_the_repository_with_a_lowercase_owner():
     assert "rdaudt-dm-poc" not in script
     assert '--url "https://$owner.github.io/$repo/pr/$PR/"' in script
     assert "tr 'A-Z' 'a-z'" in script and "GITHUB_REPOSITORY%%/*" in script
+
+
+# ---- the DA list comes from config/project.yaml on main, not from the workflow files ----
+NOTIFY = ("notify-pr.yml", "notify-review.yml")
+
+
+@pytest.mark.parametrize("name", NOTIFY)
+def test_notify_workflows_name_no_login_and_no_app_id(name):
+    text = (WORKFLOWS / name).read_text(encoding="utf-8")
+    assert "rdaudt" not in text.lower()
+    assert "5986108" not in text
+
+
+@pytest.mark.parametrize("name", NOTIFY)
+def test_notify_jobs_read_the_da_list_from_main(name):
+    for job_name, job in jobs(name).items():
+        if job_name == "ai":  # needs no login
+            continue
+        checkout = job["steps"][0]
+        assert checkout["uses"].startswith("actions/checkout@")
+        assert checkout["with"]["ref"] == "main" and checkout["with"]["persist-credentials"] is False
+        assert "config/project.yaml" in checkout["with"]["sparse-checkout"]
+        assert "scripts/da-logins.sh" in checkout["with"]["sparse-checkout"]
+        da = job["steps"][1]
+        assert da["id"] == "da" and "scripts/da-logins.sh" in da["run"]
+        assert job["permissions"] == {"contents": "read"}
+        assert "steps.da.outputs.logins" in job["steps"][2]["if"]
+
+
+def test_the_ai_message_comes_only_from_this_deployments_app():
+    job = jobs("notify-review.yml")["ai"]
+    assert "github.event.check_run.app.slug == vars.APP_SLUG" in job["if"]
+
+
+@needs_bash
+def test_da_logins_prints_the_lowercase_logins_with_role_da(tmp_path):
+    cfg = tmp_path / "project.yaml"
+    cfg.write_bytes(b"org: x\r\nfeatures:\r\n  telegram: false\r\npeople:\r\n  Alice: da\r\n  bob: project\r\n"
+                    b"  \"Carol\": da   # architect\r\n  dave: project\r\nother:\r\n  erin: da\r\n")
+    script = Path(__file__).parent.parent / "scripts" / "da-logins.sh"
+    done = subprocess.run([BASH, str(script), str(cfg)], capture_output=True, text=True)
+    assert done.returncode == 0
+    assert done.stdout.split() == ["alice", "carol"]
+
+
+@needs_bash
+def test_da_logins_with_no_people_prints_nothing(tmp_path):
+    cfg = tmp_path / "project.yaml"
+    cfg.write_text("org: x\n", encoding="utf-8")
+    script = Path(__file__).parent.parent / "scripts" / "da-logins.sh"
+    done = subprocess.run([BASH, str(script), str(cfg)], capture_output=True, text=True)
+    assert done.returncode == 0 and done.stdout == ""
