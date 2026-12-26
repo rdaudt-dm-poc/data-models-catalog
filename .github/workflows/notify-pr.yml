@@ -3,7 +3,8 @@ name: notify-pr
 # Demo only: Telegram messages about a team pull request. The data architect (DA inbox)
 # hears when it is opened, gets new commits, or is closed without merging; the team
 # member (Member inbox) hears when it is merged. Pull requests opened by a data
-# architect send nothing. Who is a data architect comes from config/project.yaml on main.
+# architect send nothing. Who is a data architect comes from config/project.yaml on main, and so
+# does whether Telegram is on (integrations.telegram.enabled); the gate job reads it.
 on:
   pull_request_target:
     branches: [main]
@@ -12,8 +13,40 @@ on:
 permissions: {}
 
 jobs:
-  send:
+  gate:
+    # Telegram is optional: config/project.yaml on main says whether it is on. Off, or on without
+    # its token, means no message and no failure.
     if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      enabled: ${{ steps.flag.outputs.enabled }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          sparse-checkout: |
+            config/project.yaml
+            scripts/integration-enabled.sh
+          persist-credentials: false
+      - id: flag
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          enabled=false
+          if [ "$(bash scripts/integration-enabled.sh telegram)" = true ]; then
+            if [ -n "$TOKEN" ]; then
+              enabled=true
+            else
+              echo "::warning::Telegram is on in config/project.yaml but the TELEGRAM_BOT_TOKEN secret is not set. No message sent."
+            fi
+          fi
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+
+  send:
+    needs: gate
+    if: needs.gate.outputs.enabled == 'true' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: read
