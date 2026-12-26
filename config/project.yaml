@@ -1,0 +1,13 @@
+# Values of this deployment. Read from `main`, never from a pull request; changing it needs a
+# data architect's approval. Written by scripts/configure; see docs/adopting.md in the app.
+org: rdaudt-dm-poc
+models_repo: data-models-catalog
+app_repo: data-models-catalog-app
+da_team: data-architects
+features:
+  ai_review: true
+  erd_preview: true
+  telegram: true
+people:
+  roquedaudt: project
+  rdaudt: da

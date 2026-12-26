@@ -4,7 +4,7 @@
   "enforcement": "active",
   "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH"], "exclude": []}},
   "bypass_actors": [
-    {"actor_type": "Team", "actor_id": 20928215, "bypass_mode": "pull_request"}
+    {"actor_type": "Team", "actor_id": "{{da_team_id}}", "bypass_mode": "pull_request"}
   ],
   "rules": [
     {"type": "pull_request", "parameters": {
@@ -16,7 +16,7 @@
     {"type": "required_status_checks", "parameters": {
       "strict_required_status_checks_policy": true,
       "required_status_checks": [
-        {"context": "standards", "integration_id": 5986108},
-        {"context": "ai-review", "integration_id": 5986108}]}}
+        {"context": "standards", "integration_id": "{{app_id}}"},
+        {"context": "ai-review", "integration_id": "{{app_id}}"}]}}
   ]
 }
