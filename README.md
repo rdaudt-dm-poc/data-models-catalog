@@ -55,3 +55,5 @@ repository's documentation for the format and the demo.
 |---|---|
 | `data-architects` | Owns everything, approves changes |
 | `project-teams` | Drafts changes through pull requests |
+
+<!-- telegram e2e test, do not merge -->
