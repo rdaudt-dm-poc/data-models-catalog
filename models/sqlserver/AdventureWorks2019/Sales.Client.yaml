@@ -1,0 +1,72 @@
+id: sqlserver.aw2019.sales.client
+kind: table
+logical:
+  name: Client
+description: A person or organization that buys our products.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: Client
+owner: sales-team
+attributes:
+- id: sqlserver.aw2019.sales.client.client_id
+  logical:
+    name: Client Identifier
+  description: Number that identifies one client.
+  physical:
+    name: ClientID
+    type: int
+    nullable: false
+  classification: internal
+- id: sqlserver.aw2019.sales.client.client_name
+  logical:
+    name: Client Name
+  description: Name the client trades under, as printed on their invoices.
+  physical:
+    name: ClientName
+    type: nvarchar(100)
+    nullable: false
+  classification: internal
+- id: sqlserver.aw2019.sales.client.account_number
+  logical:
+    name: Account Number
+  description: Code the accounting team uses to bill the client.
+  physical:
+    name: AccountNumber
+    type: nvarchar(10)
+    nullable: false
+  classification: internal
+- id: sqlserver.aw2019.sales.client.territory_id
+  logical:
+    name: Territory Identifier
+  description: Sales region the client buys in.
+  physical:
+    name: TerritoryID
+    type: int
+    nullable: true
+  classification: internal
+- id: sqlserver.aw2019.sales.client.email_address
+  logical:
+    name: Email Address
+  description: Where the client receives order confirmations.
+  physical:
+    name: EmailAddress
+    type: nvarchar(50)
+    nullable: true
+  classification: pii
+- id: sqlserver.aw2019.sales.client.modified_date
+  logical:
+    name: Modified Date
+  description: When the client row last changed.
+  physical:
+    name: ModifiedDate
+    type: datetime2
+    nullable: false
+  classification: internal
+keys:
+  primary:
+  - ClientID
+  unique: []
+indexes: []
+relationships: []
