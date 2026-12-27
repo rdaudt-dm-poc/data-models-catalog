@@ -786,3 +786,21 @@ def test_only_the_gate_looks_at_the_token_and_it_never_prints_it(name):
     gate_step = jobs(name)["gate"]["steps"][1]
     assert "echo \"$TOKEN" not in gate_step["run"] and "echo $TOKEN" not in gate_step["run"]
     assert "::warning::" in gate_step["run"]
+
+
+# The duplicate search needs the embedding libraries, installed before the API key is in play.
+def test_the_ai_job_installs_the_search_libraries_before_the_model_call():
+    steps = jobs("review.yml")["ai"]["steps"]
+    install = next(s for s in steps if "requirements-similar.txt" in s.get("run", ""))
+    assert "download.pytorch.org/whl/cpu" in install["run"]
+    assert "[ -f .app/requirements-similar.txt ]" in install["run"]  # safe before app.pin moves
+    order = [steps.index(install), steps.index(next(s for s in steps if s.get("id") == "prepare")),
+             steps.index(next(s for s in steps if s.get("id") == "call"))]
+    assert order == sorted(order) and "ANTHROPIC_API_KEY" not in str(install)
+    assert any(s.get("uses", "").startswith("actions/cache@") for s in steps[:order[1]])
+
+
+@pytest.mark.parametrize("name", ["bootstrap.sh", "bootstrap.ps1"])
+def test_bootstrap_installs_the_search_libraries_when_the_app_has_them(name):
+    text = (WORKFLOWS.parent.parent / "scripts" / name).read_text(encoding="utf-8")
+    assert "requirements-similar.txt" in text and "download.pytorch.org/whl/cpu" in text

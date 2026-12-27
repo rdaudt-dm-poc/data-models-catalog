@@ -130,6 +130,19 @@ jobs:
           pip install -r .app/requirements.txt
           python -c "import pathlib, tools; assert pathlib.Path(tools.__file__).resolve().parent.parent == pathlib.Path('.app').resolve(), tools.__file__"
 
+      # For the duplicate-table search. Does nothing while the pinned app has no such file.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ steps.pin.outputs.sha }}
+          restore-keys: hf-
+
+      - run: |
+          if [ -f .app/requirements-similar.txt ]; then
+            pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+            pip install -r .app/requirements-similar.txt
+          fi
+
       - id: prepare
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
