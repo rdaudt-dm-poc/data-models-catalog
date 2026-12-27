@@ -83,18 +83,17 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F "body=@$RUNNER_TEMP/impact.md" --silent
           fi
 
-  # Talks to the model. Holds the API key, cannot write anything, and the model
-  # gets no tools: no shell, no network, no files.
-  ai:
+  # Builds the prompt. It installs the search libraries, which are a lot of
+  # third-party code, so it has no secrets: the model key is on another machine.
+  prepare:
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
       (github.event.action != 'edited' || github.event.changes.body || github.event.changes.base)
     runs-on: ubuntu-latest
-    environment: trusted
     permissions:
       contents: read
     outputs:
-      raw: ${{ steps.call.outputs.raw }}
+      status: ${{ steps.prepare.outputs.status }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -130,6 +129,19 @@ jobs:
           pip install -r .app/requirements.txt
           python -c "import pathlib, tools; assert pathlib.Path(tools.__file__).resolve().parent.parent == pathlib.Path('.app').resolve(), tools.__file__"
 
+      # For the duplicate-table search. Does nothing while the pinned app has no such file.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ steps.pin.outputs.sha }}
+          restore-keys: hf-
+
+      - run: |
+          if [ -f .app/requirements-similar.txt ]; then
+            pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+            pip install -r .app/requirements-similar.txt
+          fi
+
       - id: prepare
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -142,10 +154,72 @@ jobs:
           echo "status=$status" >> "$GITHUB_OUTPUT"
 
       - if: steps.prepare.outputs.status == 'review'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: review-input
+          path: ${{ runner.temp }}/review
+          retention-days: 1
+          overwrite: true
+          if-no-files-found: error
+
+  # Talks to the model. Holds the API key, cannot write anything, and the model
+  # gets no tools: no shell, no network, no files.
+  ai:
+    needs: prepare
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'edited' || github.event.changes.body || github.event.changes.base)
+    runs-on: ubuntu-latest
+    environment: trusted
+    permissions:
+      contents: read
+    outputs:
+      raw: ${{ steps.call.outputs.raw }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - id: pin
+        # The app is the commit app.pin names on main, never a branch or the PR's code.
+        run: |
+          repo=$(sed -n 's/^repo: *//p' app.pin)
+          sha=$(sed -n 's/^sha: *//p' app.pin)
+          printf '%s' "$repo" | grep -Eq '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$' || { echo "::error::app.pin: repo must be owner/name"; exit 1; }
+          printf '%s' "$sha" | grep -Eq '^[0-9a-f]{40}$' || { echo "::error::app.pin: sha must be a full commit id"; exit 1; }
+          echo "repo=$repo" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          # -P stops the current directory shadowing the pinned app on sys.path.
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/.app" >> "$GITHUB_ENV"
+          echo "PYTHONSAFEPATH=1" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ steps.pin.outputs.repo }}
+          ref: ${{ steps.pin.outputs.sha }}
+          path: .app
+          persist-credentials: false
+
+      - run: |
+          pip install -r .app/requirements.txt
+          python -c "import pathlib, tools; assert pathlib.Path(tools.__file__).resolve().parent.parent == pathlib.Path('.app').resolve(), tools.__file__"
+
+      - if: needs.prepare.outputs.status == 'review'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: review-input
+          path: ${{ runner.temp }}/review
+
+      - if: needs.prepare.outputs.status == 'review'
         run: npm install -g @anthropic-ai/claude-code@2.1.332
 
       - id: call
-        if: steps.prepare.outputs.status == 'review'
+        if: needs.prepare.outputs.status == 'review'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |

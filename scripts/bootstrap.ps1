@@ -22,6 +22,11 @@ if (-not (Test-Path .venv)) { Run python -m venv .venv }
 $py = Join-Path (Get-Location) ".venv/Scripts/python.exe"
 if (-not (Test-Path $py)) { $py = Join-Path (Get-Location) ".venv/bin/python" }
 Run $py -m pip install --quiet -r .app/requirements.txt
+# The duplicate-table search. PyTorch first, from the CPU index, or pip may pull the GPU build.
+if (Test-Path .app/requirements-similar.txt) {
+    Run $py -m pip install --quiet torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+    Run $py -m pip install --quiet -r .app/requirements-similar.txt
+}
 
 # Lets `python -m tools...` find the app from this directory.
 $purelib = & $py -c "import sysconfig; print(sysconfig.get_paths()['purelib'])"

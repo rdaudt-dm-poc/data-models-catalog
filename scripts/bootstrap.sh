@@ -18,6 +18,11 @@ git -C .app checkout --quiet --detach "$sha"
 [ -d .venv ] || python3 -m venv .venv 2>/dev/null || python -m venv .venv
 if [ -x .venv/Scripts/python ]; then py=.venv/Scripts/python; else py=.venv/bin/python; fi
 "$py" -m pip install --quiet -r .app/requirements.txt
+# The duplicate-table search. PyTorch first, from the CPU index, or pip may pull the GPU build.
+if [ -f .app/requirements-similar.txt ]; then
+  "$py" -m pip install --quiet torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+  "$py" -m pip install --quiet -r .app/requirements-similar.txt
+fi
 
 # Lets `python -m tools...` find the app from this directory.
 purelib=$("$py" -c "import sysconfig; print(sysconfig.get_paths()['purelib'])")
