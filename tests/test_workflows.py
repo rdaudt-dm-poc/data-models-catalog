@@ -788,16 +788,35 @@ def test_only_the_gate_looks_at_the_token_and_it_never_prints_it(name):
     assert "::warning::" in gate_step["run"]
 
 
-# The duplicate search needs the embedding libraries, installed before the API key is in play.
-def test_the_ai_job_installs_the_search_libraries_before_the_model_call():
-    steps = jobs("review.yml")["ai"]["steps"]
-    install = next(s for s in steps if "requirements-similar.txt" in s.get("run", ""))
+# The duplicate search installs a large set of third-party libraries. They must never
+# share a machine with the model key.
+def test_the_search_libraries_are_installed_in_a_job_without_secrets():
+    for path in WORKFLOWS.glob("*.yml"):
+        for name, job in yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"].items():
+            if "requirements-similar.txt" in yaml.safe_dump(job, width=10000):
+                assert (path.name, name) == ("review.yml", "prepare")
+    job = jobs("review.yml")["prepare"]
+    text = yaml.safe_dump(job, width=10000)
+    assert "secrets." not in text and "environment" not in job
+    assert job["permissions"] == {"contents": "read"}
+    install = next(s for s in job["steps"] if "requirements-similar.txt" in s.get("run", ""))
     assert "download.pytorch.org/whl/cpu" in install["run"]
     assert "[ -f .app/requirements-similar.txt ]" in install["run"]  # safe before app.pin moves
-    order = [steps.index(install), steps.index(next(s for s in steps if s.get("id") == "prepare")),
-             steps.index(next(s for s in steps if s.get("id") == "call"))]
-    assert order == sorted(order) and "ANTHROPIC_API_KEY" not in str(install)
-    assert any(s.get("uses", "").startswith("actions/cache@") for s in steps[:order[1]])
+
+
+def test_the_model_job_gets_the_prepared_files_and_nothing_else_from_that_job():
+    prepare, ai = jobs("review.yml")["prepare"], jobs("review.yml")["ai"]
+    upload = next(s for s in prepare["steps"] if s.get("uses", "").startswith("actions/upload-artifact@"))
+    download = next(s for s in ai["steps"] if s.get("uses", "").startswith("actions/download-artifact@"))
+    # The whole folder: the candidate list the answer is checked against travels with the prompt.
+    assert upload["with"]["path"] == download["with"]["path"] == "${{ runner.temp }}/review"
+    assert upload["with"]["name"] == download["with"]["name"]
+    assert upload["with"]["overwrite"] is True  # a re-run of the job uploads again
+    assert ai["needs"] == "prepare"
+    assert prepare["outputs"]["status"] == "${{ steps.prepare.outputs.status }}"
+    for step in (download, next(s for s in ai["steps"] if s.get("id") == "call")):
+        assert step["if"] == "needs.prepare.outputs.status == 'review'"
+    assert not any("actions/cache@" in s.get("uses", "") for s in ai["steps"])
 
 
 @pytest.mark.parametrize("name", ["bootstrap.sh", "bootstrap.ps1"])
