@@ -20,7 +20,6 @@ attributes:
     name: JobCandidateID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_employment.emp_start_date
   logical:
     name: Emp Start Date
@@ -29,7 +28,6 @@ attributes:
     name: Emp.StartDate
     type: datetime
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_employment.emp_end_date
   logical:
     name: Emp End Date
@@ -38,7 +36,6 @@ attributes:
     name: Emp.EndDate
     type: datetime
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_employment.emp_org_name
   logical:
     name: Emp Org Name
@@ -47,7 +44,6 @@ attributes:
     name: Emp.OrgName
     type: nvarchar(100)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_employment.emp_job_title
   logical:
     name: Emp Job Title
@@ -56,7 +52,6 @@ attributes:
     name: Emp.JobTitle
     type: nvarchar(100)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_employment.emp_responsibility
   logical:
     name: Emp Responsibility
@@ -65,7 +60,6 @@ attributes:
     name: Emp.Responsibility
     type: nvarchar(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_employment.emp_function_category
   logical:
     name: Emp Function Category
@@ -74,7 +68,6 @@ attributes:
     name: Emp.FunctionCategory
     type: nvarchar(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_employment.emp_industry_category
   logical:
     name: Emp Industry Category
@@ -83,7 +76,6 @@ attributes:
     name: Emp.IndustryCategory
     type: nvarchar(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_employment.emp_loc_country_region
   logical:
     name: Emp Loc Country Region
@@ -92,7 +84,6 @@ attributes:
     name: Emp.Loc.CountryRegion
     type: nvarchar(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_employment.emp_loc_state
   logical:
     name: Emp Loc State
@@ -101,7 +92,6 @@ attributes:
     name: Emp.Loc.State
     type: nvarchar(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_employment.emp_loc_city
   logical:
     name: Emp Loc City
@@ -110,7 +100,6 @@ attributes:
     name: Emp.Loc.City
     type: nvarchar(max)
     nullable: true
-  classification: unclassified
 keys:
   primary: []
   unique: []

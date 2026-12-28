@@ -18,7 +18,6 @@ attributes:
     name: OrderNumber
     type: nvarchar(20)
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_assoc_seq_line_items.line_number
   logical:
     name: Line Number
@@ -27,7 +26,6 @@ attributes:
     name: LineNumber
     type: tinyint
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_assoc_seq_line_items.model
   logical:
     name: Model
@@ -36,7 +34,6 @@ attributes:
     name: Model
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 keys:
   primary: []
   unique: []

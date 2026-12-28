@@ -18,7 +18,6 @@ attributes:
     name: ProspectiveBuyerKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.prospect_alternate_key
   logical:
     name: Prospect Alternate Key
@@ -27,7 +26,6 @@ attributes:
     name: ProspectAlternateKey
     type: nvarchar(15)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.first_name
   logical:
     name: First Name
@@ -36,7 +34,6 @@ attributes:
     name: FirstName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.middle_name
   logical:
     name: Middle Name
@@ -45,7 +42,6 @@ attributes:
     name: MiddleName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.last_name
   logical:
     name: Last Name
@@ -54,7 +50,6 @@ attributes:
     name: LastName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.birth_date
   logical:
     name: Birth Date
@@ -63,7 +58,6 @@ attributes:
     name: BirthDate
     type: datetime
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.marital_status
   logical:
     name: Marital Status
@@ -72,7 +66,6 @@ attributes:
     name: MaritalStatus
     type: nchar(1)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.gender
   logical:
     name: Gender
@@ -81,7 +74,6 @@ attributes:
     name: Gender
     type: nvarchar(1)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.email_address
   logical:
     name: Email Address
@@ -90,7 +82,6 @@ attributes:
     name: EmailAddress
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.yearly_income
   logical:
     name: Yearly Income
@@ -99,7 +90,6 @@ attributes:
     name: YearlyIncome
     type: money
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.total_children
   logical:
     name: Total Children
@@ -108,7 +98,6 @@ attributes:
     name: TotalChildren
     type: tinyint
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.number_children_at_home
   logical:
     name: Number Children At Home
@@ -117,7 +106,6 @@ attributes:
     name: NumberChildrenAtHome
     type: tinyint
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.education
   logical:
     name: Education
@@ -126,7 +114,6 @@ attributes:
     name: Education
     type: nvarchar(40)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.occupation
   logical:
     name: Occupation
@@ -135,7 +122,6 @@ attributes:
     name: Occupation
     type: nvarchar(100)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.house_owner_flag
   logical:
     name: House Owner Flag
@@ -144,7 +130,6 @@ attributes:
     name: HouseOwnerFlag
     type: nchar(1)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.number_cars_owned
   logical:
     name: Number Cars Owned
@@ -153,7 +138,6 @@ attributes:
     name: NumberCarsOwned
     type: tinyint
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.address_line1
   logical:
     name: Address Line1
@@ -162,7 +146,6 @@ attributes:
     name: AddressLine1
     type: nvarchar(120)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.address_line2
   logical:
     name: Address Line2
@@ -171,7 +154,6 @@ attributes:
     name: AddressLine2
     type: nvarchar(120)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.city
   logical:
     name: City
@@ -180,7 +162,6 @@ attributes:
     name: City
     type: nvarchar(30)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.state_province_code
   logical:
     name: State Province Code
@@ -189,7 +170,6 @@ attributes:
     name: StateProvinceCode
     type: nvarchar(3)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.postal_code
   logical:
     name: Postal Code
@@ -198,7 +178,6 @@ attributes:
     name: PostalCode
     type: nvarchar(15)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.phone
   logical:
     name: Phone
@@ -207,7 +186,6 @@ attributes:
     name: Phone
     type: nvarchar(20)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.salutation
   logical:
     name: Salutation
@@ -216,7 +194,6 @@ attributes:
     name: Salutation
     type: nvarchar(8)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.prospective_buyer.unknown
   logical:
     name: Unknown
@@ -225,7 +202,6 @@ attributes:
     name: Unknown
     type: int
     nullable: true
-  classification: unclassified
 keys:
   primary:
   - ProspectiveBuyerKey

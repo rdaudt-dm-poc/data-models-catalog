@@ -18,7 +18,6 @@ attributes:
     name: EnglishProductCategoryName
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_dm_prep.model
   logical:
     name: Model
@@ -27,7 +26,6 @@ attributes:
     name: Model
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_dm_prep.customer_key
   logical:
     name: Customer Key
@@ -36,7 +34,6 @@ attributes:
     name: CustomerKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_dm_prep.region
   logical:
     name: Region
@@ -45,7 +42,6 @@ attributes:
     name: Region
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_dm_prep.age
   logical:
     name: Age
@@ -54,7 +50,6 @@ attributes:
     name: Age
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_dm_prep.income_group
   logical:
     name: Income Group
@@ -63,7 +58,6 @@ attributes:
     name: IncomeGroup
     type: varchar(8)
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_dm_prep.calendar_year
   logical:
     name: Calendar Year
@@ -72,7 +66,6 @@ attributes:
     name: CalendarYear
     type: smallint
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_dm_prep.fiscal_year
   logical:
     name: Fiscal Year
@@ -81,7 +74,6 @@ attributes:
     name: FiscalYear
     type: smallint
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_dm_prep.month
   logical:
     name: Month
@@ -90,7 +82,6 @@ attributes:
     name: Month
     type: tinyint
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_dm_prep.order_number
   logical:
     name: Order Number
@@ -99,7 +90,6 @@ attributes:
     name: OrderNumber
     type: nvarchar(20)
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_dm_prep.line_number
   logical:
     name: Line Number
@@ -108,7 +98,6 @@ attributes:
     name: LineNumber
     type: tinyint
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_dm_prep.quantity
   logical:
     name: Quantity
@@ -117,7 +106,6 @@ attributes:
     name: Quantity
     type: smallint
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_dm_prep.amount
   logical:
     name: Amount
@@ -126,7 +114,6 @@ attributes:
     name: Amount
     type: money
     nullable: false
-  classification: unclassified
 keys:
   primary: []
   unique: []

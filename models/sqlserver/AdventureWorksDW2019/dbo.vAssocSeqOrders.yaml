@@ -18,7 +18,6 @@ attributes:
     name: OrderNumber
     type: nvarchar(20)
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_assoc_seq_orders.customer_key
   logical:
     name: Customer Key
@@ -27,7 +26,6 @@ attributes:
     name: CustomerKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_assoc_seq_orders.region
   logical:
     name: Region
@@ -36,7 +34,6 @@ attributes:
     name: Region
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.v_assoc_seq_orders.income_group
   logical:
     name: Income Group
@@ -45,7 +42,6 @@ attributes:
     name: IncomeGroup
     type: varchar(8)
     nullable: false
-  classification: unclassified
 keys:
   primary: []
   unique: []

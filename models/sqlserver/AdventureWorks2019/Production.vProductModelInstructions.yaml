@@ -19,7 +19,6 @@ attributes:
     name: ProductModelID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.v_product_model_instructions.name
   logical:
     name: Name
@@ -28,7 +27,6 @@ attributes:
     name: Name
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.v_product_model_instructions.instructions
   logical:
     name: Instructions
@@ -37,7 +35,6 @@ attributes:
     name: Instructions
     type: nvarchar(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.v_product_model_instructions.location_id
   logical:
     name: Location Identifier
@@ -46,7 +43,6 @@ attributes:
     name: LocationID
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.v_product_model_instructions.setup_hours
   logical:
     name: Setup Hours
@@ -55,7 +51,6 @@ attributes:
     name: SetupHours
     type: decimal(9,4)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.v_product_model_instructions.machine_hours
   logical:
     name: Machine Hours
@@ -64,7 +59,6 @@ attributes:
     name: MachineHours
     type: decimal(9,4)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.v_product_model_instructions.labor_hours
   logical:
     name: Labor Hours
@@ -73,7 +67,6 @@ attributes:
     name: LaborHours
     type: decimal(9,4)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.v_product_model_instructions.lot_size
   logical:
     name: Lot Size
@@ -82,7 +75,6 @@ attributes:
     name: LotSize
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.v_product_model_instructions.step
   logical:
     name: Step
@@ -91,7 +83,6 @@ attributes:
     name: Step
     type: nvarchar(1024)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.v_product_model_instructions.rowguid
   logical:
     name: Rowguid
@@ -100,7 +91,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.v_product_model_instructions.modified_date
   logical:
     name: Modified Date
@@ -109,7 +99,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary: []
   unique: []

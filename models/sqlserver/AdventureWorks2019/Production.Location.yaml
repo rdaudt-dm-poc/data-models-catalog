@@ -18,7 +18,6 @@ attributes:
     name: LocationID
     type: smallint
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.location.name
   logical:
     name: Name
@@ -27,7 +26,6 @@ attributes:
     name: Name
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.location.cost_rate
   logical:
     name: Cost Rate
@@ -36,7 +34,6 @@ attributes:
     name: CostRate
     type: smallmoney
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.location.availability
   logical:
     name: Availability
@@ -45,7 +42,6 @@ attributes:
     name: Availability
     type: decimal(8,2)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.location.modified_date
   logical:
     name: Modified Date
@@ -54,7 +50,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - LocationID

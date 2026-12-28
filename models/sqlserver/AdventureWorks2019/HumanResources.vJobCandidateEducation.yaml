@@ -20,7 +20,6 @@ attributes:
     name: JobCandidateID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_level
   logical:
     name: Edu Level
@@ -29,7 +28,6 @@ attributes:
     name: Edu.Level
     type: nvarchar(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_start_date
   logical:
     name: Edu Start Date
@@ -38,7 +36,6 @@ attributes:
     name: Edu.StartDate
     type: datetime
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_end_date
   logical:
     name: Edu End Date
@@ -47,7 +44,6 @@ attributes:
     name: Edu.EndDate
     type: datetime
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_degree
   logical:
     name: Edu Degree
@@ -56,7 +52,6 @@ attributes:
     name: Edu.Degree
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_major
   logical:
     name: Edu Major
@@ -65,7 +60,6 @@ attributes:
     name: Edu.Major
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_minor
   logical:
     name: Edu Minor
@@ -74,7 +68,6 @@ attributes:
     name: Edu.Minor
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_gpa
   logical:
     name: Edu GPA
@@ -83,7 +76,6 @@ attributes:
     name: Edu.GPA
     type: nvarchar(5)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_gpa_scale
   logical:
     name: Edu GPA Scale
@@ -92,7 +84,6 @@ attributes:
     name: Edu.GPAScale
     type: nvarchar(5)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_school
   logical:
     name: Edu School
@@ -101,7 +92,6 @@ attributes:
     name: Edu.School
     type: nvarchar(100)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_loc_country_region
   logical:
     name: Edu Loc Country Region
@@ -110,7 +100,6 @@ attributes:
     name: Edu.Loc.CountryRegion
     type: nvarchar(100)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_loc_state
   logical:
     name: Edu Loc State
@@ -119,7 +108,6 @@ attributes:
     name: Edu.Loc.State
     type: nvarchar(100)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate_education.edu_loc_city
   logical:
     name: Edu Loc City
@@ -128,7 +116,6 @@ attributes:
     name: Edu.Loc.City
     type: nvarchar(100)
     nullable: true
-  classification: unclassified
 keys:
   primary: []
   unique: []

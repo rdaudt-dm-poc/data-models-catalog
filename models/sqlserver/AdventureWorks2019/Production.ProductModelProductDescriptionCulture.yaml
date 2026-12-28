@@ -19,7 +19,6 @@ attributes:
     name: ProductModelID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_model_product_description_culture.product_description_id
   logical:
     name: Product Description Identifier
@@ -28,7 +27,6 @@ attributes:
     name: ProductDescriptionID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_model_product_description_culture.culture_id
   logical:
     name: Culture Identifier
@@ -37,7 +35,6 @@ attributes:
     name: CultureID
     type: nchar(6)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_model_product_description_culture.modified_date
   logical:
     name: Modified Date
@@ -46,7 +43,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - ProductModelID

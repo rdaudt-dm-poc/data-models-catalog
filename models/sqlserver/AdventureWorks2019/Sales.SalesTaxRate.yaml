@@ -18,7 +18,6 @@ attributes:
     name: SalesTaxRateID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_tax_rate.state_province_id
   logical:
     name: State Province Identifier
@@ -27,7 +26,6 @@ attributes:
     name: StateProvinceID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_tax_rate.tax_type
   logical:
     name: Tax Type
@@ -37,7 +35,6 @@ attributes:
     name: TaxType
     type: tinyint
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_tax_rate.tax_rate
   logical:
     name: Tax Rate
@@ -46,7 +43,6 @@ attributes:
     name: TaxRate
     type: smallmoney
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_tax_rate.name
   logical:
     name: Name
@@ -55,7 +51,6 @@ attributes:
     name: Name
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_tax_rate.rowguid
   logical:
     name: Rowguid
@@ -65,7 +60,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_tax_rate.modified_date
   logical:
     name: Modified Date
@@ -74,7 +68,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - SalesTaxRateID

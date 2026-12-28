@@ -18,7 +18,6 @@ attributes:
     name: BusinessEntityID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.business_entity_contact.person_id
   logical:
     name: Person Identifier
@@ -27,7 +26,6 @@ attributes:
     name: PersonID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.business_entity_contact.contact_type_id
   logical:
     name: Contact Type Identifier
@@ -36,7 +34,6 @@ attributes:
     name: ContactTypeID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.business_entity_contact.rowguid
   logical:
     name: Rowguid
@@ -46,7 +43,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.business_entity_contact.modified_date
   logical:
     name: Modified Date
@@ -55,7 +51,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - BusinessEntityID

@@ -19,7 +19,6 @@ attributes:
     name: BusinessEntityID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.business_entity.rowguid
   logical:
     name: Rowguid
@@ -29,7 +28,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.business_entity.modified_date
   logical:
     name: Modified Date
@@ -38,7 +36,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - BusinessEntityID

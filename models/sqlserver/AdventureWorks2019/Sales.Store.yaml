@@ -18,7 +18,6 @@ attributes:
     name: BusinessEntityID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.store.name
   logical:
     name: Name
@@ -27,7 +26,6 @@ attributes:
     name: Name
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.store.sales_person_id
   logical:
     name: Sales Person Identifier
@@ -36,7 +34,6 @@ attributes:
     name: SalesPersonID
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.store.demographics
   logical:
     name: Demographics
@@ -46,7 +43,6 @@ attributes:
     name: Demographics
     type: xml
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.store.rowguid
   logical:
     name: Rowguid
@@ -56,7 +52,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.store.modified_date
   logical:
     name: Modified Date
@@ -65,7 +60,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - BusinessEntityID

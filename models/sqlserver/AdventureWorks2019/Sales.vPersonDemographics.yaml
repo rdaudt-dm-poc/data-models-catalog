@@ -19,7 +19,6 @@ attributes:
     name: BusinessEntityID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_person_demographics.total_purchase_ytd
   logical:
     name: Total Purchase YTD
@@ -28,7 +27,6 @@ attributes:
     name: TotalPurchaseYTD
     type: money
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_person_demographics.date_first_purchase
   logical:
     name: Date First Purchase
@@ -37,7 +35,6 @@ attributes:
     name: DateFirstPurchase
     type: datetime
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_person_demographics.birth_date
   logical:
     name: Birth Date
@@ -46,7 +43,6 @@ attributes:
     name: BirthDate
     type: datetime
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_person_demographics.marital_status
   logical:
     name: Marital Status
@@ -55,7 +51,6 @@ attributes:
     name: MaritalStatus
     type: nvarchar(1)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_person_demographics.yearly_income
   logical:
     name: Yearly Income
@@ -64,7 +59,6 @@ attributes:
     name: YearlyIncome
     type: nvarchar(30)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_person_demographics.gender
   logical:
     name: Gender
@@ -73,7 +67,6 @@ attributes:
     name: Gender
     type: nvarchar(1)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_person_demographics.total_children
   logical:
     name: Total Children
@@ -82,7 +75,6 @@ attributes:
     name: TotalChildren
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_person_demographics.number_children_at_home
   logical:
     name: Number Children At Home
@@ -91,7 +83,6 @@ attributes:
     name: NumberChildrenAtHome
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_person_demographics.education
   logical:
     name: Education
@@ -100,7 +91,6 @@ attributes:
     name: Education
     type: nvarchar(30)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_person_demographics.occupation
   logical:
     name: Occupation
@@ -109,7 +99,6 @@ attributes:
     name: Occupation
     type: nvarchar(30)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_person_demographics.home_owner_flag
   logical:
     name: Home Owner Flag
@@ -118,7 +107,6 @@ attributes:
     name: HomeOwnerFlag
     type: bit
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_person_demographics.number_cars_owned
   logical:
     name: Number Cars Owned
@@ -127,7 +115,6 @@ attributes:
     name: NumberCarsOwned
     type: int
     nullable: true
-  classification: unclassified
 keys:
   primary: []
   unique: []

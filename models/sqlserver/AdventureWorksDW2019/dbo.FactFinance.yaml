@@ -18,7 +18,6 @@ attributes:
     name: FinanceKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_finance.date_key
   logical:
     name: Date Key
@@ -27,7 +26,6 @@ attributes:
     name: DateKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_finance.organization_key
   logical:
     name: Organization Key
@@ -36,7 +34,6 @@ attributes:
     name: OrganizationKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_finance.department_group_key
   logical:
     name: Department Group Key
@@ -45,7 +42,6 @@ attributes:
     name: DepartmentGroupKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_finance.scenario_key
   logical:
     name: Scenario Key
@@ -54,7 +50,6 @@ attributes:
     name: ScenarioKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_finance.account_key
   logical:
     name: Account Key
@@ -63,7 +58,6 @@ attributes:
     name: AccountKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_finance.amount
   logical:
     name: Amount
@@ -72,7 +66,6 @@ attributes:
     name: Amount
     type: float
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_finance.date
   logical:
     name: Date
@@ -81,7 +74,6 @@ attributes:
     name: Date
     type: datetime
     nullable: true
-  classification: unclassified
 keys:
   primary: []
   unique: []

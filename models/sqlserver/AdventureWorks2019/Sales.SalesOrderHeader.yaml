@@ -18,7 +18,6 @@ attributes:
     name: SalesOrderID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.revision_number
   logical:
     name: Revision Number
@@ -27,7 +26,6 @@ attributes:
     name: RevisionNumber
     type: tinyint
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.order_date
   logical:
     name: Order Date
@@ -36,7 +34,6 @@ attributes:
     name: OrderDate
     type: datetime
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.due_date
   logical:
     name: Due Date
@@ -45,7 +42,6 @@ attributes:
     name: DueDate
     type: datetime
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.ship_date
   logical:
     name: Ship Date
@@ -54,7 +50,6 @@ attributes:
     name: ShipDate
     type: datetime
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.status
   logical:
     name: Status
@@ -64,7 +59,6 @@ attributes:
     name: Status
     type: tinyint
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.online_order_flag
   logical:
     name: Online Order Flag
@@ -73,7 +67,6 @@ attributes:
     name: OnlineOrderFlag
     type: bit
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.sales_order_number
   logical:
     name: Sales Order Number
@@ -82,7 +75,6 @@ attributes:
     name: SalesOrderNumber
     type: nvarchar(25)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.purchase_order_number
   logical:
     name: Purchase Order Number
@@ -91,7 +83,6 @@ attributes:
     name: PurchaseOrderNumber
     type: nvarchar(25)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.account_number
   logical:
     name: Account Number
@@ -100,7 +91,6 @@ attributes:
     name: AccountNumber
     type: nvarchar(15)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.customer_id
   logical:
     name: Customer Identifier
@@ -109,7 +99,6 @@ attributes:
     name: CustomerID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.sales_person_id
   logical:
     name: Sales Person Identifier
@@ -118,7 +107,6 @@ attributes:
     name: SalesPersonID
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.territory_id
   logical:
     name: Territory Identifier
@@ -127,7 +115,6 @@ attributes:
     name: TerritoryID
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.bill_to_address_id
   logical:
     name: Bill To Address Identifier
@@ -136,7 +123,6 @@ attributes:
     name: BillToAddressID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.ship_to_address_id
   logical:
     name: Ship To Address Identifier
@@ -145,7 +131,6 @@ attributes:
     name: ShipToAddressID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.ship_method_id
   logical:
     name: Ship Method Identifier
@@ -154,7 +139,6 @@ attributes:
     name: ShipMethodID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.credit_card_id
   logical:
     name: Credit Card Identifier
@@ -163,7 +147,6 @@ attributes:
     name: CreditCardID
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.credit_card_approval_code
   logical:
     name: Credit Card Approval Code
@@ -172,7 +155,6 @@ attributes:
     name: CreditCardApprovalCode
     type: varchar(15)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.currency_rate_id
   logical:
     name: Currency Rate Identifier
@@ -181,7 +163,6 @@ attributes:
     name: CurrencyRateID
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.sub_total
   logical:
     name: Sub Total
@@ -190,7 +171,6 @@ attributes:
     name: SubTotal
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.tax_amt
   logical:
     name: Tax Amt
@@ -199,7 +179,6 @@ attributes:
     name: TaxAmt
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.freight
   logical:
     name: Freight
@@ -208,7 +187,6 @@ attributes:
     name: Freight
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.total_due
   logical:
     name: Total Due
@@ -217,7 +195,6 @@ attributes:
     name: TotalDue
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.comment
   logical:
     name: Comment
@@ -226,7 +203,6 @@ attributes:
     name: Comment
     type: nvarchar(128)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.rowguid
   logical:
     name: Rowguid
@@ -236,7 +212,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header.modified_date
   logical:
     name: Modified Date
@@ -245,7 +220,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - SalesOrderID

@@ -18,7 +18,6 @@ attributes:
     name: SystemInformationID
     type: tinyint
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.aw_build_version.database_version
   logical:
     name: Database Version
@@ -27,7 +26,6 @@ attributes:
     name: Database Version
     type: nvarchar(25)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.aw_build_version.version_date
   logical:
     name: Version Date
@@ -36,7 +34,6 @@ attributes:
     name: VersionDate
     type: datetime
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.aw_build_version.modified_date
   logical:
     name: Modified Date
@@ -45,7 +42,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - SystemInformationID

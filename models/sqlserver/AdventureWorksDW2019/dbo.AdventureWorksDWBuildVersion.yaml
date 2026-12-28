@@ -18,7 +18,6 @@ attributes:
     name: DBVersion
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.adventure_works_dw_build_version.version_date
   logical:
     name: Version Date
@@ -27,7 +26,6 @@ attributes:
     name: VersionDate
     type: datetime
     nullable: true
-  classification: unclassified
 keys:
   primary: []
   unique: []

@@ -18,7 +18,6 @@ attributes:
     name: BusinessEntityID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.title
   logical:
     name: Title
@@ -27,7 +26,6 @@ attributes:
     name: Title
     type: nvarchar(8)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.first_name
   logical:
     name: First Name
@@ -36,7 +34,6 @@ attributes:
     name: FirstName
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.middle_name
   logical:
     name: Middle Name
@@ -45,7 +42,6 @@ attributes:
     name: MiddleName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.last_name
   logical:
     name: Last Name
@@ -54,7 +50,6 @@ attributes:
     name: LastName
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.suffix
   logical:
     name: Suffix
@@ -63,7 +58,6 @@ attributes:
     name: Suffix
     type: nvarchar(10)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.job_title
   logical:
     name: Job Title
@@ -72,7 +66,6 @@ attributes:
     name: JobTitle
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.phone_number
   logical:
     name: Phone Number
@@ -81,7 +74,6 @@ attributes:
     name: PhoneNumber
     type: nvarchar(25)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.phone_number_type
   logical:
     name: Phone Number Type
@@ -90,7 +82,6 @@ attributes:
     name: PhoneNumberType
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.email_address
   logical:
     name: Email Address
@@ -99,7 +90,6 @@ attributes:
     name: EmailAddress
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.email_promotion
   logical:
     name: Email Promotion
@@ -108,7 +98,6 @@ attributes:
     name: EmailPromotion
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.address_line1
   logical:
     name: Address Line1
@@ -117,7 +106,6 @@ attributes:
     name: AddressLine1
     type: nvarchar(60)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.address_line2
   logical:
     name: Address Line2
@@ -126,7 +114,6 @@ attributes:
     name: AddressLine2
     type: nvarchar(60)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.city
   logical:
     name: City
@@ -135,7 +122,6 @@ attributes:
     name: City
     type: nvarchar(30)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.state_province_name
   logical:
     name: State Province Name
@@ -144,7 +130,6 @@ attributes:
     name: StateProvinceName
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.postal_code
   logical:
     name: Postal Code
@@ -153,7 +138,6 @@ attributes:
     name: PostalCode
     type: nvarchar(15)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.country_region_name
   logical:
     name: Country Region Name
@@ -162,7 +146,6 @@ attributes:
     name: CountryRegionName
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.territory_name
   logical:
     name: Territory Name
@@ -171,7 +154,6 @@ attributes:
     name: TerritoryName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.territory_group
   logical:
     name: Territory Group
@@ -180,7 +162,6 @@ attributes:
     name: TerritoryGroup
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.sales_quota
   logical:
     name: Sales Quota
@@ -189,7 +170,6 @@ attributes:
     name: SalesQuota
     type: money
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.sales_ytd
   logical:
     name: Sales YTD
@@ -198,7 +178,6 @@ attributes:
     name: SalesYTD
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_sales_person.sales_last_year
   logical:
     name: Sales Last Year
@@ -207,7 +186,6 @@ attributes:
     name: SalesLastYear
     type: money
     nullable: false
-  classification: unclassified
 keys:
   primary: []
   unique: []

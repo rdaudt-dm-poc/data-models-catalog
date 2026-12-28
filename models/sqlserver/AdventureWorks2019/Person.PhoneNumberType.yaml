@@ -18,7 +18,6 @@ attributes:
     name: PhoneNumberTypeID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.phone_number_type.name
   logical:
     name: Name
@@ -27,7 +26,6 @@ attributes:
     name: Name
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.phone_number_type.modified_date
   logical:
     name: Modified Date
@@ -36,7 +34,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - PhoneNumberTypeID

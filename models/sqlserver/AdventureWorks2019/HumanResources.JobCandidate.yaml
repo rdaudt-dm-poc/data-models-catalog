@@ -18,7 +18,6 @@ attributes:
     name: JobCandidateID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.job_candidate.business_entity_id
   logical:
     name: Business Entity Identifier
@@ -27,7 +26,6 @@ attributes:
     name: BusinessEntityID
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.job_candidate.resume
   logical:
     name: Resume
@@ -36,7 +34,6 @@ attributes:
     name: Resume
     type: xml
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.job_candidate.modified_date
   logical:
     name: Modified Date
@@ -45,7 +42,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - JobCandidateID

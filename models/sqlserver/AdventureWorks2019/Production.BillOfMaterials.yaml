@@ -19,7 +19,6 @@ attributes:
     name: BillOfMaterialsID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.bill_of_materials.product_assembly_id
   logical:
     name: Product Assembly Identifier
@@ -28,7 +27,6 @@ attributes:
     name: ProductAssemblyID
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.bill_of_materials.component_id
   logical:
     name: Component Identifier
@@ -37,7 +35,6 @@ attributes:
     name: ComponentID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.bill_of_materials.start_date
   logical:
     name: Start Date
@@ -46,7 +43,6 @@ attributes:
     name: StartDate
     type: datetime
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.bill_of_materials.end_date
   logical:
     name: End Date
@@ -55,7 +51,6 @@ attributes:
     name: EndDate
     type: datetime
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.bill_of_materials.unit_measure_code
   logical:
     name: Unit Measure Code
@@ -64,7 +59,6 @@ attributes:
     name: UnitMeasureCode
     type: nchar(3)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.bill_of_materials.bom_level
   logical:
     name: BOM Level
@@ -73,7 +67,6 @@ attributes:
     name: BOMLevel
     type: smallint
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.bill_of_materials.per_assembly_qty
   logical:
     name: Per Assembly Qty
@@ -82,7 +75,6 @@ attributes:
     name: PerAssemblyQty
     type: decimal(8,2)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.bill_of_materials.modified_date
   logical:
     name: Modified Date
@@ -91,7 +83,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - BillOfMaterialsID

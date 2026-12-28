@@ -18,7 +18,6 @@ attributes:
     name: BusinessEntityID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_person.territory_id
   logical:
     name: Territory Identifier
@@ -27,7 +26,6 @@ attributes:
     name: TerritoryID
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_person.sales_quota
   logical:
     name: Sales Quota
@@ -36,7 +34,6 @@ attributes:
     name: SalesQuota
     type: money
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_person.bonus
   logical:
     name: Bonus
@@ -45,7 +42,6 @@ attributes:
     name: Bonus
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_person.commission_pct
   logical:
     name: Commission Pct
@@ -54,7 +50,6 @@ attributes:
     name: CommissionPct
     type: smallmoney
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_person.sales_ytd
   logical:
     name: Sales YTD
@@ -63,7 +58,6 @@ attributes:
     name: SalesYTD
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_person.sales_last_year
   logical:
     name: Sales Last Year
@@ -72,7 +66,6 @@ attributes:
     name: SalesLastYear
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_person.rowguid
   logical:
     name: Rowguid
@@ -82,7 +75,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_person.modified_date
   logical:
     name: Modified Date
@@ -91,7 +83,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - BusinessEntityID

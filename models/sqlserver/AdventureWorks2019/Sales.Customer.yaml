@@ -18,7 +18,6 @@ attributes:
     name: CustomerID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.customer.person_id
   logical:
     name: Person Identifier
@@ -27,7 +26,6 @@ attributes:
     name: PersonID
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.customer.store_id
   logical:
     name: Store Identifier
@@ -36,7 +34,6 @@ attributes:
     name: StoreID
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.customer.territory_id
   logical:
     name: Territory Identifier
@@ -45,7 +42,6 @@ attributes:
     name: TerritoryID
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.customer.account_number
   logical:
     name: Account Number
@@ -54,7 +50,6 @@ attributes:
     name: AccountNumber
     type: varchar(10)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.customer.rowguid
   logical:
     name: Rowguid
@@ -64,7 +59,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.customer.modified_date
   logical:
     name: Modified Date
@@ -73,7 +67,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - CustomerID

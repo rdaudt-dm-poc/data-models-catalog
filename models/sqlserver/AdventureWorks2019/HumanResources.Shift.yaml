@@ -18,7 +18,6 @@ attributes:
     name: ShiftID
     type: tinyint
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.shift.name
   logical:
     name: Name
@@ -27,7 +26,6 @@ attributes:
     name: Name
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.shift.start_time
   logical:
     name: Start Time
@@ -36,7 +34,6 @@ attributes:
     name: StartTime
     type: time
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.shift.end_time
   logical:
     name: End Time
@@ -45,7 +42,6 @@ attributes:
     name: EndTime
     type: time
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.shift.modified_date
   logical:
     name: Modified Date
@@ -54,7 +50,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - ShiftID

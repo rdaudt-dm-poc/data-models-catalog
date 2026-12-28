@@ -18,7 +18,6 @@ attributes:
     name: BusinessEntityID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee_pay_history.rate_change_date
   logical:
     name: Rate Change Date
@@ -27,7 +26,6 @@ attributes:
     name: RateChangeDate
     type: datetime
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee_pay_history.rate
   logical:
     name: Rate
@@ -36,7 +34,6 @@ attributes:
     name: Rate
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee_pay_history.pay_frequency
   logical:
     name: Pay Frequency
@@ -45,7 +42,6 @@ attributes:
     name: PayFrequency
     type: tinyint
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee_pay_history.modified_date
   logical:
     name: Modified Date
@@ -54,7 +50,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - BusinessEntityID

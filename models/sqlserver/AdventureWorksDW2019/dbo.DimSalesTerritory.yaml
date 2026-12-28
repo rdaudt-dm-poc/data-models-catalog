@@ -18,7 +18,6 @@ attributes:
     name: SalesTerritoryKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_sales_territory.sales_territory_alternate_key
   logical:
     name: Sales Territory Alternate Key
@@ -27,7 +26,6 @@ attributes:
     name: SalesTerritoryAlternateKey
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_sales_territory.sales_territory_region
   logical:
     name: Sales Territory Region
@@ -36,7 +34,6 @@ attributes:
     name: SalesTerritoryRegion
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_sales_territory.sales_territory_country
   logical:
     name: Sales Territory Country
@@ -45,7 +42,6 @@ attributes:
     name: SalesTerritoryCountry
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_sales_territory.sales_territory_group
   logical:
     name: Sales Territory Group
@@ -54,7 +50,6 @@ attributes:
     name: SalesTerritoryGroup
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_sales_territory.sales_territory_image
   logical:
     name: Sales Territory Image
@@ -63,7 +58,6 @@ attributes:
     name: SalesTerritoryImage
     type: varbinary(max)
     nullable: true
-  classification: unclassified
 keys:
   primary:
   - SalesTerritoryKey

@@ -18,7 +18,6 @@ attributes:
     name: ProductPhotoID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_photo.thumb_nail_photo
   logical:
     name: Thumb Nail Photo
@@ -27,7 +26,6 @@ attributes:
     name: ThumbNailPhoto
     type: varbinary(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_photo.thumbnail_photo_file_name
   logical:
     name: Thumbnail Photo File Name
@@ -36,7 +34,6 @@ attributes:
     name: ThumbnailPhotoFileName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_photo.large_photo
   logical:
     name: Large Photo
@@ -45,7 +42,6 @@ attributes:
     name: LargePhoto
     type: varbinary(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_photo.large_photo_file_name
   logical:
     name: Large Photo File Name
@@ -54,7 +50,6 @@ attributes:
     name: LargePhotoFileName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_photo.modified_date
   logical:
     name: Modified Date
@@ -63,7 +58,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - ProductPhotoID

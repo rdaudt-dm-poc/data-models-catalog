@@ -18,7 +18,6 @@ attributes:
     name: ProductKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.order_date_key
   logical:
     name: Order Date Key
@@ -27,7 +26,6 @@ attributes:
     name: OrderDateKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.due_date_key
   logical:
     name: Due Date Key
@@ -36,7 +34,6 @@ attributes:
     name: DueDateKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.ship_date_key
   logical:
     name: Ship Date Key
@@ -45,7 +42,6 @@ attributes:
     name: ShipDateKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.customer_key
   logical:
     name: Customer Key
@@ -54,7 +50,6 @@ attributes:
     name: CustomerKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.promotion_key
   logical:
     name: Promotion Key
@@ -63,7 +58,6 @@ attributes:
     name: PromotionKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.currency_key
   logical:
     name: Currency Key
@@ -72,7 +66,6 @@ attributes:
     name: CurrencyKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.sales_territory_key
   logical:
     name: Sales Territory Key
@@ -81,7 +74,6 @@ attributes:
     name: SalesTerritoryKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.sales_order_number
   logical:
     name: Sales Order Number
@@ -90,7 +82,6 @@ attributes:
     name: SalesOrderNumber
     type: nvarchar(20)
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.sales_order_line_number
   logical:
     name: Sales Order Line Number
@@ -99,7 +90,6 @@ attributes:
     name: SalesOrderLineNumber
     type: tinyint
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.revision_number
   logical:
     name: Revision Number
@@ -108,7 +98,6 @@ attributes:
     name: RevisionNumber
     type: tinyint
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.order_quantity
   logical:
     name: Order Quantity
@@ -117,7 +106,6 @@ attributes:
     name: OrderQuantity
     type: smallint
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.unit_price
   logical:
     name: Unit Price
@@ -126,7 +114,6 @@ attributes:
     name: UnitPrice
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.extended_amount
   logical:
     name: Extended Amount
@@ -135,7 +122,6 @@ attributes:
     name: ExtendedAmount
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.unit_price_discount_pct
   logical:
     name: Unit Price Discount Pct
@@ -144,7 +130,6 @@ attributes:
     name: UnitPriceDiscountPct
     type: float
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.discount_amount
   logical:
     name: Discount Amount
@@ -153,7 +138,6 @@ attributes:
     name: DiscountAmount
     type: float
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.product_standard_cost
   logical:
     name: Product Standard Cost
@@ -162,7 +146,6 @@ attributes:
     name: ProductStandardCost
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.total_product_cost
   logical:
     name: Total Product Cost
@@ -171,7 +154,6 @@ attributes:
     name: TotalProductCost
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.sales_amount
   logical:
     name: Sales Amount
@@ -180,7 +162,6 @@ attributes:
     name: SalesAmount
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.tax_amt
   logical:
     name: Tax Amt
@@ -189,7 +170,6 @@ attributes:
     name: TaxAmt
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.freight
   logical:
     name: Freight
@@ -198,7 +178,6 @@ attributes:
     name: Freight
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.carrier_tracking_number
   logical:
     name: Carrier Tracking Number
@@ -207,7 +186,6 @@ attributes:
     name: CarrierTrackingNumber
     type: nvarchar(25)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.customer_po_number
   logical:
     name: Customer PO Number
@@ -216,7 +194,6 @@ attributes:
     name: CustomerPONumber
     type: nvarchar(25)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.order_date
   logical:
     name: Order Date
@@ -225,7 +202,6 @@ attributes:
     name: OrderDate
     type: datetime
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.due_date
   logical:
     name: Due Date
@@ -234,7 +210,6 @@ attributes:
     name: DueDate
     type: datetime
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.ship_date
   logical:
     name: Ship Date
@@ -243,7 +218,6 @@ attributes:
     name: ShipDate
     type: datetime
     nullable: true
-  classification: unclassified
 keys:
   primary:
   - SalesOrderNumber

@@ -18,7 +18,6 @@ attributes:
     name: ProductID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_cost_history.start_date
   logical:
     name: Start Date
@@ -27,7 +26,6 @@ attributes:
     name: StartDate
     type: datetime
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_cost_history.end_date
   logical:
     name: End Date
@@ -36,7 +34,6 @@ attributes:
     name: EndDate
     type: datetime
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_cost_history.standard_cost
   logical:
     name: Standard Cost
@@ -45,7 +42,6 @@ attributes:
     name: StandardCost
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_cost_history.modified_date
   logical:
     name: Modified Date
@@ -54,7 +50,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - ProductID

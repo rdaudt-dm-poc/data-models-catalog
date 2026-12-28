@@ -18,7 +18,6 @@ attributes:
     name: ProductID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.name
   logical:
     name: Name
@@ -27,7 +26,6 @@ attributes:
     name: Name
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.product_number
   logical:
     name: Product Number
@@ -36,7 +34,6 @@ attributes:
     name: ProductNumber
     type: nvarchar(25)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.make_flag
   logical:
     name: Make Flag
@@ -45,7 +42,6 @@ attributes:
     name: MakeFlag
     type: bit
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.finished_goods_flag
   logical:
     name: Finished Goods Flag
@@ -54,7 +50,6 @@ attributes:
     name: FinishedGoodsFlag
     type: bit
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.color
   logical:
     name: Color
@@ -63,7 +58,6 @@ attributes:
     name: Color
     type: nvarchar(15)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.safety_stock_level
   logical:
     name: Safety Stock Level
@@ -72,7 +66,6 @@ attributes:
     name: SafetyStockLevel
     type: smallint
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.reorder_point
   logical:
     name: Reorder Point
@@ -81,7 +74,6 @@ attributes:
     name: ReorderPoint
     type: smallint
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.standard_cost
   logical:
     name: Standard Cost
@@ -90,7 +82,6 @@ attributes:
     name: StandardCost
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.list_price
   logical:
     name: List Price
@@ -99,7 +90,6 @@ attributes:
     name: ListPrice
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.size
   logical:
     name: Size
@@ -108,7 +98,6 @@ attributes:
     name: Size
     type: nvarchar(5)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.size_unit_measure_code
   logical:
     name: Size Unit Measure Code
@@ -117,7 +106,6 @@ attributes:
     name: SizeUnitMeasureCode
     type: nchar(3)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.weight_unit_measure_code
   logical:
     name: Weight Unit Measure Code
@@ -126,7 +114,6 @@ attributes:
     name: WeightUnitMeasureCode
     type: nchar(3)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.weight
   logical:
     name: Weight
@@ -135,7 +122,6 @@ attributes:
     name: Weight
     type: decimal(8,2)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.days_to_manufacture
   logical:
     name: Days To Manufacture
@@ -144,7 +130,6 @@ attributes:
     name: DaysToManufacture
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.product_line
   logical:
     name: Product Line
@@ -153,7 +138,6 @@ attributes:
     name: ProductLine
     type: nchar(2)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.class
   logical:
     name: Class
@@ -162,7 +146,6 @@ attributes:
     name: Class
     type: nchar(2)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.style
   logical:
     name: Style
@@ -171,7 +154,6 @@ attributes:
     name: Style
     type: nchar(2)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.product_subcategory_id
   logical:
     name: Product Subcategory Identifier
@@ -180,7 +162,6 @@ attributes:
     name: ProductSubcategoryID
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.product_model_id
   logical:
     name: Product Model Identifier
@@ -189,7 +170,6 @@ attributes:
     name: ProductModelID
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.sell_start_date
   logical:
     name: Sell Start Date
@@ -198,7 +178,6 @@ attributes:
     name: SellStartDate
     type: datetime
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.sell_end_date
   logical:
     name: Sell End Date
@@ -207,7 +186,6 @@ attributes:
     name: SellEndDate
     type: datetime
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.discontinued_date
   logical:
     name: Discontinued Date
@@ -216,7 +194,6 @@ attributes:
     name: DiscontinuedDate
     type: datetime
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.rowguid
   logical:
     name: Rowguid
@@ -226,7 +203,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product.modified_date
   logical:
     name: Modified Date
@@ -235,7 +211,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - ProductID

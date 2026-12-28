@@ -18,7 +18,6 @@ attributes:
     name: CountryRegionCode
     type: nvarchar(3)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.country_region.name
   logical:
     name: Name
@@ -27,7 +26,6 @@ attributes:
     name: Name
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.country_region.modified_date
   logical:
     name: Modified Date
@@ -36,7 +34,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - CountryRegionCode
