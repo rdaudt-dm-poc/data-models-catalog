@@ -349,6 +349,12 @@ jobs:
           if [ "$(gh api "$api/pulls/$PR" --jq .head.sha)" != "$HEAD_SHA" ]; then
             exit 0
           fi
+          # Personal or restricted data, or columns that could not be assessed: a warning for the DA.
+          if [ "$(jq .privacy "$RUNNER_TEMP/out/routing.json")" = true ]; then
+            gh api "$api/issues/$PR/labels" -f "labels[]=privacy:review" --silent
+          else
+            gh api -X DELETE "$api/issues/$PR/labels/privacy:review" --silent 2>/dev/null || true
+          fi
           if [ "$(jq .passed "$RUNNER_TEMP/out/routing.json")" = true ]; then
             gh api "$api/issues/$PR/labels" -f "labels[]=ai-recommends-approval" --silent
             gh api -X DELETE "$api/issues/$PR/labels/needs-da-help" --silent 2>/dev/null || true
