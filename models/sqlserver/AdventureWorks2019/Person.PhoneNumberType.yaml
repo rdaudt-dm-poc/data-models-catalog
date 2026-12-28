@@ -37,6 +37,14 @@ attributes:
     type: datetime
     nullable: false
   classification: unclassified
+- id: sqlserver.aw2019.person.phone_number_type.home_phone
+  logical:
+    name: Home Phone
+  description: Home telephone number of the contact.
+  physical:
+    name: HomePhone
+    type: nvarchar(25)
+    nullable: true
 keys:
   primary:
   - PhoneNumberTypeID
