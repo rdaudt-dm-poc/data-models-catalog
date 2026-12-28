@@ -18,7 +18,6 @@ attributes:
     name: ProductKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_product_inventory.date_key
   logical:
     name: Date Key
@@ -27,7 +26,6 @@ attributes:
     name: DateKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_product_inventory.movement_date
   logical:
     name: Movement Date
@@ -36,7 +34,6 @@ attributes:
     name: MovementDate
     type: date
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_product_inventory.unit_cost
   logical:
     name: Unit Cost
@@ -45,7 +42,6 @@ attributes:
     name: UnitCost
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_product_inventory.units_in
   logical:
     name: Units In
@@ -54,7 +50,6 @@ attributes:
     name: UnitsIn
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_product_inventory.units_out
   logical:
     name: Units Out
@@ -63,7 +58,6 @@ attributes:
     name: UnitsOut
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_product_inventory.units_balance
   logical:
     name: Units Balance
@@ -72,7 +66,6 @@ attributes:
     name: UnitsBalance
     type: int
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - ProductKey

@@ -18,7 +18,6 @@ attributes:
     name: ProductID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_product_photo.product_photo_id
   logical:
     name: Product Photo Identifier
@@ -27,7 +26,6 @@ attributes:
     name: ProductPhotoID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_product_photo.primary
   logical:
     name: Primary
@@ -36,7 +34,6 @@ attributes:
     name: Primary
     type: bit
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_product_photo.modified_date
   logical:
     name: Modified Date
@@ -45,7 +42,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - ProductID

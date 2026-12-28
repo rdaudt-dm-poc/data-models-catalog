@@ -19,7 +19,6 @@ attributes:
     name: DatabaseLogID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.database_log.post_time
   logical:
     name: Post Time
@@ -28,7 +27,6 @@ attributes:
     name: PostTime
     type: datetime
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.database_log.database_user
   logical:
     name: Database User
@@ -37,7 +35,6 @@ attributes:
     name: DatabaseUser
     type: nvarchar(128)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.database_log.event
   logical:
     name: Event
@@ -46,7 +43,6 @@ attributes:
     name: Event
     type: nvarchar(128)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.database_log.schema
   logical:
     name: Schema
@@ -55,7 +51,6 @@ attributes:
     name: Schema
     type: nvarchar(128)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.database_log.object
   logical:
     name: Object
@@ -64,7 +59,6 @@ attributes:
     name: Object
     type: nvarchar(128)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.database_log.tsql
   logical:
     name: TSQL
@@ -73,7 +67,6 @@ attributes:
     name: TSQL
     type: nvarchar(max)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.database_log.xml_event
   logical:
     name: Xml Event
@@ -82,7 +75,6 @@ attributes:
     name: XmlEvent
     type: xml
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - DatabaseLogID

@@ -18,7 +18,6 @@ attributes:
     name: ShipMethodID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.ship_method.name
   logical:
     name: Name
@@ -27,7 +26,6 @@ attributes:
     name: Name
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.ship_method.ship_base
   logical:
     name: Ship Base
@@ -36,7 +34,6 @@ attributes:
     name: ShipBase
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.ship_method.ship_rate
   logical:
     name: Ship Rate
@@ -45,7 +42,6 @@ attributes:
     name: ShipRate
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.ship_method.rowguid
   logical:
     name: Rowguid
@@ -55,7 +51,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.ship_method.modified_date
   logical:
     name: Modified Date
@@ -64,7 +59,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - ShipMethodID

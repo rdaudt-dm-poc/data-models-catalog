@@ -18,7 +18,6 @@ attributes:
     name: JobCandidateID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate.business_entity_id
   logical:
     name: Business Entity Identifier
@@ -27,7 +26,6 @@ attributes:
     name: BusinessEntityID
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate.name_prefix
   logical:
     name: Name Prefix
@@ -36,7 +34,6 @@ attributes:
     name: Name.Prefix
     type: nvarchar(30)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate.name_first
   logical:
     name: Name First
@@ -45,7 +42,6 @@ attributes:
     name: Name.First
     type: nvarchar(30)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate.name_middle
   logical:
     name: Name Middle
@@ -54,7 +50,6 @@ attributes:
     name: Name.Middle
     type: nvarchar(30)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate.name_last
   logical:
     name: Name Last
@@ -63,7 +58,6 @@ attributes:
     name: Name.Last
     type: nvarchar(30)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate.name_suffix
   logical:
     name: Name Suffix
@@ -72,7 +66,6 @@ attributes:
     name: Name.Suffix
     type: nvarchar(30)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate.skills
   logical:
     name: Skills
@@ -81,7 +74,6 @@ attributes:
     name: Skills
     type: nvarchar(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate.addr_type
   logical:
     name: Addr Type
@@ -90,7 +82,6 @@ attributes:
     name: Addr.Type
     type: nvarchar(30)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate.addr_loc_country_region
   logical:
     name: Addr Loc Country Region
@@ -99,7 +90,6 @@ attributes:
     name: Addr.Loc.CountryRegion
     type: nvarchar(100)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate.addr_loc_state
   logical:
     name: Addr Loc State
@@ -108,7 +98,6 @@ attributes:
     name: Addr.Loc.State
     type: nvarchar(100)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate.addr_loc_city
   logical:
     name: Addr Loc City
@@ -117,7 +106,6 @@ attributes:
     name: Addr.Loc.City
     type: nvarchar(100)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate.addr_postal_code
   logical:
     name: Addr Postal Code
@@ -126,7 +114,6 @@ attributes:
     name: Addr.PostalCode
     type: nvarchar(20)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate.e_mail
   logical:
     name: E Mail
@@ -135,7 +122,6 @@ attributes:
     name: EMail
     type: nvarchar(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate.web_site
   logical:
     name: Web Site
@@ -144,7 +130,6 @@ attributes:
     name: WebSite
     type: nvarchar(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.v_job_candidate.modified_date
   logical:
     name: Modified Date
@@ -153,7 +138,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary: []
   unique: []

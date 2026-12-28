@@ -18,7 +18,6 @@ attributes:
     name: ScenarioKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_scenario.scenario_name
   logical:
     name: Scenario Name
@@ -27,7 +26,6 @@ attributes:
     name: ScenarioName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 keys:
   primary:
   - ScenarioKey

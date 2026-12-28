@@ -19,7 +19,6 @@ attributes:
     name: BusinessEntityID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.v_additional_contact_info.first_name
   logical:
     name: First Name
@@ -28,7 +27,6 @@ attributes:
     name: FirstName
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.v_additional_contact_info.middle_name
   logical:
     name: Middle Name
@@ -37,7 +35,6 @@ attributes:
     name: MiddleName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.v_additional_contact_info.last_name
   logical:
     name: Last Name
@@ -46,7 +43,6 @@ attributes:
     name: LastName
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.v_additional_contact_info.telephone_number
   logical:
     name: Telephone Number
@@ -55,7 +51,6 @@ attributes:
     name: TelephoneNumber
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.v_additional_contact_info.telephone_special_instructions
   logical:
     name: Telephone Special Instructions
@@ -64,7 +59,6 @@ attributes:
     name: TelephoneSpecialInstructions
     type: nvarchar(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.v_additional_contact_info.street
   logical:
     name: Street
@@ -73,7 +67,6 @@ attributes:
     name: Street
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.v_additional_contact_info.city
   logical:
     name: City
@@ -82,7 +75,6 @@ attributes:
     name: City
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.v_additional_contact_info.state_province
   logical:
     name: State Province
@@ -91,7 +83,6 @@ attributes:
     name: StateProvince
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.v_additional_contact_info.postal_code
   logical:
     name: Postal Code
@@ -100,7 +91,6 @@ attributes:
     name: PostalCode
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.v_additional_contact_info.country_region
   logical:
     name: Country Region
@@ -109,7 +99,6 @@ attributes:
     name: CountryRegion
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.v_additional_contact_info.home_address_special_instructions
   logical:
     name: Home Address Special Instructions
@@ -118,7 +107,6 @@ attributes:
     name: HomeAddressSpecialInstructions
     type: nvarchar(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.v_additional_contact_info.e_mail_address
   logical:
     name: E Mail Address
@@ -127,7 +115,6 @@ attributes:
     name: EMailAddress
     type: nvarchar(128)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.v_additional_contact_info.e_mail_special_instructions
   logical:
     name: E Mail Special Instructions
@@ -136,7 +123,6 @@ attributes:
     name: EMailSpecialInstructions
     type: nvarchar(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.v_additional_contact_info.e_mail_telephone_number
   logical:
     name: E Mail Telephone Number
@@ -145,7 +131,6 @@ attributes:
     name: EMailTelephoneNumber
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.v_additional_contact_info.rowguid
   logical:
     name: Rowguid
@@ -154,7 +139,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.v_additional_contact_info.modified_date
   logical:
     name: Modified Date
@@ -163,7 +147,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary: []
   unique: []

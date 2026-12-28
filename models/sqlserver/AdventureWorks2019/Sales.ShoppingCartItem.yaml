@@ -18,7 +18,6 @@ attributes:
     name: ShoppingCartItemID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.shopping_cart_item.shopping_cart_id
   logical:
     name: Shopping Cart Identifier
@@ -27,7 +26,6 @@ attributes:
     name: ShoppingCartID
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.shopping_cart_item.quantity
   logical:
     name: Quantity
@@ -36,7 +34,6 @@ attributes:
     name: Quantity
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.shopping_cart_item.product_id
   logical:
     name: Product Identifier
@@ -45,7 +42,6 @@ attributes:
     name: ProductID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.shopping_cart_item.date_created
   logical:
     name: Date Created
@@ -54,7 +50,6 @@ attributes:
     name: DateCreated
     type: datetime
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.shopping_cart_item.modified_date
   logical:
     name: Modified Date
@@ -63,7 +58,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - ShoppingCartItemID

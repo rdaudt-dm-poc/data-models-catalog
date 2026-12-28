@@ -18,7 +18,6 @@ attributes:
     name: OrganizationKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_organization.parent_organization_key
   logical:
     name: Parent Organization Key
@@ -27,7 +26,6 @@ attributes:
     name: ParentOrganizationKey
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_organization.percentage_of_ownership
   logical:
     name: Percentage Of Ownership
@@ -36,7 +34,6 @@ attributes:
     name: PercentageOfOwnership
     type: nvarchar(16)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_organization.organization_name
   logical:
     name: Organization Name
@@ -45,7 +42,6 @@ attributes:
     name: OrganizationName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_organization.currency_key
   logical:
     name: Currency Key
@@ -54,7 +50,6 @@ attributes:
     name: CurrencyKey
     type: int
     nullable: true
-  classification: unclassified
 keys:
   primary:
   - OrganizationKey

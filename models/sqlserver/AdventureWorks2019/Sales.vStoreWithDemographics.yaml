@@ -18,7 +18,6 @@ attributes:
     name: BusinessEntityID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_store_with_demographics.name
   logical:
     name: Name
@@ -27,7 +26,6 @@ attributes:
     name: Name
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_store_with_demographics.annual_sales
   logical:
     name: Annual Sales
@@ -36,7 +34,6 @@ attributes:
     name: AnnualSales
     type: money
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_store_with_demographics.annual_revenue
   logical:
     name: Annual Revenue
@@ -45,7 +42,6 @@ attributes:
     name: AnnualRevenue
     type: money
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_store_with_demographics.bank_name
   logical:
     name: Bank Name
@@ -54,7 +50,6 @@ attributes:
     name: BankName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_store_with_demographics.business_type
   logical:
     name: Business Type
@@ -63,7 +58,6 @@ attributes:
     name: BusinessType
     type: nvarchar(5)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_store_with_demographics.year_opened
   logical:
     name: Year Opened
@@ -72,7 +66,6 @@ attributes:
     name: YearOpened
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_store_with_demographics.specialty
   logical:
     name: Specialty
@@ -81,7 +74,6 @@ attributes:
     name: Specialty
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_store_with_demographics.square_feet
   logical:
     name: Square Feet
@@ -90,7 +82,6 @@ attributes:
     name: SquareFeet
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_store_with_demographics.brands
   logical:
     name: Brands
@@ -99,7 +90,6 @@ attributes:
     name: Brands
     type: nvarchar(30)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_store_with_demographics.internet
   logical:
     name: Internet
@@ -108,7 +98,6 @@ attributes:
     name: Internet
     type: nvarchar(30)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.sales.v_store_with_demographics.number_employees
   logical:
     name: Number Employees
@@ -117,7 +106,6 @@ attributes:
     name: NumberEmployees
     type: int
     nullable: true
-  classification: unclassified
 keys:
   primary: []
   unique: []

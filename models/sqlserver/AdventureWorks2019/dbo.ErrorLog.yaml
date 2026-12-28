@@ -20,7 +20,6 @@ attributes:
     name: ErrorLogID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.error_log.error_time
   logical:
     name: Error Time
@@ -29,7 +28,6 @@ attributes:
     name: ErrorTime
     type: datetime
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.error_log.user_name
   logical:
     name: User Name
@@ -38,7 +36,6 @@ attributes:
     name: UserName
     type: nvarchar(128)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.error_log.error_number
   logical:
     name: Error Number
@@ -47,7 +44,6 @@ attributes:
     name: ErrorNumber
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.error_log.error_severity
   logical:
     name: Error Severity
@@ -56,7 +52,6 @@ attributes:
     name: ErrorSeverity
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.error_log.error_state
   logical:
     name: Error State
@@ -65,7 +60,6 @@ attributes:
     name: ErrorState
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.error_log.error_procedure
   logical:
     name: Error Procedure
@@ -74,7 +68,6 @@ attributes:
     name: ErrorProcedure
     type: nvarchar(126)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.error_log.error_line
   logical:
     name: Error Line
@@ -83,7 +76,6 @@ attributes:
     name: ErrorLine
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.dbo.error_log.error_message
   logical:
     name: Error Message
@@ -92,7 +84,6 @@ attributes:
     name: ErrorMessage
     type: nvarchar(4000)
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - ErrorLogID

@@ -18,7 +18,6 @@ attributes:
     name: ProductDescriptionID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_description.description
   logical:
     name: Description
@@ -27,7 +26,6 @@ attributes:
     name: Description
     type: nvarchar(400)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_description.rowguid
   logical:
     name: Rowguid
@@ -37,7 +35,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.product_description.modified_date
   logical:
     name: Modified Date
@@ -46,7 +43,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - ProductDescriptionID

@@ -18,7 +18,6 @@ attributes:
     name: BusinessEntityID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_person_quota_history.quota_date
   logical:
     name: Quota Date
@@ -27,7 +26,6 @@ attributes:
     name: QuotaDate
     type: datetime
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_person_quota_history.sales_quota
   logical:
     name: Sales Quota
@@ -36,7 +34,6 @@ attributes:
     name: SalesQuota
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_person_quota_history.rowguid
   logical:
     name: Rowguid
@@ -46,7 +43,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_person_quota_history.modified_date
   logical:
     name: Modified Date
@@ -55,7 +51,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - BusinessEntityID

@@ -18,7 +18,6 @@ attributes:
     name: AddressID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.address.address_line1
   logical:
     name: Address Line1
@@ -27,7 +26,6 @@ attributes:
     name: AddressLine1
     type: nvarchar(60)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.address.address_line2
   logical:
     name: Address Line2
@@ -36,7 +34,6 @@ attributes:
     name: AddressLine2
     type: nvarchar(60)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.address.city
   logical:
     name: City
@@ -45,7 +42,6 @@ attributes:
     name: City
     type: nvarchar(30)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.address.state_province_id
   logical:
     name: State Province Identifier
@@ -54,7 +50,6 @@ attributes:
     name: StateProvinceID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.address.postal_code
   logical:
     name: Postal Code
@@ -63,7 +58,6 @@ attributes:
     name: PostalCode
     type: nvarchar(15)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.address.spatial_location
   logical:
     name: Spatial Location
@@ -72,7 +66,6 @@ attributes:
     name: SpatialLocation
     type: geography
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.address.rowguid
   logical:
     name: Rowguid
@@ -82,7 +75,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.address.modified_date
   logical:
     name: Modified Date
@@ -91,7 +83,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - AddressID

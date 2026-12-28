@@ -18,7 +18,6 @@ attributes:
     name: ScrapReasonID
     type: smallint
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.scrap_reason.name
   logical:
     name: Name
@@ -27,7 +26,6 @@ attributes:
     name: Name
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.scrap_reason.modified_date
   logical:
     name: Modified Date
@@ -36,7 +34,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - ScrapReasonID

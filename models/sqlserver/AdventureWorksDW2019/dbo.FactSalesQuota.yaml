@@ -18,7 +18,6 @@ attributes:
     name: SalesQuotaKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_sales_quota.employee_key
   logical:
     name: Employee Key
@@ -27,7 +26,6 @@ attributes:
     name: EmployeeKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_sales_quota.date_key
   logical:
     name: Date Key
@@ -36,7 +34,6 @@ attributes:
     name: DateKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_sales_quota.calendar_year
   logical:
     name: Calendar Year
@@ -45,7 +42,6 @@ attributes:
     name: CalendarYear
     type: smallint
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_sales_quota.calendar_quarter
   logical:
     name: Calendar Quarter
@@ -54,7 +50,6 @@ attributes:
     name: CalendarQuarter
     type: tinyint
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_sales_quota.sales_amount_quota
   logical:
     name: Sales Amount Quota
@@ -63,7 +58,6 @@ attributes:
     name: SalesAmountQuota
     type: money
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_sales_quota.date
   logical:
     name: Date
@@ -72,7 +66,6 @@ attributes:
     name: Date
     type: datetime
     nullable: true
-  classification: unclassified
 keys:
   primary:
   - SalesQuotaKey

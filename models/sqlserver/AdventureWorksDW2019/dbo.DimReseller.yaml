@@ -18,7 +18,6 @@ attributes:
     name: ResellerKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.geography_key
   logical:
     name: Geography Key
@@ -27,7 +26,6 @@ attributes:
     name: GeographyKey
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.reseller_alternate_key
   logical:
     name: Reseller Alternate Key
@@ -36,7 +34,6 @@ attributes:
     name: ResellerAlternateKey
     type: nvarchar(15)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.phone
   logical:
     name: Phone
@@ -45,7 +42,6 @@ attributes:
     name: Phone
     type: nvarchar(25)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.business_type
   logical:
     name: Business Type
@@ -54,7 +50,6 @@ attributes:
     name: BusinessType
     type: varchar(20)
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.reseller_name
   logical:
     name: Reseller Name
@@ -63,7 +58,6 @@ attributes:
     name: ResellerName
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.number_employees
   logical:
     name: Number Employees
@@ -72,7 +66,6 @@ attributes:
     name: NumberEmployees
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.order_frequency
   logical:
     name: Order Frequency
@@ -81,7 +74,6 @@ attributes:
     name: OrderFrequency
     type: char(1)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.order_month
   logical:
     name: Order Month
@@ -90,7 +82,6 @@ attributes:
     name: OrderMonth
     type: tinyint
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.first_order_year
   logical:
     name: First Order Year
@@ -99,7 +90,6 @@ attributes:
     name: FirstOrderYear
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.last_order_year
   logical:
     name: Last Order Year
@@ -108,7 +98,6 @@ attributes:
     name: LastOrderYear
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.product_line
   logical:
     name: Product Line
@@ -117,7 +106,6 @@ attributes:
     name: ProductLine
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.address_line1
   logical:
     name: Address Line1
@@ -126,7 +114,6 @@ attributes:
     name: AddressLine1
     type: nvarchar(60)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.address_line2
   logical:
     name: Address Line2
@@ -135,7 +122,6 @@ attributes:
     name: AddressLine2
     type: nvarchar(60)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.annual_sales
   logical:
     name: Annual Sales
@@ -144,7 +130,6 @@ attributes:
     name: AnnualSales
     type: money
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.bank_name
   logical:
     name: Bank Name
@@ -153,7 +138,6 @@ attributes:
     name: BankName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.min_payment_type
   logical:
     name: Min Payment Type
@@ -162,7 +146,6 @@ attributes:
     name: MinPaymentType
     type: tinyint
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.min_payment_amount
   logical:
     name: Min Payment Amount
@@ -171,7 +154,6 @@ attributes:
     name: MinPaymentAmount
     type: money
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.annual_revenue
   logical:
     name: Annual Revenue
@@ -180,7 +162,6 @@ attributes:
     name: AnnualRevenue
     type: money
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_reseller.year_opened
   logical:
     name: Year Opened
@@ -189,7 +170,6 @@ attributes:
     name: YearOpened
     type: int
     nullable: true
-  classification: unclassified
 keys:
   primary:
   - ResellerKey

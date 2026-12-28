@@ -18,7 +18,6 @@ attributes:
     name: GeographyKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_geography.city
   logical:
     name: City
@@ -27,7 +26,6 @@ attributes:
     name: City
     type: nvarchar(30)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_geography.state_province_code
   logical:
     name: State Province Code
@@ -36,7 +34,6 @@ attributes:
     name: StateProvinceCode
     type: nvarchar(3)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_geography.state_province_name
   logical:
     name: State Province Name
@@ -45,7 +42,6 @@ attributes:
     name: StateProvinceName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_geography.country_region_code
   logical:
     name: Country Region Code
@@ -54,7 +50,6 @@ attributes:
     name: CountryRegionCode
     type: nvarchar(3)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_geography.english_country_region_name
   logical:
     name: English Country Region Name
@@ -63,7 +58,6 @@ attributes:
     name: EnglishCountryRegionName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_geography.spanish_country_region_name
   logical:
     name: Spanish Country Region Name
@@ -72,7 +66,6 @@ attributes:
     name: SpanishCountryRegionName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_geography.french_country_region_name
   logical:
     name: French Country Region Name
@@ -81,7 +74,6 @@ attributes:
     name: FrenchCountryRegionName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_geography.postal_code
   logical:
     name: Postal Code
@@ -90,7 +82,6 @@ attributes:
     name: PostalCode
     type: nvarchar(15)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_geography.sales_territory_key
   logical:
     name: Sales Territory Key
@@ -99,7 +90,6 @@ attributes:
     name: SalesTerritoryKey
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_geography.ip_address_locator
   logical:
     name: Ip Address Locator
@@ -108,7 +98,6 @@ attributes:
     name: IpAddressLocator
     type: nvarchar(15)
     nullable: true
-  classification: unclassified
 keys:
   primary:
   - GeographyKey

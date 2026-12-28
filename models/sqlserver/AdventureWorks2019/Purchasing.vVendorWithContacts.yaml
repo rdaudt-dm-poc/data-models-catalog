@@ -18,7 +18,6 @@ attributes:
     name: BusinessEntityID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.name
   logical:
     name: Name
@@ -27,7 +26,6 @@ attributes:
     name: Name
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.contact_type
   logical:
     name: Contact Type
@@ -36,7 +34,6 @@ attributes:
     name: ContactType
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.title
   logical:
     name: Title
@@ -45,7 +42,6 @@ attributes:
     name: Title
     type: nvarchar(8)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.first_name
   logical:
     name: First Name
@@ -54,7 +50,6 @@ attributes:
     name: FirstName
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.middle_name
   logical:
     name: Middle Name
@@ -63,7 +58,6 @@ attributes:
     name: MiddleName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.last_name
   logical:
     name: Last Name
@@ -72,7 +66,6 @@ attributes:
     name: LastName
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.suffix
   logical:
     name: Suffix
@@ -81,7 +74,6 @@ attributes:
     name: Suffix
     type: nvarchar(10)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.phone_number
   logical:
     name: Phone Number
@@ -90,7 +82,6 @@ attributes:
     name: PhoneNumber
     type: nvarchar(25)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.phone_number_type
   logical:
     name: Phone Number Type
@@ -99,7 +90,6 @@ attributes:
     name: PhoneNumberType
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.email_address
   logical:
     name: Email Address
@@ -108,7 +98,6 @@ attributes:
     name: EmailAddress
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.purchasing.v_vendor_with_contacts.email_promotion
   logical:
     name: Email Promotion
@@ -117,7 +106,6 @@ attributes:
     name: EmailPromotion
     type: int
     nullable: false
-  classification: unclassified
 keys:
   primary: []
   unique: []

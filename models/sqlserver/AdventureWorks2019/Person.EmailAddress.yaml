@@ -18,7 +18,6 @@ attributes:
     name: BusinessEntityID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.email_address.email_address_id
   logical:
     name: Email Address Identifier
@@ -27,7 +26,6 @@ attributes:
     name: EmailAddressID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.email_address.email_address
   logical:
     name: Email Address
@@ -36,7 +34,6 @@ attributes:
     name: EmailAddress
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.email_address.rowguid
   logical:
     name: Rowguid
@@ -46,7 +43,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.email_address.modified_date
   logical:
     name: Modified Date
@@ -55,7 +51,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - BusinessEntityID

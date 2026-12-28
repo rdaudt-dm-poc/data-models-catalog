@@ -18,7 +18,6 @@ attributes:
     name: CustomerKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.geography_key
   logical:
     name: Geography Key
@@ -27,7 +26,6 @@ attributes:
     name: GeographyKey
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.customer_alternate_key
   logical:
     name: Customer Alternate Key
@@ -36,7 +34,6 @@ attributes:
     name: CustomerAlternateKey
     type: nvarchar(15)
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.title
   logical:
     name: Title
@@ -45,7 +42,6 @@ attributes:
     name: Title
     type: nvarchar(8)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.first_name
   logical:
     name: First Name
@@ -54,7 +50,6 @@ attributes:
     name: FirstName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.middle_name
   logical:
     name: Middle Name
@@ -63,7 +58,6 @@ attributes:
     name: MiddleName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.last_name
   logical:
     name: Last Name
@@ -72,7 +66,6 @@ attributes:
     name: LastName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.name_style
   logical:
     name: Name Style
@@ -81,7 +74,6 @@ attributes:
     name: NameStyle
     type: bit
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.birth_date
   logical:
     name: Birth Date
@@ -90,7 +82,6 @@ attributes:
     name: BirthDate
     type: date
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.marital_status
   logical:
     name: Marital Status
@@ -99,7 +90,6 @@ attributes:
     name: MaritalStatus
     type: nchar(1)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.suffix
   logical:
     name: Suffix
@@ -108,7 +98,6 @@ attributes:
     name: Suffix
     type: nvarchar(10)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.gender
   logical:
     name: Gender
@@ -117,7 +106,6 @@ attributes:
     name: Gender
     type: nvarchar(1)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.email_address
   logical:
     name: Email Address
@@ -126,7 +114,6 @@ attributes:
     name: EmailAddress
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.yearly_income
   logical:
     name: Yearly Income
@@ -135,7 +122,6 @@ attributes:
     name: YearlyIncome
     type: money
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.total_children
   logical:
     name: Total Children
@@ -144,7 +130,6 @@ attributes:
     name: TotalChildren
     type: tinyint
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.number_children_at_home
   logical:
     name: Number Children At Home
@@ -153,7 +138,6 @@ attributes:
     name: NumberChildrenAtHome
     type: tinyint
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.english_education
   logical:
     name: English Education
@@ -162,7 +146,6 @@ attributes:
     name: EnglishEducation
     type: nvarchar(40)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.spanish_education
   logical:
     name: Spanish Education
@@ -171,7 +154,6 @@ attributes:
     name: SpanishEducation
     type: nvarchar(40)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.french_education
   logical:
     name: French Education
@@ -180,7 +162,6 @@ attributes:
     name: FrenchEducation
     type: nvarchar(40)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.english_occupation
   logical:
     name: English Occupation
@@ -189,7 +170,6 @@ attributes:
     name: EnglishOccupation
     type: nvarchar(100)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.spanish_occupation
   logical:
     name: Spanish Occupation
@@ -198,7 +178,6 @@ attributes:
     name: SpanishOccupation
     type: nvarchar(100)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.french_occupation
   logical:
     name: French Occupation
@@ -207,7 +186,6 @@ attributes:
     name: FrenchOccupation
     type: nvarchar(100)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.house_owner_flag
   logical:
     name: House Owner Flag
@@ -216,7 +194,6 @@ attributes:
     name: HouseOwnerFlag
     type: nchar(1)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.number_cars_owned
   logical:
     name: Number Cars Owned
@@ -225,7 +202,6 @@ attributes:
     name: NumberCarsOwned
     type: tinyint
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.address_line1
   logical:
     name: Address Line1
@@ -234,7 +210,6 @@ attributes:
     name: AddressLine1
     type: nvarchar(120)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.address_line2
   logical:
     name: Address Line2
@@ -243,7 +218,6 @@ attributes:
     name: AddressLine2
     type: nvarchar(120)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.phone
   logical:
     name: Phone
@@ -252,7 +226,6 @@ attributes:
     name: Phone
     type: nvarchar(20)
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.date_first_purchase
   logical:
     name: Date First Purchase
@@ -261,7 +234,6 @@ attributes:
     name: DateFirstPurchase
     type: date
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.commute_distance
   logical:
     name: Commute Distance
@@ -270,7 +242,6 @@ attributes:
     name: CommuteDistance
     type: nvarchar(15)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.number_t_vs_at_home
   logical:
     name: Number T Vs At Home
@@ -279,7 +250,6 @@ attributes:
     name: NumberTVsAtHome
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.number_rooms_at_home
   logical:
     name: Number Rooms At Home
@@ -288,7 +258,6 @@ attributes:
     name: NumberRoomsAtHome
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_customer.number_of_whatever
   logical:
     name: Number Of Whatever
@@ -297,7 +266,6 @@ attributes:
     name: NumberOfWhatever
     type: int
     nullable: true
-  classification: unclassified
 keys:
   primary:
   - CustomerKey

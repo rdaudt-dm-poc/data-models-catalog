@@ -18,7 +18,6 @@ attributes:
     name: ProductKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_additional_international_product_description.culture_name
   logical:
     name: Culture Name
@@ -27,7 +26,6 @@ attributes:
     name: CultureName
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_additional_international_product_description.product_description
   logical:
     name: Product Description
@@ -36,7 +34,6 @@ attributes:
     name: ProductDescription
     type: nvarchar(max)
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - ProductKey

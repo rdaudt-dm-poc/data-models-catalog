@@ -18,7 +18,6 @@ attributes:
     name: DocumentNode
     type: hierarchyid
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.document.document_level
   logical:
     name: Document Level
@@ -27,7 +26,6 @@ attributes:
     name: DocumentLevel
     type: smallint
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.document.title
   logical:
     name: Title
@@ -36,7 +34,6 @@ attributes:
     name: Title
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.document.owner
   logical:
     name: Owner
@@ -45,7 +42,6 @@ attributes:
     name: Owner
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.document.folder_flag
   logical:
     name: Folder Flag
@@ -54,7 +50,6 @@ attributes:
     name: FolderFlag
     type: bit
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.document.file_name
   logical:
     name: File Name
@@ -63,7 +58,6 @@ attributes:
     name: FileName
     type: nvarchar(400)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.document.file_extension
   logical:
     name: File Extension
@@ -72,7 +66,6 @@ attributes:
     name: FileExtension
     type: nvarchar(8)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.document.revision
   logical:
     name: Revision
@@ -81,7 +74,6 @@ attributes:
     name: Revision
     type: nchar(5)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.document.change_number
   logical:
     name: Change Number
@@ -90,7 +82,6 @@ attributes:
     name: ChangeNumber
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.document.status
   logical:
     name: Status
@@ -99,7 +90,6 @@ attributes:
     name: Status
     type: tinyint
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.document.document_summary
   logical:
     name: Document Summary
@@ -108,7 +98,6 @@ attributes:
     name: DocumentSummary
     type: nvarchar(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.document.document
   logical:
     name: Document
@@ -117,7 +106,6 @@ attributes:
     name: Document
     type: varbinary(max)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.production.document.rowguid
   logical:
     name: Rowguid
@@ -126,7 +114,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.production.document.modified_date
   logical:
     name: Modified Date
@@ -135,7 +122,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - DocumentNode

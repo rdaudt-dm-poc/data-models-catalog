@@ -18,7 +18,6 @@ attributes:
     name: BusinessEntityID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.person.person_type
   logical:
     name: Person Type
@@ -28,7 +27,6 @@ attributes:
     name: PersonType
     type: nchar(2)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.person.name_style
   logical:
     name: Name Style
@@ -38,7 +36,6 @@ attributes:
     name: NameStyle
     type: bit
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.person.title
   logical:
     name: Title
@@ -47,7 +44,6 @@ attributes:
     name: Title
     type: nvarchar(8)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.person.first_name
   logical:
     name: First Name
@@ -56,7 +52,6 @@ attributes:
     name: FirstName
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.person.middle_name
   logical:
     name: Middle Name
@@ -65,7 +60,6 @@ attributes:
     name: MiddleName
     type: nvarchar(50)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.person.last_name
   logical:
     name: Last Name
@@ -74,7 +68,6 @@ attributes:
     name: LastName
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.person.suffix
   logical:
     name: Suffix
@@ -83,7 +76,6 @@ attributes:
     name: Suffix
     type: nvarchar(10)
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.person.email_promotion
   logical:
     name: Email Promotion
@@ -94,7 +86,6 @@ attributes:
     name: EmailPromotion
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.person.additional_contact_info
   logical:
     name: Additional Contact Info
@@ -103,7 +94,6 @@ attributes:
     name: AdditionalContactInfo
     type: xml
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.person.demographics
   logical:
     name: Demographics
@@ -113,7 +103,6 @@ attributes:
     name: Demographics
     type: xml
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.person.person.rowguid
   logical:
     name: Rowguid
@@ -123,7 +112,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.person.person.modified_date
   logical:
     name: Modified Date
@@ -132,7 +120,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - BusinessEntityID

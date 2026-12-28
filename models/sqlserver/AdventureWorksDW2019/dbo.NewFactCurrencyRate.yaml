@@ -18,7 +18,6 @@ attributes:
     name: AverageRate
     type: real
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.new_fact_currency_rate.currency_id
   logical:
     name: Currency Identifier
@@ -27,7 +26,6 @@ attributes:
     name: CurrencyID
     type: nvarchar(3)
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.new_fact_currency_rate.currency_date
   logical:
     name: Currency Date
@@ -36,7 +34,6 @@ attributes:
     name: CurrencyDate
     type: date
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.new_fact_currency_rate.end_of_day_rate
   logical:
     name: End Of Day Rate
@@ -45,7 +42,6 @@ attributes:
     name: EndOfDayRate
     type: real
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.new_fact_currency_rate.currency_key
   logical:
     name: Currency Key
@@ -54,7 +50,6 @@ attributes:
     name: CurrencyKey
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.new_fact_currency_rate.date_key
   logical:
     name: Date Key
@@ -63,7 +58,6 @@ attributes:
     name: DateKey
     type: int
     nullable: true
-  classification: unclassified
 keys:
   primary: []
   unique: []

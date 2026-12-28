@@ -18,7 +18,6 @@ attributes:
     name: SalesReasonID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_reason.name
   logical:
     name: Name
@@ -27,7 +26,6 @@ attributes:
     name: Name
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_reason.reason_type
   logical:
     name: Reason Type
@@ -36,7 +34,6 @@ attributes:
     name: ReasonType
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_reason.modified_date
   logical:
     name: Modified Date
@@ -45,7 +42,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - SalesReasonID

@@ -18,7 +18,6 @@ attributes:
     name: BusinessEntityID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee.national_id_number
   logical:
     name: National Identifier Number
@@ -27,7 +26,6 @@ attributes:
     name: NationalIDNumber
     type: nvarchar(15)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee.login_id
   logical:
     name: Login Identifier
@@ -36,7 +34,6 @@ attributes:
     name: LoginID
     type: nvarchar(256)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee.organization_node
   logical:
     name: Organization Node
@@ -45,7 +42,6 @@ attributes:
     name: OrganizationNode
     type: hierarchyid
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee.organization_level
   logical:
     name: Organization Level
@@ -54,7 +50,6 @@ attributes:
     name: OrganizationLevel
     type: smallint
     nullable: true
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee.job_title
   logical:
     name: Job Title
@@ -63,7 +58,6 @@ attributes:
     name: JobTitle
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee.birth_date
   logical:
     name: Birth Date
@@ -72,7 +66,6 @@ attributes:
     name: BirthDate
     type: date
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee.marital_status
   logical:
     name: Marital Status
@@ -81,7 +74,6 @@ attributes:
     name: MaritalStatus
     type: nchar(1)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee.gender
   logical:
     name: Gender
@@ -90,7 +82,6 @@ attributes:
     name: Gender
     type: nchar(1)
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee.hire_date
   logical:
     name: Hire Date
@@ -99,7 +90,6 @@ attributes:
     name: HireDate
     type: date
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee.salaried_flag
   logical:
     name: Salaried Flag
@@ -109,7 +99,6 @@ attributes:
     name: SalariedFlag
     type: bit
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee.vacation_hours
   logical:
     name: Vacation Hours
@@ -118,7 +107,6 @@ attributes:
     name: VacationHours
     type: smallint
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee.sick_leave_hours
   logical:
     name: Sick Leave Hours
@@ -127,7 +115,6 @@ attributes:
     name: SickLeaveHours
     type: smallint
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee.current_flag
   logical:
     name: Current Flag
@@ -136,7 +123,6 @@ attributes:
     name: CurrentFlag
     type: bit
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee.rowguid
   logical:
     name: Rowguid
@@ -146,7 +132,6 @@ attributes:
     name: rowguid
     type: uniqueidentifier
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.human_resources.employee.modified_date
   logical:
     name: Modified Date
@@ -155,7 +140,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - BusinessEntityID

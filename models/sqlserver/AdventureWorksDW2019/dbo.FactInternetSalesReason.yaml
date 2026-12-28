@@ -18,7 +18,6 @@ attributes:
     name: SalesOrderNumber
     type: nvarchar(20)
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales_reason.sales_order_line_number
   logical:
     name: Sales Order Line Number
@@ -27,7 +26,6 @@ attributes:
     name: SalesOrderLineNumber
     type: tinyint
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.fact_internet_sales_reason.sales_reason_key
   logical:
     name: Sales Reason Key
@@ -36,7 +34,6 @@ attributes:
     name: SalesReasonKey
     type: int
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - SalesOrderNumber

@@ -18,7 +18,6 @@ attributes:
     name: ProductCategoryKey
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_product_category.product_category_alternate_key
   logical:
     name: Product Category Alternate Key
@@ -27,7 +26,6 @@ attributes:
     name: ProductCategoryAlternateKey
     type: int
     nullable: true
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_product_category.english_product_category_name
   logical:
     name: English Product Category Name
@@ -36,7 +34,6 @@ attributes:
     name: EnglishProductCategoryName
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_product_category.spanish_product_category_name
   logical:
     name: Spanish Product Category Name
@@ -45,7 +42,6 @@ attributes:
     name: SpanishProductCategoryName
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 - id: sqlserver.awdw2019.dbo.dim_product_category.french_product_category_name
   logical:
     name: French Product Category Name
@@ -54,7 +50,6 @@ attributes:
     name: FrenchProductCategoryName
     type: nvarchar(50)
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - ProductCategoryKey

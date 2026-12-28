@@ -18,7 +18,6 @@ attributes:
     name: SalesOrderID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header_sales_reason.sales_reason_id
   logical:
     name: Sales Reason Identifier
@@ -27,7 +26,6 @@ attributes:
     name: SalesReasonID
     type: int
     nullable: false
-  classification: unclassified
 - id: sqlserver.aw2019.sales.sales_order_header_sales_reason.modified_date
   logical:
     name: Modified Date
@@ -36,7 +34,6 @@ attributes:
     name: ModifiedDate
     type: datetime
     nullable: false
-  classification: unclassified
 keys:
   primary:
   - SalesOrderID
