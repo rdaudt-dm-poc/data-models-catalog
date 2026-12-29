@@ -15,7 +15,7 @@ attributes:
     name: Sales Order Return Identifier
   description: Primary key for SalesOrderReturn records.
   physical:
-    name: ReturnID
+    name: SalesOrderReturnID
     type: int
     nullable: false
 - id: sqlserver.aw2019.sales.sales_order_return.sales_order_id
@@ -37,9 +37,9 @@ attributes:
 - id: sqlserver.aw2019.sales.sales_order_return.return_date
   logical:
     name: Return Date
-  description: Return date.
+  description: Date the returned goods were received back.
   physical:
-    name: returnDate
+    name: ReturnDate
     type: datetime
     nullable: false
 - id: sqlserver.aw2019.sales.sales_order_return.returned_quantity
@@ -71,7 +71,7 @@ attributes:
     name: Restocked Flag
   description: 1 when the returned units went back into sellable inventory, 0 when they were scrapped.
   physical:
-    name: Restocked
+    name: RestockedFlag
     type: bit
     nullable: false
 - id: sqlserver.aw2019.sales.sales_order_return.modified_date
@@ -84,7 +84,7 @@ attributes:
     nullable: false
 keys:
   primary:
-  - ReturnID
+  - SalesOrderReturnID
   unique: []
 indexes: []
 relationships:
