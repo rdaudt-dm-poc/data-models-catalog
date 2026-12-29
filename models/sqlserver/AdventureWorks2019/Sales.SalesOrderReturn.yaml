@@ -1,0 +1,97 @@
+id: sqlserver.aw2019.sales.sales_order_return
+kind: table
+logical:
+  name: Sales Order Return
+description: One row per order line that a customer sent back, with the date, the quantity, the reason and the refund.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: SalesOrderReturn
+owner: sales-team
+attributes:
+- id: sqlserver.aw2019.sales.sales_order_return.sales_order_return_id
+  logical:
+    name: Sales Order Return Identifier
+  description: Primary key for SalesOrderReturn records.
+  physical:
+    name: ReturnID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.sales_order_return.sales_order_id
+  logical:
+    name: Sales Order Identifier
+  description: Order the returned line belongs to. Foreign key to SalesOrderDetail.SalesOrderID.
+  physical:
+    name: SalesOrderID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.sales_order_return.sales_order_detail_id
+  logical:
+    name: Sales Order Detail Identifier
+  description: Order line that was returned. Foreign key to SalesOrderDetail.SalesOrderDetailID.
+  physical:
+    name: SalesOrderDetailID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.sales_order_return.return_date
+  logical:
+    name: Return Date
+  description: Return date.
+  physical:
+    name: returnDate
+    type: datetime
+    nullable: false
+- id: sqlserver.aw2019.sales.sales_order_return.returned_quantity
+  logical:
+    name: Returned Quantity
+  description: Number of units of the order line that came back.
+  physical:
+    name: ReturnedQuantity
+    type: smallint
+    nullable: false
+- id: sqlserver.aw2019.sales.sales_order_return.return_reason
+  logical:
+    name: Return Reason
+  description: Why the customer sent the goods back, for example Defective, Wrong Item or Changed Mind.
+  physical:
+    name: ReturnReason
+    type: nvarchar(50)
+    nullable: false
+- id: sqlserver.aw2019.sales.sales_order_return.refund_amount
+  logical:
+    name: Refund Amount
+  description: Amount paid back to the customer for the returned units, in the order currency.
+  physical:
+    name: RefundAmount
+    type: money
+    nullable: false
+- id: sqlserver.aw2019.sales.sales_order_return.restocked_flag
+  logical:
+    name: Restocked Flag
+  description: 1 when the returned units went back into sellable inventory, 0 when they were scrapped.
+  physical:
+    name: Restocked
+    type: bit
+    nullable: false
+- id: sqlserver.aw2019.sales.sales_order_return.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+keys:
+  primary:
+  - ReturnID
+  unique: []
+indexes: []
+relationships:
+- id: sqlserver.aw2019.rel.sales_order_return__sales_order_detail
+  to: sqlserver.aw2019.sales.sales_order_detail
+  columns:
+    SalesOrderID: SalesOrderID
+    SalesOrderDetailID: SalesOrderDetailID
+  cardinality: many-to-one
+  identifying: false

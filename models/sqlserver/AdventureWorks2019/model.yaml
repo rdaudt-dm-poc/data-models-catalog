@@ -125,6 +125,7 @@ subject_areas:
   - sqlserver.aw2019.sales.sales_order_detail
   - sqlserver.aw2019.sales.sales_order_header
   - sqlserver.aw2019.sales.sales_order_header_sales_reason
+  - sqlserver.aw2019.sales.sales_order_return
   - sqlserver.aw2019.sales.sales_person
   - sqlserver.aw2019.sales.sales_reason
   - sqlserver.aw2019.sales.sales_territory
