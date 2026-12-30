@@ -9,7 +9,7 @@ physical:
   schema: Sales
   name: ProductReturnLine
 attributes:
-- id: sqlserver.aw2019.sales.product_return_line.product_return_line_i_d
+- id: sqlserver.aw2019.sales.product_return_line.product_return_line_id
   logical:
     name: Product Return Line Identifier
   description: "Primary key for ProductReturnLine records."
@@ -17,7 +17,7 @@ attributes:
     name: ProductReturnLineID
     type: int
     nullable: false
-- id: sqlserver.aw2019.sales.product_return_line.product_return_i_d
+- id: sqlserver.aw2019.sales.product_return_line.product_return_id
   logical:
     name: Product Return Identifier
   description: "Return this line belongs to. Foreign key to ProductReturn.ProductReturnID."
@@ -25,7 +25,7 @@ attributes:
     name: ProductReturnID
     type: int
     nullable: false
-- id: sqlserver.aw2019.sales.product_return_line.sales_order_i_d
+- id: sqlserver.aw2019.sales.product_return_line.sales_order_id
   logical:
     name: Sales Order Identifier
   description: "Sales order of the line being returned. Foreign key to SalesOrderDetail.SalesOrderID."
@@ -33,7 +33,7 @@ attributes:
     name: SalesOrderID
     type: int
     nullable: false
-- id: sqlserver.aw2019.sales.product_return_line.sales_order_detail_i_d
+- id: sqlserver.aw2019.sales.product_return_line.sales_order_detail_id
   logical:
     name: Sales Order Detail Identifier
   description: "Line of the sales order being returned. Foreign key to SalesOrderDetail.SalesOrderDetailID."
@@ -49,7 +49,7 @@ attributes:
     name: ReturnQuantity
     type: smallint
     nullable: false
-- id: sqlserver.aw2019.sales.product_return_line.return_reason_i_d
+- id: sqlserver.aw2019.sales.product_return_line.return_reason_id
   logical:
     name: Return Reason Identifier
   description: "Reason for returning the items. Foreign key to ReturnReason.ReturnReasonID."
@@ -81,7 +81,7 @@ attributes:
     name: ReceivedQuantity
     type: smallint
     nullable: true
-- id: sqlserver.aw2019.sales.product_return_line.received_by_business_entity_i_d
+- id: sqlserver.aw2019.sales.product_return_line.received_by_business_entity_id
   logical:
     name: Received By Business Entity Identifier
   description: "Warehouse employee who recorded the arrival. Foreign key to Employee.BusinessEntityID. Empty until they arrive."

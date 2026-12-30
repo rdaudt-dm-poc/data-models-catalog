@@ -9,7 +9,7 @@ physical:
   schema: Sales
   name: ProductReturn
 attributes:
-- id: sqlserver.aw2019.sales.product_return.product_return_i_d
+- id: sqlserver.aw2019.sales.product_return.product_return_id
   logical:
     name: Product Return Identifier
   description: "Primary key for ProductReturn records."
@@ -17,7 +17,7 @@ attributes:
     name: ProductReturnID
     type: int
     nullable: false
-- id: sqlserver.aw2019.sales.product_return.sales_order_i_d
+- id: sqlserver.aw2019.sales.product_return.sales_order_id
   logical:
     name: Sales Order Identifier
   description: "Sales order the items were bought on. Foreign key to SalesOrderHeader.SalesOrderID."
@@ -41,7 +41,7 @@ attributes:
     name: RequestDate
     type: datetime
     nullable: false
-- id: sqlserver.aw2019.sales.product_return.exception_approved_by_business_entity_i_d
+- id: sqlserver.aw2019.sales.product_return.exception_approved_by_business_entity_id
   logical:
     name: Exception Approved By Business Entity Identifier
   description: "Customer support agent who approved a request made after the 30-day limit. Foreign key to Employee.BusinessEntityID. Empty when no exception was needed."

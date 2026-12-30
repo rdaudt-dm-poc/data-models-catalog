@@ -9,7 +9,7 @@ physical:
   schema: Sales
   name: ReturnStatusHistory
 attributes:
-- id: sqlserver.aw2019.sales.return_status_history.return_status_history_i_d
+- id: sqlserver.aw2019.sales.return_status_history.return_status_history_id
   logical:
     name: Return Status History Identifier
   description: "Primary key for ReturnStatusHistory records."
@@ -17,7 +17,7 @@ attributes:
     name: ReturnStatusHistoryID
     type: int
     nullable: false
-- id: sqlserver.aw2019.sales.return_status_history.product_return_i_d
+- id: sqlserver.aw2019.sales.return_status_history.product_return_id
   logical:
     name: Product Return Identifier
   description: "Return whose status changed. Foreign key to ProductReturn.ProductReturnID."
@@ -41,7 +41,7 @@ attributes:
     name: ChangedDate
     type: datetime
     nullable: false
-- id: sqlserver.aw2019.sales.return_status_history.changed_by_business_entity_i_d
+- id: sqlserver.aw2019.sales.return_status_history.changed_by_business_entity_id
   logical:
     name: Changed By Business Entity Identifier
   description: "Employee who made the change. Foreign key to Employee.BusinessEntityID."

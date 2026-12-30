@@ -9,7 +9,7 @@ physical:
   schema: Sales
   name: ReturnReason
 attributes:
-- id: sqlserver.aw2019.sales.return_reason.return_reason_i_d
+- id: sqlserver.aw2019.sales.return_reason.return_reason_id
   logical:
     name: Return Reason Identifier
   description: "Primary key for ReturnReason records."

@@ -9,7 +9,7 @@ physical:
   schema: Sales
   name: ReturnInspection
 attributes:
-- id: sqlserver.aw2019.sales.return_inspection.return_inspection_i_d
+- id: sqlserver.aw2019.sales.return_inspection.return_inspection_id
   logical:
     name: Return Inspection Identifier
   description: "Primary key for ReturnInspection records."
@@ -17,7 +17,7 @@ attributes:
     name: ReturnInspectionID
     type: int
     nullable: false
-- id: sqlserver.aw2019.sales.return_inspection.product_return_line_i_d
+- id: sqlserver.aw2019.sales.return_inspection.product_return_line_id
   logical:
     name: Product Return Line Identifier
   description: "Returned line that was inspected. Foreign key to ProductReturnLine.ProductReturnLineID."
@@ -41,7 +41,7 @@ attributes:
     name: OutcomeQuantity
     type: smallint
     nullable: false
-- id: sqlserver.aw2019.sales.return_inspection.scrap_reason_i_d
+- id: sqlserver.aw2019.sales.return_inspection.scrap_reason_id
   logical:
     name: Scrap Reason Identifier
   description: "Why the items were scrapped. Foreign key to ScrapReason.ScrapReasonID. Empty for restocked items."
@@ -49,7 +49,7 @@ attributes:
     name: ScrapReasonID
     type: smallint
     nullable: true
-- id: sqlserver.aw2019.sales.return_inspection.location_i_d
+- id: sqlserver.aw2019.sales.return_inspection.location_id
   logical:
     name: Location Identifier
   description: "Inventory location the restocked items went back to, chosen by the warehouse employee. Foreign key to Location.LocationID. Empty for scrapped items."
@@ -65,7 +65,7 @@ attributes:
     name: InspectedDate
     type: datetime
     nullable: false
-- id: sqlserver.aw2019.sales.return_inspection.inspected_by_business_entity_i_d
+- id: sqlserver.aw2019.sales.return_inspection.inspected_by_business_entity_id
   logical:
     name: Inspected By Business Entity Identifier
   description: "Warehouse employee who inspected. Foreign key to Employee.BusinessEntityID."

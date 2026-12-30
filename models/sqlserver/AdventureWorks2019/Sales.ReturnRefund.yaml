@@ -9,7 +9,7 @@ physical:
   schema: Sales
   name: ReturnRefund
 attributes:
-- id: sqlserver.aw2019.sales.return_refund.return_refund_i_d
+- id: sqlserver.aw2019.sales.return_refund.return_refund_id
   logical:
     name: Return Refund Identifier
   description: "Primary key for ReturnRefund records."
@@ -17,7 +17,7 @@ attributes:
     name: ReturnRefundID
     type: int
     nullable: false
-- id: sqlserver.aw2019.sales.return_refund.product_return_i_d
+- id: sqlserver.aw2019.sales.return_refund.product_return_id
   logical:
     name: Product Return Identifier
   description: "Return that was refunded. Foreign key to ProductReturn.ProductReturnID. A return has at most one refund."
