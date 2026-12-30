@@ -1,0 +1,81 @@
+id: sqlserver.aw2019.sales.return_status_history
+kind: table
+logical:
+  name: Return Status History
+description: "One change of status of a product return, with when it happened and which employee made it."
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: ReturnStatusHistory
+attributes:
+- id: sqlserver.aw2019.sales.return_status_history.return_status_history_i_d
+  logical:
+    name: Return Status History Identifier
+  description: "Primary key for ReturnStatusHistory records."
+  physical:
+    name: ReturnStatusHistoryID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.return_status_history.product_return_i_d
+  logical:
+    name: Product Return Identifier
+  description: "Return whose status changed. Foreign key to ProductReturn.ProductReturnID."
+  physical:
+    name: ProductReturnID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.return_status_history.return_status
+  logical:
+    name: Return Status
+  description: "Status the return changed to."
+  physical:
+    name: ReturnStatus
+    type: nvarchar(20)
+    nullable: false
+- id: sqlserver.aw2019.sales.return_status_history.changed_date
+  logical:
+    name: Changed Date
+  description: "Date and time of the change."
+  physical:
+    name: ChangedDate
+    type: datetime
+    nullable: false
+- id: sqlserver.aw2019.sales.return_status_history.changed_by_business_entity_i_d
+  logical:
+    name: Changed By Business Entity Identifier
+  description: "Employee who made the change. Foreign key to Employee.BusinessEntityID."
+  physical:
+    name: ChangedByBusinessEntityID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.return_status_history.modified_date
+  logical:
+    name: Modified Date
+  description: "Date and time the record was last updated."
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+keys:
+  primary:
+  - ReturnStatusHistoryID
+  unique: []
+indexes:
+- name: IX_ReturnStatusHistory_ProductReturnID
+  columns:
+  - ProductReturnID
+  unique: false
+relationships:
+- id: sqlserver.aw2019.rel.return_status_history__product_return
+  to: sqlserver.aw2019.sales.product_return
+  columns:
+    ProductReturnID: ProductReturnID
+  cardinality: many-to-one
+  identifying: false
+- id: sqlserver.aw2019.rel.return_status_history__employee
+  to: sqlserver.aw2019.human_resources.employee
+  columns:
+    ChangedByBusinessEntityID: BusinessEntityID
+  cardinality: many-to-one
+  identifying: false

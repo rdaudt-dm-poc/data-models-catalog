@@ -1,0 +1,117 @@
+id: sqlserver.aw2019.sales.return_inspection
+kind: table
+logical:
+  name: Return Inspection
+description: "What was decided for part of a returned line after inspection: restocked into inventory or scrapped. A line can have several, for example 3 restocked and 1 scrapped."
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: ReturnInspection
+attributes:
+- id: sqlserver.aw2019.sales.return_inspection.return_inspection_i_d
+  logical:
+    name: Return Inspection Identifier
+  description: "Primary key for ReturnInspection records."
+  physical:
+    name: ReturnInspectionID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.return_inspection.product_return_line_i_d
+  logical:
+    name: Product Return Line Identifier
+  description: "Returned line that was inspected. Foreign key to ProductReturnLine.ProductReturnLineID."
+  physical:
+    name: ProductReturnLineID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.return_inspection.inspection_outcome
+  logical:
+    name: Inspection Outcome
+  description: "What was done with the items: restock or scrap."
+  physical:
+    name: InspectionOutcome
+    type: nvarchar(10)
+    nullable: false
+- id: sqlserver.aw2019.sales.return_inspection.outcome_quantity
+  logical:
+    name: Outcome Quantity
+  description: "Number of items given this outcome."
+  physical:
+    name: OutcomeQuantity
+    type: smallint
+    nullable: false
+- id: sqlserver.aw2019.sales.return_inspection.scrap_reason_i_d
+  logical:
+    name: Scrap Reason Identifier
+  description: "Why the items were scrapped. Foreign key to ScrapReason.ScrapReasonID. Empty for restocked items."
+  physical:
+    name: ScrapReasonID
+    type: smallint
+    nullable: true
+- id: sqlserver.aw2019.sales.return_inspection.location_i_d
+  logical:
+    name: Location Identifier
+  description: "Inventory location the restocked items went back to, chosen by the warehouse employee. Foreign key to Location.LocationID. Empty for scrapped items."
+  physical:
+    name: LocationID
+    type: smallint
+    nullable: true
+- id: sqlserver.aw2019.sales.return_inspection.inspected_date
+  logical:
+    name: Inspected Date
+  description: "Date and time of the inspection."
+  physical:
+    name: InspectedDate
+    type: datetime
+    nullable: false
+- id: sqlserver.aw2019.sales.return_inspection.inspected_by_business_entity_i_d
+  logical:
+    name: Inspected By Business Entity Identifier
+  description: "Warehouse employee who inspected. Foreign key to Employee.BusinessEntityID."
+  physical:
+    name: InspectedByBusinessEntityID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.return_inspection.modified_date
+  logical:
+    name: Modified Date
+  description: "Date and time the record was last updated."
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+keys:
+  primary:
+  - ReturnInspectionID
+  unique: []
+indexes:
+- name: IX_ReturnInspection_ProductReturnLineID
+  columns:
+  - ProductReturnLineID
+  unique: false
+relationships:
+- id: sqlserver.aw2019.rel.return_inspection__product_return_line
+  to: sqlserver.aw2019.sales.product_return_line
+  columns:
+    ProductReturnLineID: ProductReturnLineID
+  cardinality: many-to-one
+  identifying: false
+- id: sqlserver.aw2019.rel.return_inspection__scrap_reason
+  to: sqlserver.aw2019.production.scrap_reason
+  columns:
+    ScrapReasonID: ScrapReasonID
+  cardinality: many-to-one
+  identifying: false
+- id: sqlserver.aw2019.rel.return_inspection__location
+  to: sqlserver.aw2019.production.location
+  columns:
+    LocationID: LocationID
+  cardinality: many-to-one
+  identifying: false
+- id: sqlserver.aw2019.rel.return_inspection__employee
+  to: sqlserver.aw2019.human_resources.employee
+  columns:
+    InspectedByBusinessEntityID: BusinessEntityID
+  cardinality: many-to-one
+  identifying: false

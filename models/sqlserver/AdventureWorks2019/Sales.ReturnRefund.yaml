@@ -1,0 +1,99 @@
+id: sqlserver.aw2019.sales.return_refund
+kind: table
+logical:
+  name: Return Refund
+description: "The money paid back to the customer for one completed return, in the currency of the order and to its original payment method."
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: ReturnRefund
+attributes:
+- id: sqlserver.aw2019.sales.return_refund.return_refund_i_d
+  logical:
+    name: Return Refund Identifier
+  description: "Primary key for ReturnRefund records."
+  physical:
+    name: ReturnRefundID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.return_refund.product_return_i_d
+  logical:
+    name: Product Return Identifier
+  description: "Return that was refunded. Foreign key to ProductReturn.ProductReturnID. A return has at most one refund."
+  physical:
+    name: ProductReturnID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.return_refund.item_amount
+  logical:
+    name: Item Amount
+  description: "Price paid after discounts for the items received."
+  physical:
+    name: ItemAmount
+    type: money
+    nullable: false
+- id: sqlserver.aw2019.sales.return_refund.tax_amount
+  logical:
+    name: Tax Amount
+  description: "Tax on the items received."
+  physical:
+    name: TaxAmount
+    type: money
+    nullable: false
+- id: sqlserver.aw2019.sales.return_refund.shipping_amount
+  logical:
+    name: Shipping Amount
+  description: "Share of the order's shipping refunded, split by item value; zero unless the reason is damaged or wrong item sent."
+  physical:
+    name: ShippingAmount
+    type: money
+    nullable: false
+- id: sqlserver.aw2019.sales.return_refund.refund_amount
+  logical:
+    name: Refund Amount
+  description: "Total paid back: items plus tax plus shipping."
+  physical:
+    name: RefundAmount
+    type: money
+    nullable: false
+- id: sqlserver.aw2019.sales.return_refund.refund_date
+  logical:
+    name: Refund Date
+  description: "Date the refund was paid. Empty while pending."
+  physical:
+    name: RefundDate
+    type: datetime
+    nullable: true
+- id: sqlserver.aw2019.sales.return_refund.refund_status
+  logical:
+    name: Refund Status
+  description: "Status of the payment: pending, paid or failed."
+  physical:
+    name: RefundStatus
+    type: nvarchar(10)
+    nullable: false
+- id: sqlserver.aw2019.sales.return_refund.modified_date
+  logical:
+    name: Modified Date
+  description: "Date and time the record was last updated."
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+keys:
+  primary:
+  - ReturnRefundID
+  unique: []
+indexes:
+- name: AK_ReturnRefund_ProductReturnID
+  columns:
+  - ProductReturnID
+  unique: true
+relationships:
+- id: sqlserver.aw2019.rel.return_refund__product_return
+  to: sqlserver.aw2019.sales.product_return
+  columns:
+    ProductReturnID: ProductReturnID
+  cardinality: one-to-one
+  identifying: false
