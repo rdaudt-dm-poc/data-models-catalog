@@ -122,11 +122,13 @@ subject_areas:
   - sqlserver.aw2019.sales.credit_card
   - sqlserver.aw2019.sales.currency_rate
   - sqlserver.aw2019.sales.customer
+  - sqlserver.aw2019.sales.return_reason
   - sqlserver.aw2019.sales.sales_order_detail
   - sqlserver.aw2019.sales.sales_order_header
   - sqlserver.aw2019.sales.sales_order_header_sales_reason
   - sqlserver.aw2019.sales.sales_person
   - sqlserver.aw2019.sales.sales_reason
+  - sqlserver.aw2019.sales.sales_return
   - sqlserver.aw2019.sales.sales_territory
   - sqlserver.aw2019.sales.shopping_cart_item
   - sqlserver.aw2019.sales.special_offer

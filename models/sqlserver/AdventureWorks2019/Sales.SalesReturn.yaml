@@ -1,0 +1,107 @@
+id: sqlserver.aw2019.sales.sales_return
+kind: table
+logical:
+  name: Sales Return
+description: Items a customer returned from a sales order line. One row per return of a line.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: SalesReturn
+attributes:
+- id: sqlserver.aw2019.sales.sales_return.sales_return_id
+  logical:
+    name: Sales Return Identifier
+  description: Primary key for SalesReturn records.
+  physical:
+    name: SalesReturnID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.sales_return.sales_order_id
+  logical:
+    name: Sales Order Identifier
+  description: Order the returned item was sold on. Foreign key to SalesOrderDetail.SalesOrderID.
+  physical:
+    name: SalesOrderID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.sales_return.sales_order_detail_id
+  logical:
+    name: Sales Order Detail Identifier
+  description: Order line the returned item was sold on. Foreign key to SalesOrderDetail.SalesOrderDetailID.
+  physical:
+    name: SalesOrderDetailID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.sales_return.return_reason_id
+  logical:
+    name: Return Reason Identifier
+  description: Why the item was returned. Foreign key to ReturnReason.ReturnReasonID.
+  physical:
+    name: ReturnReasonID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.sales_return.return_date
+  logical:
+    name: Return Date
+  description: Date the returned item was received.
+  physical:
+    name: ReturnDate
+    type: datetime
+    nullable: false
+- id: sqlserver.aw2019.sales.sales_return.returned_quantity
+  logical:
+    name: Returned Quantity
+  description: Quantity of items returned.
+  physical:
+    name: ReturnedQuantity
+    type: smallint
+    nullable: false
+- id: sqlserver.aw2019.sales.sales_return.refund_amount
+  logical:
+    name: Refund Amount
+  description: Money refunded to the customer for the return. Empty until a refund is issued.
+  physical:
+    name: RefundAmount
+    type: money
+    nullable: true
+- id: sqlserver.aw2019.sales.sales_return.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+- id: sqlserver.aw2019.sales.sales_return.return_notes
+  logical:
+    name: Return Notes
+  description: Free-text notes about the return, such as the condition of the bike.
+  physical:
+    name: ReturnNotes
+    type: nvarchar(200)
+    nullable: true
+keys:
+  primary:
+  - SalesReturnID
+  unique: []
+indexes:
+- name: IX_SalesReturn_SalesOrderID_SalesOrderDetailID
+  columns:
+  - SalesOrderID
+  - SalesOrderDetailID
+  unique: false
+relationships:
+- id: sqlserver.aw2019.rel.sales_return__sales_order_detail
+  to: sqlserver.aw2019.sales.sales_order_detail
+  columns:
+    SalesOrderID: SalesOrderID
+    SalesOrderDetailID: SalesOrderDetailID
+  cardinality: many-to-one
+  identifying: false
+- id: sqlserver.aw2019.rel.sales_return__return_reason
+  to: sqlserver.aw2019.sales.return_reason
+  columns:
+    ReturnReasonID: ReturnReasonID
+  cardinality: many-to-one
+  identifying: false

@@ -1,0 +1,41 @@
+id: sqlserver.aw2019.sales.return_reason
+kind: table
+logical:
+  name: Return Reason
+description: Lookup table of reasons a customer returns an item.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: ReturnReason
+attributes:
+- id: sqlserver.aw2019.sales.return_reason.return_reason_id
+  logical:
+    name: Return Reason Identifier
+  description: Primary key for ReturnReason records.
+  physical:
+    name: ReturnReasonID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.return_reason.name
+  logical:
+    name: Name
+  description: Return reason description, such as defective or wrong size.
+  physical:
+    name: Name
+    type: nvarchar(50)
+    nullable: false
+- id: sqlserver.aw2019.sales.return_reason.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+keys:
+  primary:
+  - ReturnReasonID
+  unique: []
+indexes: []
+relationships: []
