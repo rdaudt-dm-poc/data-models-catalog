@@ -8,7 +8,6 @@ physical:
   database: AdventureWorks2019
   schema: Production
   name: ProductModelIllustration
-owner: production-team
 attributes:
 - id: sqlserver.aw2019.production.product_model_illustration.product_model_id
   logical:

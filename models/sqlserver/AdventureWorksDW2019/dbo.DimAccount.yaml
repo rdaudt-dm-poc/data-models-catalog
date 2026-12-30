@@ -8,7 +8,6 @@ physical:
   database: AdventureWorksDW2019
   schema: dbo
   name: DimAccount
-owner: dw-team
 attributes:
 - id: sqlserver.awdw2019.dbo.dim_account.account_key
   logical:

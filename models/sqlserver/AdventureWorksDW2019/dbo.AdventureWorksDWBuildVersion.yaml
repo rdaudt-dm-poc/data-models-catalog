@@ -8,7 +8,6 @@ physical:
   database: AdventureWorksDW2019
   schema: dbo
   name: AdventureWorksDWBuildVersion
-owner: dw-team
 attributes:
 - id: sqlserver.awdw2019.dbo.adventure_works_dw_build_version.db_version
   logical:

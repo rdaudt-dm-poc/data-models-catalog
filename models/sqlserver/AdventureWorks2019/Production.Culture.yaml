@@ -8,7 +8,6 @@ physical:
   database: AdventureWorks2019
   schema: Production
   name: Culture
-owner: production-team
 attributes:
 - id: sqlserver.aw2019.production.culture.culture_id
   logical:

@@ -8,7 +8,6 @@ physical:
   database: AdventureWorks2019
   schema: Sales
   name: PersonCreditCard
-owner: sales-team
 attributes:
 - id: sqlserver.aw2019.sales.person_credit_card.business_entity_id
   logical:

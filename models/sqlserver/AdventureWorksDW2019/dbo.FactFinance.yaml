@@ -8,7 +8,6 @@ physical:
   database: AdventureWorksDW2019
   schema: dbo
   name: FactFinance
-owner: dw-team
 attributes:
 - id: sqlserver.awdw2019.dbo.fact_finance.finance_key
   logical:

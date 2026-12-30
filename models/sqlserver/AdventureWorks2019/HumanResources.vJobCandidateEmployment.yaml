@@ -10,7 +10,6 @@ physical:
   database: AdventureWorks2019
   schema: HumanResources
   name: vJobCandidateEmployment
-owner: humanresources-team
 attributes:
 - id: sqlserver.aw2019.human_resources.v_job_candidate_employment.job_candidate_id
   logical:

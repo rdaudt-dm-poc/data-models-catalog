@@ -8,7 +8,6 @@ physical:
   database: AdventureWorksDW2019
   schema: dbo
   name: FactSurveyResponse
-owner: dw-team
 attributes:
 - id: sqlserver.awdw2019.dbo.fact_survey_response.survey_response_key
   logical:

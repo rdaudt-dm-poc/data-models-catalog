@@ -8,7 +8,6 @@ physical:
   database: AdventureWorks2019
   schema: Production
   name: WorkOrderRouting
-owner: production-team
 attributes:
 - id: sqlserver.aw2019.production.work_order_routing.work_order_id
   logical:

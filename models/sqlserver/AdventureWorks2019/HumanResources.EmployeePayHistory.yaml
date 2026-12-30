@@ -8,7 +8,6 @@ physical:
   database: AdventureWorks2019
   schema: HumanResources
   name: EmployeePayHistory
-owner: humanresources-team
 attributes:
 - id: sqlserver.aw2019.human_resources.employee_pay_history.business_entity_id
   logical:

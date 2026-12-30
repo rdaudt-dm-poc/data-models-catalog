@@ -8,7 +8,6 @@ physical:
   database: AdventureWorksDW2019
   schema: dbo
   name: DatabaseLog
-owner: dw-team
 attributes:
 - id: sqlserver.awdw2019.dbo.database_log.database_log_id
   logical:

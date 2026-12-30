@@ -9,7 +9,6 @@ physical:
   database: AdventureWorks2019
   schema: Production
   name: vProductModelCatalogDescription
-owner: production-team
 attributes:
 - id: sqlserver.aw2019.production.v_product_model_catalog_description.product_model_id
   logical:

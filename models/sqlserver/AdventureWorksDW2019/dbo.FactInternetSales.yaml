@@ -8,7 +8,6 @@ physical:
   database: AdventureWorksDW2019
   schema: dbo
   name: FactInternetSales
-owner: dw-team
 attributes:
 - id: sqlserver.awdw2019.dbo.fact_internet_sales.product_key
   logical:

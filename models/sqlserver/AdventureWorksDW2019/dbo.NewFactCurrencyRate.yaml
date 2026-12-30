@@ -8,7 +8,6 @@ physical:
   database: AdventureWorksDW2019
   schema: dbo
   name: NewFactCurrencyRate
-owner: dw-team
 attributes:
 - id: sqlserver.awdw2019.dbo.new_fact_currency_rate.average_rate
   logical:

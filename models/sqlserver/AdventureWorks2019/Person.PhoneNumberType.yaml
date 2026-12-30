@@ -8,7 +8,6 @@ physical:
   database: AdventureWorks2019
   schema: Person
   name: PhoneNumberType
-owner: person-team
 attributes:
 - id: sqlserver.aw2019.person.phone_number_type.phone_number_type_id
   logical:

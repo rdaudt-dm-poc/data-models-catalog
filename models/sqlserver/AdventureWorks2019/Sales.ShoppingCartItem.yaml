@@ -8,7 +8,6 @@ physical:
   database: AdventureWorks2019
   schema: Sales
   name: ShoppingCartItem
-owner: sales-team
 attributes:
 - id: sqlserver.aw2019.sales.shopping_cart_item.shopping_cart_item_id
   logical:

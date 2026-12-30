@@ -8,7 +8,6 @@ physical:
   database: AdventureWorks2019
   schema: Purchasing
   name: Vendor
-owner: purchasing-team
 attributes:
 - id: sqlserver.aw2019.purchasing.vendor.business_entity_id
   logical:

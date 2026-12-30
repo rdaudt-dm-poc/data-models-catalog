@@ -10,7 +10,6 @@ physical:
   database: AdventureWorks2019
   schema: dbo
   name: ErrorLog
-owner: dbo-team
 attributes:
 - id: sqlserver.aw2019.dbo.error_log.error_log_id
   logical:

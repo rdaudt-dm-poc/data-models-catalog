@@ -8,7 +8,6 @@ physical:
   database: AdventureWorksDW2019
   schema: dbo
   name: DimDepartmentGroup
-owner: dw-team
 attributes:
 - id: sqlserver.awdw2019.dbo.dim_department_group.department_group_key
   logical:
