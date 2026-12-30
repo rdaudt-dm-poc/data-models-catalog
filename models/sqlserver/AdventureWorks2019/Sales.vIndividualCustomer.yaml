@@ -9,7 +9,6 @@ physical:
   database: AdventureWorks2019
   schema: Sales
   name: vIndividualCustomer
-owner: sales-team
 attributes:
 - id: sqlserver.aw2019.sales.v_individual_customer.business_entity_id
   logical:

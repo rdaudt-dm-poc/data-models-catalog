@@ -8,7 +8,6 @@ physical:
   database: AdventureWorksDW2019
   schema: dbo
   name: vDMPrep
-owner: dw-team
 attributes:
 - id: sqlserver.awdw2019.dbo.v_dm_prep.english_product_category_name
   logical:

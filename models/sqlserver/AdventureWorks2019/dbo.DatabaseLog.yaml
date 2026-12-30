@@ -9,7 +9,6 @@ physical:
   database: AdventureWorks2019
   schema: dbo
   name: DatabaseLog
-owner: dbo-team
 attributes:
 - id: sqlserver.aw2019.dbo.database_log.database_log_id
   logical:

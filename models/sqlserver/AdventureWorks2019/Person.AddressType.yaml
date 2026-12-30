@@ -8,7 +8,6 @@ physical:
   database: AdventureWorks2019
   schema: Person
   name: AddressType
-owner: person-team
 attributes:
 - id: sqlserver.aw2019.person.address_type.address_type_id
   logical:

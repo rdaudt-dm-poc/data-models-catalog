@@ -8,7 +8,6 @@ physical:
   database: AdventureWorks2019
   schema: Person
   name: CountryRegion
-owner: person-team
 attributes:
 - id: sqlserver.aw2019.person.country_region.country_region_code
   logical:

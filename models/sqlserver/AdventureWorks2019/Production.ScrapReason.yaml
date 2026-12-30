@@ -8,7 +8,6 @@ physical:
   database: AdventureWorks2019
   schema: Production
   name: ScrapReason
-owner: production-team
 attributes:
 - id: sqlserver.aw2019.production.scrap_reason.scrap_reason_id
   logical:

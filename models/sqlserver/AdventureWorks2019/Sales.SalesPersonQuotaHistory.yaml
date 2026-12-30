@@ -8,7 +8,6 @@ physical:
   database: AdventureWorks2019
   schema: Sales
   name: SalesPersonQuotaHistory
-owner: sales-team
 attributes:
 - id: sqlserver.aw2019.sales.sales_person_quota_history.business_entity_id
   logical:

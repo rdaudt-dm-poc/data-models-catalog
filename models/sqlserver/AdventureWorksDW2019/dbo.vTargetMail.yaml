@@ -8,7 +8,6 @@ physical:
   database: AdventureWorksDW2019
   schema: dbo
   name: vTargetMail
-owner: dw-team
 attributes:
 - id: sqlserver.awdw2019.dbo.v_target_mail.customer_key
   logical:

@@ -8,7 +8,6 @@ physical:
   database: AdventureWorks2019
   schema: Purchasing
   name: ShipMethod
-owner: purchasing-team
 attributes:
 - id: sqlserver.aw2019.purchasing.ship_method.ship_method_id
   logical:

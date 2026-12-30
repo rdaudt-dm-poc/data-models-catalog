@@ -8,7 +8,6 @@ physical:
   database: AdventureWorks2019
   schema: Production
   name: TransactionHistory
-owner: production-team
 attributes:
 - id: sqlserver.aw2019.production.transaction_history.transaction_id
   logical:

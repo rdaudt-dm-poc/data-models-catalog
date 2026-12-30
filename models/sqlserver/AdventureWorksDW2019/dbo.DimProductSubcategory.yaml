@@ -8,7 +8,6 @@ physical:
   database: AdventureWorksDW2019
   schema: dbo
   name: DimProductSubcategory
-owner: dw-team
 attributes:
 - id: sqlserver.awdw2019.dbo.dim_product_subcategory.product_subcategory_key
   logical:

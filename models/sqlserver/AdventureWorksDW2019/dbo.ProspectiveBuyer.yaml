@@ -8,7 +8,6 @@ physical:
   database: AdventureWorksDW2019
   schema: dbo
   name: ProspectiveBuyer
-owner: dw-team
 attributes:
 - id: sqlserver.awdw2019.dbo.prospective_buyer.prospective_buyer_key
   logical:

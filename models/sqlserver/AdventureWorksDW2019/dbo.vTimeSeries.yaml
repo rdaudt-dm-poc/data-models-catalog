@@ -8,7 +8,6 @@ physical:
   database: AdventureWorksDW2019
   schema: dbo
   name: vTimeSeries
-owner: dw-team
 attributes:
 - id: sqlserver.awdw2019.dbo.v_time_series.model_region
   logical:

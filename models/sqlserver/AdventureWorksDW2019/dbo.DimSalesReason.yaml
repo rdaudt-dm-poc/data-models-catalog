@@ -8,7 +8,6 @@ physical:
   database: AdventureWorksDW2019
   schema: dbo
   name: DimSalesReason
-owner: dw-team
 attributes:
 - id: sqlserver.awdw2019.dbo.dim_sales_reason.sales_reason_key
   logical:

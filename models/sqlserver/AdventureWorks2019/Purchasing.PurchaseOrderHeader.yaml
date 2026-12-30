@@ -8,7 +8,6 @@ physical:
   database: AdventureWorks2019
   schema: Purchasing
   name: PurchaseOrderHeader
-owner: purchasing-team
 attributes:
 - id: sqlserver.aw2019.purchasing.purchase_order_header.purchase_order_id
   logical:
