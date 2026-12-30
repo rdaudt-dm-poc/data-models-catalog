@@ -7,3 +7,5 @@ __pycache__/
 .serena/
 .app/
 .claude/skills/
+
+requirements/
