@@ -1,0 +1,123 @@
+id: sqlserver.aw2019.sales.return_refund
+kind: table
+logical:
+  name: Return Refund
+description: The money paid back to the customer for a completed return. A return has at most one refund. See ProductReturn.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: ReturnRefund
+attributes:
+- id: sqlserver.aw2019.sales.return_refund.return_refund_id
+  logical:
+    name: Return Refund Identifier
+  description: Primary key. One incremental unique number per refund.
+  physical:
+    name: ReturnRefundID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.return_refund.product_return_id
+  logical:
+    name: Product Return Identifier
+  description: Return that was refunded. Foreign key to ProductReturn.ProductReturnID.
+  physical:
+    name: ProductReturnID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.return_refund.items_amount
+  logical:
+    name: Items Amount
+  description: Price paid for the items received, after discounts.
+  physical:
+    name: ItemsAmount
+    type: money
+    nullable: false
+- id: sqlserver.aw2019.sales.return_refund.tax_amount
+  logical:
+    name: Tax Amount
+  description: Tax on the items received.
+  physical:
+    name: TaxAmount
+    type: money
+    nullable: false
+- id: sqlserver.aw2019.sales.return_refund.shipping_amount
+  logical:
+    name: Shipping Amount
+  description: 'Shipping refunded. Open question: the PRD refunds shipping only when the reason is damaged or wrong item sent, while the product owner has said it is always refunded in full.'
+  physical:
+    name: ShippingAmount
+    type: money
+    nullable: false
+- id: sqlserver.aw2019.sales.return_refund.refund_amount
+  logical:
+    name: Refund Amount
+  description: Total paid back to the customer, in the currency of the order.
+  physical:
+    name: RefundAmount
+    type: money
+    nullable: false
+- id: sqlserver.aw2019.sales.return_refund.currency_code
+  logical:
+    name: Currency Code
+  description: Currency of the refund, the same as the order. Foreign key to Currency.CurrencyCode.
+  physical:
+    name: CurrencyCode
+    type: nchar(3)
+    nullable: false
+- id: sqlserver.aw2019.sales.return_refund.credit_card_id
+  logical:
+    name: Credit Card Identifier
+  description: Original payment card the refund goes to. Foreign key to CreditCard.CreditCardID.
+  physical:
+    name: CreditCardID
+    type: int
+    nullable: true
+- id: sqlserver.aw2019.sales.return_refund.refund_date
+  logical:
+    name: Refund Date
+  description: Date and time the refund was made. Empty while pending.
+  physical:
+    name: RefundDate
+    type: datetime
+    nullable: true
+- id: sqlserver.aw2019.sales.return_refund.status
+  logical:
+    name: Status
+  description: Status of the refund. 1 = Pending; 2 = Paid; 3 = Failed.
+  physical:
+    name: Status
+    type: tinyint
+    nullable: false
+- id: sqlserver.aw2019.sales.return_refund.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+keys:
+  primary:
+  - ReturnRefundID
+  unique: []
+indexes: []
+relationships:
+- id: sqlserver.aw2019.rel.return_refund__product_return
+  to: sqlserver.aw2019.sales.product_return
+  columns:
+    ProductReturnID: ProductReturnID
+  cardinality: one-to-one
+  identifying: false
+- id: sqlserver.aw2019.rel.return_refund__currency
+  to: sqlserver.aw2019.sales.currency
+  columns:
+    CurrencyCode: CurrencyCode
+  cardinality: many-to-one
+  identifying: false
+- id: sqlserver.aw2019.rel.return_refund__credit_card
+  to: sqlserver.aw2019.sales.credit_card
+  columns:
+    CreditCardID: CreditCardID
+  cardinality: many-to-one
+  identifying: false

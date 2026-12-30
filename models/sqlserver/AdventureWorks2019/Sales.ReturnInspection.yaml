@@ -1,0 +1,122 @@
+id: sqlserver.aw2019.sales.return_inspection
+kind: table
+logical:
+  name: Return Inspection
+description: 'What was decided for part of a returned line after it was received: restocked or scrapped. One line can be split between outcomes. See ProductReturnLine.'
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: ReturnInspection
+attributes:
+- id: sqlserver.aw2019.sales.return_inspection.return_inspection_id
+  logical:
+    name: Return Inspection Identifier
+  description: Primary key. One incremental unique number per inspection outcome.
+  physical:
+    name: ReturnInspectionID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.return_inspection.product_return_id
+  logical:
+    name: Product Return Identifier
+  description: Return inspected. Foreign key to ProductReturnLine.ProductReturnID.
+  physical:
+    name: ProductReturnID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.return_inspection.product_return_line_id
+  logical:
+    name: Product Return Line Identifier
+  description: Return line inspected. Foreign key to ProductReturnLine.ProductReturnLineID.
+  physical:
+    name: ProductReturnLineID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.return_inspection.outcome
+  logical:
+    name: Outcome
+  description: What was done with the items. 1 = Restock; 2 = Scrap.
+  physical:
+    name: Outcome
+    type: tinyint
+    nullable: false
+- id: sqlserver.aw2019.sales.return_inspection.quantity
+  logical:
+    name: Quantity
+  description: Quantity of the line that received this outcome.
+  physical:
+    name: Quantity
+    type: smallint
+    nullable: false
+- id: sqlserver.aw2019.sales.return_inspection.scrap_reason_id
+  logical:
+    name: Scrap Reason Identifier
+  description: Reason the items were scrapped. Empty unless the outcome is scrap. Foreign key to ScrapReason.ScrapReasonID.
+  physical:
+    name: ScrapReasonID
+    type: smallint
+    nullable: true
+- id: sqlserver.aw2019.sales.return_inspection.location_id
+  logical:
+    name: Location Identifier
+  description: Inventory location chosen by the warehouse employee for restocked items. Empty unless the outcome is restock. Foreign key to Location.LocationID.
+  physical:
+    name: LocationID
+    type: smallint
+    nullable: true
+- id: sqlserver.aw2019.sales.return_inspection.inspection_date
+  logical:
+    name: Inspection Date
+  description: Date and time the outcome was recorded.
+  physical:
+    name: InspectionDate
+    type: datetime
+    nullable: false
+- id: sqlserver.aw2019.sales.return_inspection.inspected_by_business_entity_id
+  logical:
+    name: Inspected By Business Entity Identifier
+  description: Warehouse employee who inspected the items. Foreign key to Employee.BusinessEntityID.
+  physical:
+    name: InspectedByBusinessEntityID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.return_inspection.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+keys:
+  primary:
+  - ReturnInspectionID
+  unique: []
+indexes: []
+relationships:
+- id: sqlserver.aw2019.rel.return_inspection__product_return_line
+  to: sqlserver.aw2019.sales.product_return_line
+  columns:
+    ProductReturnID: ProductReturnID
+    ProductReturnLineID: ProductReturnLineID
+  cardinality: many-to-one
+  identifying: false
+- id: sqlserver.aw2019.rel.return_inspection__scrap_reason
+  to: sqlserver.aw2019.production.scrap_reason
+  columns:
+    ScrapReasonID: ScrapReasonID
+  cardinality: many-to-one
+  identifying: false
+- id: sqlserver.aw2019.rel.return_inspection__location
+  to: sqlserver.aw2019.production.location
+  columns:
+    LocationID: LocationID
+  cardinality: many-to-one
+  identifying: false
+- id: sqlserver.aw2019.rel.return_inspection__employee
+  to: sqlserver.aw2019.human_resources.employee
+  columns:
+    InspectedByBusinessEntityID: BusinessEntityID
+  cardinality: many-to-one
+  identifying: false

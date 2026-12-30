@@ -88,6 +88,20 @@ subject_areas:
   - sqlserver.aw2019.production.product_model_illustration
   - sqlserver.aw2019.production.product_photo
   - sqlserver.aw2019.production.product_product_photo
+  Product Returns:
+  - sqlserver.aw2019.human_resources.employee
+  - sqlserver.aw2019.production.location
+  - sqlserver.aw2019.production.scrap_reason
+  - sqlserver.aw2019.sales.credit_card
+  - sqlserver.aw2019.sales.currency
+  - sqlserver.aw2019.sales.product_return
+  - sqlserver.aw2019.sales.product_return_line
+  - sqlserver.aw2019.sales.return_inspection
+  - sqlserver.aw2019.sales.return_reason
+  - sqlserver.aw2019.sales.return_refund
+  - sqlserver.aw2019.sales.return_status_history
+  - sqlserver.aw2019.sales.sales_order_detail
+  - sqlserver.aw2019.sales.sales_order_header
   Purchasing:
   - sqlserver.aw2019.human_resources.employee
   - sqlserver.aw2019.person.business_entity

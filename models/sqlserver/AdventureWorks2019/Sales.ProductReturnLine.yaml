@@ -1,0 +1,131 @@
+id: sqlserver.aw2019.sales.product_return_line
+kind: table
+logical:
+  name: Product Return Line
+description: One product from the sales order and the quantity being returned, with what arrived at the warehouse. See ProductReturn.
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: ProductReturnLine
+attributes:
+- id: sqlserver.aw2019.sales.product_return_line.product_return_id
+  logical:
+    name: Product Return Identifier
+  description: Primary key. Foreign key to ProductReturn.ProductReturnID.
+  physical:
+    name: ProductReturnID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.product_return_line.product_return_line_id
+  logical:
+    name: Product Return Line Identifier
+  description: Primary key. One incremental unique number per line of a return.
+  physical:
+    name: ProductReturnLineID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.product_return_line.sales_order_id
+  logical:
+    name: Sales Order Identifier
+  description: Sales order of the line being returned. Foreign key to SalesOrderDetail.SalesOrderID.
+  physical:
+    name: SalesOrderID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.product_return_line.sales_order_detail_id
+  logical:
+    name: Sales Order Detail Identifier
+  description: Order line being returned. Foreign key to SalesOrderDetail.SalesOrderDetailID.
+  physical:
+    name: SalesOrderDetailID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.product_return_line.return_reason_id
+  logical:
+    name: Return Reason Identifier
+  description: Reason the customer gave for returning this item. Foreign key to ReturnReason.ReturnReasonID.
+  physical:
+    name: ReturnReasonID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.product_return_line.comment
+  logical:
+    name: Comment
+  description: Optional comment from the customer.
+  physical:
+    name: Comment
+    type: nvarchar(500)
+    nullable: true
+- id: sqlserver.aw2019.sales.product_return_line.requested_quantity
+  logical:
+    name: Requested Quantity
+  description: Quantity the customer asked to return. Across all returns that are not rejected or cancelled, it cannot exceed the quantity sold on the order line.
+  physical:
+    name: RequestedQuantity
+    type: smallint
+    nullable: false
+- id: sqlserver.aw2019.sales.product_return_line.received_quantity
+  logical:
+    name: Received Quantity
+  description: Quantity that arrived at the warehouse. Can be lower than the requested quantity. Empty until received.
+  physical:
+    name: ReceivedQuantity
+    type: smallint
+    nullable: true
+- id: sqlserver.aw2019.sales.product_return_line.received_date
+  logical:
+    name: Received Date
+  description: Date and time the items arrived. Empty until received.
+  physical:
+    name: ReceivedDate
+    type: datetime
+    nullable: true
+- id: sqlserver.aw2019.sales.product_return_line.received_by_business_entity_id
+  logical:
+    name: Received By Business Entity Identifier
+  description: Warehouse employee who recorded the arrival. Empty until received. Foreign key to Employee.BusinessEntityID.
+  physical:
+    name: ReceivedByBusinessEntityID
+    type: int
+    nullable: true
+- id: sqlserver.aw2019.sales.product_return_line.modified_date
+  logical:
+    name: Modified Date
+  description: Date and time the record was last updated.
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+keys:
+  primary:
+  - ProductReturnID
+  - ProductReturnLineID
+  unique: []
+indexes: []
+relationships:
+- id: sqlserver.aw2019.rel.product_return_line__product_return
+  to: sqlserver.aw2019.sales.product_return
+  columns:
+    ProductReturnID: ProductReturnID
+  cardinality: many-to-one
+  identifying: true
+- id: sqlserver.aw2019.rel.product_return_line__sales_order_detail
+  to: sqlserver.aw2019.sales.sales_order_detail
+  columns:
+    SalesOrderID: SalesOrderID
+    SalesOrderDetailID: SalesOrderDetailID
+  cardinality: many-to-one
+  identifying: false
+- id: sqlserver.aw2019.rel.product_return_line__return_reason
+  to: sqlserver.aw2019.sales.return_reason
+  columns:
+    ReturnReasonID: ReturnReasonID
+  cardinality: many-to-one
+  identifying: false
+- id: sqlserver.aw2019.rel.product_return_line__employee
+  to: sqlserver.aw2019.human_resources.employee
+  columns:
+    ReceivedByBusinessEntityID: BusinessEntityID
+  cardinality: many-to-one
+  identifying: false
