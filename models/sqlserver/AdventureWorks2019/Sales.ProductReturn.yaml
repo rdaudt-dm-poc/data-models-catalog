@@ -1,0 +1,97 @@
+id: sqlserver.aw2019.sales.product_return
+kind: table
+logical:
+  name: Product Return
+description: "A customer's request to send back items from one sales order, with its current status and any approved exception to the 30-day limit."
+physical:
+  service: local-sqlserver
+  database: AdventureWorks2019
+  schema: Sales
+  name: ProductReturn
+attributes:
+- id: sqlserver.aw2019.sales.product_return.product_return_id
+  logical:
+    name: Product Return Identifier
+  description: "Primary key for ProductReturn records."
+  physical:
+    name: ProductReturnID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.product_return.sales_order_id
+  logical:
+    name: Sales Order Identifier
+  description: "Sales order the items were bought on. Foreign key to SalesOrderHeader.SalesOrderID."
+  physical:
+    name: SalesOrderID
+    type: int
+    nullable: false
+- id: sqlserver.aw2019.sales.product_return.return_status
+  logical:
+    name: Return Status
+  description: "Current status: requested, approved, rejected, received, completed or cancelled."
+  physical:
+    name: ReturnStatus
+    type: nvarchar(20)
+    nullable: false
+- id: sqlserver.aw2019.sales.product_return.request_date
+  logical:
+    name: Request Date
+  description: "Date and time the return was requested."
+  physical:
+    name: RequestDate
+    type: datetime
+    nullable: false
+- id: sqlserver.aw2019.sales.product_return.exception_approved_by_business_entity_id
+  logical:
+    name: Exception Approved By Business Entity Identifier
+  description: "Customer support agent who approved a request made after the 30-day limit. Foreign key to Employee.BusinessEntityID. Empty when no exception was needed."
+  physical:
+    name: ExceptionApprovedByBusinessEntityID
+    type: int
+    nullable: true
+- id: sqlserver.aw2019.sales.product_return.exception_approved_date
+  logical:
+    name: Exception Approved Date
+  description: "Date the late request was approved as an exception. Empty when no exception was needed."
+  physical:
+    name: ExceptionApprovedDate
+    type: datetime
+    nullable: true
+- id: sqlserver.aw2019.sales.product_return.exception_explanation
+  logical:
+    name: Exception Explanation
+  description: "Why the late request was approved. Empty when no exception was needed."
+  physical:
+    name: ExceptionExplanation
+    type: nvarchar(500)
+    nullable: true
+- id: sqlserver.aw2019.sales.product_return.modified_date
+  logical:
+    name: Modified Date
+  description: "Date and time the record was last updated."
+  physical:
+    name: ModifiedDate
+    type: datetime
+    nullable: false
+keys:
+  primary:
+  - ProductReturnID
+  unique: []
+indexes:
+- name: IX_ProductReturn_SalesOrderID
+  columns:
+  - SalesOrderID
+  unique: false
+relationships:
+- id: sqlserver.aw2019.rel.product_return__sales_order_header
+  to: sqlserver.aw2019.sales.sales_order_header
+  columns:
+    SalesOrderID: SalesOrderID
+  cardinality: many-to-one
+  identifying: false
+- id: sqlserver.aw2019.rel.product_return__employee
+  to: sqlserver.aw2019.human_resources.employee
+  columns:
+    ExceptionApprovedByBusinessEntityID: BusinessEntityID
+  cardinality: many-to-one
+  identifying: false
